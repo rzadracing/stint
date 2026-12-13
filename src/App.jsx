@@ -81,21 +81,24 @@ import {
  */
 
 const MOTORSPORT_DISCIPLINES = [
-  { id: "GT", label: "GT / Track Car", group: "Primary", badge: "GT" },
-  { id: "FORMULA", label: "Formula / Open Wheel", group: "Primary", badge: "OW" },
-  { id: "PROTOTYPE", label: "Prototype", group: "Primary", badge: "PR" },
-  { id: "MOTO_ROAD", label: "Motorcycle / Road Race", group: "Primary", badge: "MOTO" },
-  { id: "MOTOCROSS", label: "Motocross / Dirt Track", group: "Primary", badge: "MX" },
-  { id: "HILLCLIMB", label: "Hill Climb / Road Run", group: "Primary", badge: "HC" },
-  { id: "SIM_RACING", label: "Sim Racing", group: "Primary", badge: "SIM" },
-  { id: "KARTING", label: "Karting", group: "More", badge: "KART" },
-  { id: "SUPERMOTO", label: "Supermoto", group: "More", badge: "SM" },
-  { id: "SIDECAR", label: "Sidecar Racing", group: "More", badge: "SC" },
-  { id: "RACE_TRUCK", label: "Race Truck / Copa Truck", group: "More", badge: "TRK" },
-  { id: "RALLY", label: "Rally / Tarmac & Gravel Stage", group: "More", badge: "RLY" },
-  { id: "DRIFT", label: "Drift", group: "More", badge: "DFT" },
-  { id: "UTV", label: "UTV / Off-Road", group: "More", badge: "UTV" },
-  { id: "SNOWMOBILE", label: "Snowmobile / Ice Track", group: "More", badge: "ICE" },
+  { id: "GT", label: "GT / Track Car", group: "Auto", badge: "GT" },
+  { id: "FORMULA", label: "Formula / Open Wheel", group: "Auto", badge: "OW" },
+  { id: "PROTOTYPE", label: "Prototype", group: "Auto", badge: "PR" },
+  { id: "KARTING", label: "Karting", group: "Auto", badge: "KART" },
+  { id: "RALLY", label: "Rally / Stage", group: "Auto", badge: "RLY" },
+  { id: "DRIFT", label: "Drift", group: "Auto", badge: "DFT" },
+  { id: "DRAG", label: "Drag Racing", group: "Auto", badge: "DRG" },
+  { id: "HILLCLIMB", label: "Hill Climb / Time Attack", group: "Auto", badge: "HC" },
+  { id: "RACE_TRUCK", label: "Race Truck / Off-Road Trophy", group: "Auto", badge: "TRK" },
+  { id: "UTV", label: "UTV / Side-by-Side", group: "Auto", badge: "UTV" },
+  { id: "MOTO_ROAD", label: "Motorcycle / Road Race", group: "Moto", badge: "MOTO" },
+  { id: "MOTOCROSS", label: "Motocross / Enduro", group: "Moto", badge: "MX" },
+  { id: "SUPERMOTO", label: "Supermoto", group: "Moto", badge: "SM" },
+  { id: "SIDECAR", label: "Sidecar Racing", group: "Moto", badge: "SC" },
+  { id: "SNOCROSS", label: "Snowmobile / Snocross", group: "Snow & Marine", badge: "SNO" },
+  { id: "POWERBOAT", label: "Powerboat / Offshore Racing", group: "Snow & Marine", badge: "BOAT" },
+  { id: "JETSKI", label: "Jet Ski / PWC Racing", group: "Snow & Marine", badge: "PWC" },
+  { id: "SIM_RACING", label: "Sim Racing", group: "Virtual", badge: "SIM" },
 ];
 
 const INITIAL_TRACKS = [
@@ -484,6 +487,23 @@ function StintWordmark({ darkMode }) {
   );
 }
 
+function MiniTrackIcon({ className = "h-5 w-5" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M5.5 18.5H16.5C19.2 18.5 21 16.7 21 14.2C21 12 19.4 10.6 17.2 10.3L14.5 10C13.1 9.8 12.6 8.3 13.7 7.3L15.1 6C16.2 5 15.5 3.5 14 3.5H8.5C5.2 3.5 3 5.8 3 9.2V15.5C3 17.3 4 18.5 5.5 18.5Z" />
+      <line x1="10.5" y1="16.7" x2="10.5" y2="20.3" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
 function ProminentGpsMap({
   track,
   darkMode,
@@ -743,7 +763,6 @@ export default function App() {
   // Save Stint / Pick Motorsport Modal
   const [showSaveStintModal, setShowSaveStintModal] = useState(false);
   const [selectedDisciplineId, setSelectedDisciplineId] = useState("GT");
-  const [showAllDisciplines, setShowAllDisciplines] = useState(false);
   const [selectedTrackIdForSave, setSelectedTrackIdForSave] = useState("area-27");
   const [customNewTrackName, setCustomNewTrackName] = useState("");
   const [customNewTrackPrivate, setCustomNewTrackPrivate] = useState(true);
@@ -3430,7 +3449,7 @@ export default function App() {
                 : "text-slate-500"
             }`}
           >
-            <MapPin className="h-5 w-5" />
+            <MiniTrackIcon className="h-5 w-5" />
             <span>Tracks</span>
           </button>
 
@@ -3456,7 +3475,7 @@ export default function App() {
                 activeTab === "drive" ? "text-[#00B140]" : "text-slate-500"
               }`}
             >
-              Drive
+              Record
             </span>
           </button>
 
@@ -3512,38 +3531,30 @@ export default function App() {
 
             <div className="mt-3">
               <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-                Type of Motorsport
+                Sport
               </label>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-                {MOTORSPORT_DISCIPLINES.filter(
-                  (d) => showAllDisciplines || d.group === "Primary"
-                ).map((disc) => (
-                  <button
-                    key={disc.id}
-                    onClick={() => setSelectedDisciplineId(disc.id)}
-                    className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${
-                      selectedDisciplineId === disc.id
-                        ? "border-[#00B140] bg-[#00B140]/15 text-[#00B140]"
-                        : darkMode
-                        ? "border-slate-800 bg-slate-950 text-slate-300"
-                        : "border-slate-200 bg-slate-50 text-slate-700"
-                    }`}
-                  >
-                    <span className="truncate">{disc.label}</span>
-                    <span className="ml-1 rounded bg-slate-500/15 px-1.5 py-0.5 text-[9px] font-black">
-                      {disc.badge}
-                    </span>
-                  </button>
-                ))}
+              <div className="relative mt-1.5">
+                <select
+                  value={selectedDisciplineId}
+                  onChange={(e) => setSelectedDisciplineId(e.target.value)}
+                  className={`w-full appearance-none rounded-xl border px-3.5 py-2.5 pr-9 text-xs font-black outline-none transition focus:border-[#00B140] ${
+                    darkMode
+                      ? "border-slate-700 bg-slate-950 text-white"
+                      : "border-slate-200 bg-slate-50 text-slate-900"
+                  }`}
+                >
+                  {["Auto", "Moto", "Snow & Marine", "Virtual"].map((groupName) => (
+                    <optgroup key={groupName} label={groupName}>
+                      {MOTORSPORT_DISCIPLINES.filter((d) => d.group === groupName).map((disc) => (
+                        <option key={disc.id} value={disc.id}>
+                          {disc.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               </div>
-              <button
-                onClick={() => setShowAllDisciplines((v) => !v)}
-                className="mt-2 text-xs font-bold text-[#00B140]"
-              >
-                {showAllDisciplines
-                  ? "Show Primary Motorsports Only"
-                  : "+ Show All Motorsports (Karting, Sidecar, Race Truck, Rally, Drift, Snowmobile...)"}
-              </button>
             </div>
 
             {driveMode === "OUTDOOR_GPS" && (
