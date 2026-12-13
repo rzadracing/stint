@@ -106,12 +106,19 @@ const INITIAL_TRACKS = [
     id: "laguna-seca",
     name: "WeatherTech Raceway Laguna Seca",
     shortName: "Laguna Seca",
+    facilityName: "WeatherTech Raceway Laguna Seca",
+    layoutName: "Full Circuit (Clockwise)",
+    direction: "CW",
+    lat: 36.5842,
+    lon: -121.7534,
+    category: "ROAD_COURSE",
+    categoryLabel: "Road Course",
     location: "Monterey, California",
     distanceAwayKm: 412,
     lengthKm: 3.602,
     turns: 11,
     elevationGainM: 55,
-    isPointToPoint: false,
+    isLinearStage: false,
     isCustomPrivate: false,
     svgPath:
       "M 34 118 C 24 96, 36 62, 68 56 L 138 42 C 166 36, 198 32, 224 44 C 248 54, 244 82, 218 88 L 166 94 C 148 96, 146 114, 166 122 L 228 134 C 254 140, 260 162, 232 168 L 122 162 C 88 160, 46 144, 34 118 Z",
@@ -132,14 +139,21 @@ const INITIAL_TRACKS = [
   },
   {
     id: "area-27",
-    name: "Area 27 Motorsports Park",
-    shortName: "Area 27",
+    name: "Area 27 — Full Grand Prix Circuit",
+    shortName: "Area 27 Full GP",
+    facilityName: "Area 27 Motorsports Park",
+    layoutName: "Full GP Circuit (Clockwise)",
+    direction: "CW",
+    lat: 49.1764,
+    lon: -119.5322,
+    category: "ROAD_COURSE",
+    categoryLabel: "Road Course",
     location: "Oliver, British Columbia",
     distanceAwayKm: 38,
     lengthKm: 4.83,
     turns: 16,
     elevationGainM: 42,
-    isPointToPoint: false,
+    isLinearStage: false,
     isCustomPrivate: false,
     svgPath:
       "M 32 132 L 154 132 C 188 132, 204 114, 184 96 L 146 72 C 134 62, 148 44, 174 44 L 242 44 C 266 44, 270 72, 248 88 L 222 112 C 210 124, 224 148, 248 152 L 266 156 C 276 168, 256 176, 224 176 L 52 174 C 24 172, 18 144, 32 132 Z",
@@ -158,15 +172,55 @@ const INITIAL_TRACKS = [
     ],
   },
   {
+    id: "area-27-kartplex",
+    name: "Area 27 — Kartplex Championship Circuit",
+    shortName: "Area 27 Kartplex",
+    facilityName: "Area 27 Motorsports Park",
+    layoutName: "Main Karting Circuit (1.2 km)",
+    direction: "CW",
+    lat: 49.1748,
+    lon: -119.5351,
+    category: "OUTDOOR_KARTING",
+    categoryLabel: "Outdoor Sprint Karting",
+    location: "Oliver, British Columbia",
+    distanceAwayKm: 38,
+    lengthKm: 1.21,
+    turns: 15,
+    elevationGainM: 12,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 44 130 L 128 130 C 148 130, 152 104, 132 98 L 96 88 C 76 82, 84 54, 112 54 L 222 54 C 248 54, 254 84, 232 96 L 194 114 C 178 122, 186 144, 212 146 L 244 148 C 262 150, 258 172, 232 172 L 56 172 C 34 172, 28 144, 44 130 Z",
+    startCoord: { x: 86, y: 130 },
+    highlightCorner: { x: 112, y: 54, name: "Kartplex Switchback" },
+    records: {
+      OVERALL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:49.12", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:49.12", date: "Oct 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Kartplex Final Chicane", holder: "L. Moreau", metric: "88 km/h", classTag: "KART" },
+    ],
+  },
+  {
     id: "knox-mountain",
-    name: "Knox Mountain Hill Climb",
+    name: "Knox Mountain Hillclimb",
     shortName: "Knox Mountain",
+    facilityName: "Knox Mountain Park",
+    layoutName: "Summit Hillclimb (Up)",
+    direction: "UP",
+    lat: 49.9082,
+    lon: -119.4895,
+    category: "HILLCLIMB",
+    categoryLabel: "Hillclimb",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 64,
     lengthKm: 3.5,
     turns: 10,
     elevationGainM: 245,
-    isPointToPoint: true,
+    isLinearStage: true,
     isCustomPrivate: false,
     svgPath:
       "M 28 164 C 58 156, 74 134, 62 118 C 50 102, 92 92, 128 98 C 164 104, 152 72, 184 64 C 216 56, 224 38, 266 28",
@@ -186,14 +240,21 @@ const INITIAL_TRACKS = [
   },
   {
     id: "naramata-mx",
-    name: "Naramata Orchard MX Loop",
+    name: "Naramata Orchard MX Track",
     shortName: "Naramata MX",
+    facilityName: "Naramata Private Facility",
+    layoutName: "Main MX Loop",
+    direction: "CW",
+    lat: 49.5961,
+    lon: -119.5892,
+    category: "MOTOCROSS",
+    categoryLabel: "Motocross (MX)",
     location: "Naramata, BC (Private Yard)",
     distanceAwayKm: 14,
     lengthKm: 1.45,
     turns: 9,
     elevationGainM: 18,
-    isPointToPoint: false,
+    isLinearStage: false,
     isCustomPrivate: true,
     svgPath:
       "M 56 138 C 36 112, 48 68, 86 58 C 122 48, 134 86, 166 82 C 198 78, 212 44, 244 64 C 268 80, 256 136, 214 148 C 164 162, 82 168, 56 138 Z",
@@ -210,7 +271,378 @@ const INITIAL_TRACKS = [
       { corner: "Orchard Tabletop Berm", holder: "Alex Rivera", metric: "54 km/h apex", classTag: "MOTO" },
     ],
   },
+  {
+    id: "kelowna-karting",
+    name: "Okanagan Outdoor Sprint Karting",
+    shortName: "Okanagan Karting",
+    category: "OUTDOOR_KARTING",
+    categoryLabel: "Outdoor Sprint Karting",
+    location: "Kelowna, British Columbia",
+    distanceAwayKm: 61,
+    lengthKm: 1.15,
+    turns: 14,
+    elevationGainM: 8,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 44 130 L 128 130 C 148 130, 152 104, 132 98 L 96 88 C 76 82, 84 54, 112 54 L 222 54 C 248 54, 254 84, 232 96 L 194 114 C 178 122, 186 144, 212 146 L 244 148 C 262 150, 258 172, 232 172 L 56 172 C 34 172, 28 144, 44 130 Z",
+    startCoord: { x: 86, y: 130 },
+    highlightCorner: { x: 112, y: 54, name: "Turn 4 Hairpin" },
+    records: {
+      OVERALL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:46.18", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:46.18", date: "Oct 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 4 Hairpin Exit", holder: "Alex Rivera", metric: "84 km/h", classTag: "KART" },
+    ],
+  },
+  {
+    id: "kelowna-indoor-karting",
+    name: "Speeders Indoor ProKarts Kelowna",
+    shortName: "Speeders Indoor",
+    category: "INDOOR_KARTING",
+    categoryLabel: "Indoor Karting",
+    location: "Kelowna, British Columbia",
+    distanceAwayKm: 62,
+    lengthKm: 0.48,
+    turns: 11,
+    elevationGainM: 0,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 52 134 L 138 134 C 154 134, 154 112, 138 112 L 94 112 C 74 112, 74 84, 94 84 L 214 84 C 234 84, 234 112, 214 112 L 184 112 C 168 112, 168 156, 192 156 L 238 156 C 254 156, 254 174, 234 174 L 58 174 C 38 174, 38 134, 52 134 Z",
+    startCoord: { x: 96, y: 134 },
+    highlightCorner: { x: 94, y: 84, name: "Inner Hairpin Chicane" },
+    records: {
+      OVERALL: { holder: "Alex Rivera", vehicle: "Sodikart RSX Electric", time: "0:28.44", date: "Dec 2026" },
+      GT: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Inner Hairpin Exit", holder: "Alex Rivera", metric: "56 km/h", classTag: "IKART" },
+    ],
+  },
+  {
+    id: "penticton-speedway-drift",
+    name: "Penticton Speedway Drift Course",
+    shortName: "Penticton Drift",
+    facilityName: "Penticton Speedway",
+    layoutName: "Infield Figure-8 & Outer Bank",
+    direction: "CW",
+    lat: 49.4552,
+    lon: -119.5638,
+    category: "DRIFT",
+    categoryLabel: "Drift Course",
+    location: "Penticton, British Columbia",
+    distanceAwayKm: 7,
+    lengthKm: 0.4,
+    turns: 4,
+    elevationGainM: 3,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 76 62 L 224 62 C 262 62, 262 148, 224 148 L 76 148 C 38 148, 38 62, 76 62 Z",
+    startCoord: { x: 150, y: 62 },
+    highlightCorner: { x: 248, y: 105, name: "Banked Outer Clipping Zone" },
+    records: {
+      OVERALL: { holder: "J. Kellar", vehicle: "Nissan S14 2JZ Drift", time: "94 pts", date: "Sep 2026" },
+      GT: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Outer Wall Clipping Zone", holder: "J. Kellar", metric: "112 km/h entry", classTag: "DFT" },
+    ],
+  },
+  {
+    id: "penticton-paved-oval",
+    name: "Penticton Speedway 1/4-Mile Paved Oval",
+    shortName: "Penticton Paved Oval",
+    facilityName: "Penticton Speedway",
+    layoutName: "1/4-Mile High-Banked Oval",
+    direction: "CCW",
+    lat: 49.4552,
+    lon: -119.5638,
+    category: "ASPHALT_OVAL",
+    categoryLabel: "Asphalt Oval",
+    location: "Penticton, British Columbia",
+    distanceAwayKm: 7,
+    lengthKm: 0.4,
+    turns: 4,
+    elevationGainM: 4,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 76 62 L 224 62 C 262 62, 262 148, 224 148 L 76 148 C 38 148, 38 62, 76 62 Z",
+    startCoord: { x: 150, y: 62 },
+    highlightCorner: { x: 248, y: 105, name: "Turn 3-4 High Bank" },
+    records: {
+      OVERALL: { holder: "R. Haslam", vehicle: "Late Model Stock Car", time: "0:14.28", date: "Sep 2026" },
+      GT: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 3 Entry Speed", holder: "R. Haslam", metric: "148 km/h", classTag: "OVL" },
+    ],
+  },
+  {
+    id: "merritt-dirt-oval",
+    name: "Nicola Valley 3/8-Mile Clay Dirt Oval",
+    shortName: "Nicola Dirt Oval",
+    category: "DIRT_OVAL",
+    categoryLabel: "Dirt Oval",
+    location: "Merritt, British Columbia",
+    distanceAwayKm: 98,
+    lengthKm: 0.6,
+    turns: 4,
+    elevationGainM: 2,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 74 58 L 226 58 C 268 58, 268 152, 226 152 L 74 152 C 32 152, 32 58, 74 58 Z",
+    startCoord: { x: 150, y: 58 },
+    highlightCorner: { x: 252, y: 105, name: "Turn 4 Clay Cushion" },
+    records: {
+      OVERALL: { holder: "D. Larson", vehicle: "410 Winged Sprint Car", time: "0:13.84", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Dirt Oval Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "D. Larson", vehicle: "410 Winged Sprint Car", time: "0:13.84", date: "Aug 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Dirt Oval Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Dirt Oval Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Backstretch Slide Entry", holder: "D. Larson", metric: "162 km/h", classTag: "DOVL" },
+    ],
+  },
+  {
+    id: "ashcroft-drag-strip",
+    name: "Eagle Motorplex 1/4-Mile Drag Strip",
+    shortName: "Eagle Drag Strip",
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Cache Creek, British Columbia",
+    distanceAwayKm: 185,
+    lengthKm: 0.402,
+    turns: 0,
+    elevationGainM: 1,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 36 105 L 264 105",
+    startCoord: { x: 36, y: 105 },
+    endCoord: { x: 264, y: 105 },
+    highlightCorner: { x: 230, y: 105, name: "1320ft Speed Trap" },
+    records: {
+      OVERALL: { holder: "M. Kosty", vehicle: "Twin-Turbo Pro Mod", time: "0:06.12", date: "Jul 2026" },
+      GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "0:11.18", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "K. Friesen", vehicle: "Turbo Hayabusa", time: "0:07.89", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "60ft Launch Time", holder: "Alex Rivera", metric: "1.64s 60ft", classTag: "DRG" },
+    ],
+  },
+  {
+    id: "kvr-rally-stage",
+    name: "Chute Lake Forestry Stage",
+    shortName: "Chute Lake Stage",
+    category: "STAGE",
+    categoryLabel: "Stage",
+    location: "Naramata / Kelowna, BC",
+    distanceAwayKm: 24,
+    lengthKm: 11.4,
+    turns: 38,
+    elevationGainM: 310,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath:
+      "M 26 160 C 52 132, 84 148, 96 118 C 108 88, 72 78, 114 62 C 156 46, 172 96, 204 82 C 236 68, 228 34, 272 26",
+    startCoord: { x: 26, y: 160 },
+    endCoord: { x: 272, y: 26 },
+    highlightCorner: { x: 114, y: 62, name: "Granite Switchback Crest" },
+    records: {
+      OVERALL: { holder: "B. Semenuk", vehicle: "Subaru WRX ARA25L", time: "6:14.80", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
+      MOTO: { holder: "C. Birch", vehicle: "KTM 500 EXC-F", time: "6:48.15", date: "Sep 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Switchback Gravel Hairpin", holder: "B. Semenuk", metric: "96 km/h", classTag: "RLY" },
+    ],
+  },
+  {
+    id: "okanagan-lake-pwc",
+    name: "Okanagan Lake Closed-Course Buoy Circuit",
+    shortName: "Okanagan PWC Circuit",
+    category: "PWC_BUOY",
+    categoryLabel: "PWC Buoy Course",
+    location: "Penticton, British Columbia",
+    distanceAwayKm: 4,
+    lengthKm: 2.1,
+    turns: 8,
+    elevationGainM: 0,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 48 122 C 36 92, 66 56, 114 64 L 184 78 C 228 86, 264 64, 256 108 C 248 152, 186 156, 134 148 C 86 140, 58 148, 48 122 Z",
+    startCoord: { x: 114, y: 64 },
+    highlightCorner: { x: 252, y: 104, name: "Split Buoy Chicane" },
+    records: {
+      OVERALL: { holder: "T. Mercer", vehicle: "Sea-Doo RXP-X 325", time: "1:12.40", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Marine Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Marine Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Marine Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Marine Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "North Buoy Hairpin", holder: "T. Mercer", metric: "118 km/h", classTag: "PWC" },
+    ],
+  },
+  {
+    id: "apex-snocross-track",
+    name: "Apex Mountain Snocross Circuit",
+    shortName: "Apex Snocross",
+    category: "SNOCROSS",
+    categoryLabel: "Snocross",
+    location: "Apex Mountain, British Columbia",
+    distanceAwayKm: 33,
+    lengthKm: 1.65,
+    turns: 10,
+    elevationGainM: 34,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 42 138 C 28 104, 54 62, 98 58 L 166 52 C 204 48, 224 78, 198 96 L 162 114 C 144 124, 158 148, 188 148 L 236 148 C 262 148, 260 174, 226 174 L 68 172 C 46 172, 48 152, 42 138 Z",
+    startCoord: { x: 98, y: 58 },
+    highlightCorner: { x: 198, y: 96, name: "Timberline Rhythm Step-Up" },
+    records: {
+      OVERALL: { holder: "B. MacLeod", vehicle: "Ski-Doo MXZx 600RS", time: "1:08.15", date: "Dec 2026" },
+      GT: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Uphill Sweeper Berm", holder: "B. MacLeod", metric: "92 km/h", classTag: "SNO" },
+    ],
+  },
+  {
+    id: "iron-dog-xc-stage",
+    name: "Grey Creek Cross-Country Sled Stage",
+    shortName: "Grey Creek Sled XC",
+    category: "SLED_CROSS_COUNTRY",
+    categoryLabel: "Snowmobile Cross-Country",
+    location: "Kootenay Pass, British Columbia",
+    distanceAwayKm: 142,
+    lengthKm: 28.4,
+    turns: 44,
+    elevationGainM: 520,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath:
+      "M 24 156 C 62 150, 82 122, 118 118 C 154 114, 168 76, 206 72 C 238 68, 250 40, 276 28",
+    startCoord: { x: 24, y: 156 },
+    endCoord: { x: 276, y: 28 },
+    highlightCorner: { x: 206, y: 72, name: "Alpine Ridge Traverse" },
+    records: {
+      OVERALL: { holder: "T. Aklestad", vehicle: "Polaris Indy VR1 850", time: "16:42.10", date: "Feb 2026" },
+      GT: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Timberline Creek Crossing", holder: "T. Aklestad", metric: "134 km/h", classTag: "SNO" },
+    ],
+  },
+  {
+    id: "utv-desert-stage",
+    name: "Okanagan Alkali Flats Stage",
+    shortName: "Alkali Flats Stage",
+    category: "STAGE",
+    categoryLabel: "Stage",
+    location: "Osoyoos, British Columbia",
+    distanceAwayKm: 56,
+    lengthKm: 19.8,
+    turns: 27,
+    elevationGainM: 185,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath:
+      "M 28 148 C 68 164, 98 118, 138 124 C 178 130, 194 74, 232 68 C 254 64, 266 44, 276 34",
+    startCoord: { x: 28, y: 148 },
+    endCoord: { x: 276, y: 34 },
+    highlightCorner: { x: 194, y: 74, name: "Sagebrush Whoops Section" },
+    records: {
+      OVERALL: { holder: "C. Guthrie", vehicle: "Polaris RZR Pro R Factory", time: "12:08.55", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Dry Wash Flat-Out Run", holder: "C. Guthrie", metric: "152 km/h", classTag: "UTV" },
+    ],
+  },
 ];
+
+const TRACK_CATEGORY_GROUPS = [
+  {
+    groupName: "Asphalt & Circuit",
+    items: [
+      { id: "ROAD_COURSE", label: "Road Course" },
+      { id: "ASPHALT_OVAL", label: "Asphalt Oval" },
+      { id: "DRIFT", label: "Drift Course" },
+      { id: "AUTOCROSS", label: "Autocross / Gymkhana" },
+    ],
+  },
+  {
+    groupName: "Dirt, MX & Off-Road",
+    items: [
+      { id: "DIRT_OVAL", label: "Dirt Oval" },
+      { id: "MOTOCROSS", label: "Motocross (MX)" },
+      { id: "SUPERCROSS", label: "Supercross (SX)" },
+      { id: "ENDURO", label: "Enduro / Hare Scramble" },
+      { id: "SHORT_COURSE_OFFROAD", label: "Short-Course Off-Road" },
+      { id: "RALLYCROSS", label: "Rallycross (RX)" },
+    ],
+  },
+  {
+    groupName: "Karting",
+    items: [
+      { id: "OUTDOOR_KARTING", label: "Outdoor Sprint Karting" },
+      { id: "INDOOR_KARTING", label: "Indoor Karting" },
+    ],
+  },
+  {
+    groupName: "Stages, Climbs & Straight-Line",
+    items: [
+      { id: "STAGE", label: "Stage" },
+      { id: "HILLCLIMB", label: "Hillclimb" },
+      { id: "DRAG_STRIP", label: "Drag Strip" },
+    ],
+  },
+  {
+    groupName: "Snow & Marine",
+    items: [
+      { id: "SNOCROSS", label: "Snocross" },
+      { id: "SLED_CROSS_COUNTRY", label: "Snowmobile Cross-Country" },
+      { id: "SLED_HILLCLIMB", label: "Snowmobile Hillclimb" },
+      { id: "OFFSHORE_POWERBOAT", label: "Offshore Powerboat" },
+      { id: "PWC_BUOY", label: "PWC Buoy Course" },
+    ],
+  },
+];
+
+const TRACK_CATEGORIES = TRACK_CATEGORY_GROUPS.flatMap((g) => g.items);
 
 const INITIAL_ACTIVITIES = [
   {
@@ -585,7 +1017,7 @@ function ProminentGpsMap({
               stroke="#0F172A"
               strokeWidth="2"
             />
-            {safeTrack.isPointToPoint && safeTrack.endCoord && (
+            {safeTrack.isLinearStage && safeTrack.endCoord && (
               <circle
                 cx={safeTrack.endCoord.x}
                 cy={safeTrack.endCoord.y}
@@ -623,14 +1055,14 @@ function ProminentGpsMap({
           <MapPin className="h-3 w-3 text-[#00D24B]" />
           {safeTrack.name}
         </span>
-        {safeTrack.isPointToPoint && (
+        {safeTrack.isLinearStage && (
           <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-slate-950 shadow-sm">
-            POINT-TO-POINT
+            TIMED STAGE
           </span>
         )}
         {safeTrack.isCustomPrivate && (
           <span className="rounded-full border border-emerald-400/20 bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-md">
-            PRIVATE TRACK
+            {safeTrack.pendingVerification ? "PENDING APPROVAL" : "PRIVATE TRACK"}
           </span>
         )}
       </div>
@@ -659,7 +1091,10 @@ export default function App() {
   const [selectedActivityDetailId, setSelectedActivityDetailId] = useState(null);
   const [selectedTrackDetailId, setSelectedTrackDetailId] = useState(null);
   const [trackLeaderboardClass, setTrackLeaderboardClass] = useState("OVERALL");
-
+  const [selectedTrackCategories, setSelectedTrackCategories] = useState([]);
+  const [trackLayoutFilter, setTrackLayoutFilter] = useState("ALL"); // ALL | LOOP | POINT_TO_POINT
+  const [trackAccessFilter, setTrackAccessFilter] = useState("ALL"); // ALL | PUBLIC | PRIVATE
+  const [showTrackFilterSheet, setShowTrackFilterSheet] = useState(false);
   // Toast Notification Banner
   const [toastMessage, setToastMessage] = useState(null);
   const showToast = (msg) => {
@@ -728,6 +1163,9 @@ export default function App() {
   const [peakLiveSpeedKmh, setPeakLiveSpeedKmh] = useState(0);
   const [realGpsDistanceKm, setRealGpsDistanceKm] = useState(0);
   const [realGpsPoints, setRealGpsPoints] = useState([]);
+  const [currentUserCoords, setCurrentUserCoords] = useState(null);
+  const [detectedTrackId, setDetectedTrackId] = useState("area-27");
+  const [showLayoutPickerModal, setShowLayoutPickerModal] = useState(false);
   const [gpsStatusLabel, setGpsStatusLabel] = useState("Ready");
   const geoWatchIdRef = useRef(null);
   const lastGeoCoordRef = useRef(null);
@@ -790,8 +1228,12 @@ export default function App() {
   const [selectedDisciplineId, setSelectedDisciplineId] = useState("GT");
   const [selectedTrackIdForSave, setSelectedTrackIdForSave] = useState("area-27");
   const [customNewTrackName, setCustomNewTrackName] = useState("");
+  const [customNewTrackCategory, setCustomNewTrackCategory] = useState("ROAD_COURSE");
   const [customNewTrackPrivate, setCustomNewTrackPrivate] = useState(true);
-  const [customNewTrackPointToPoint, setCustomNewTrackPointToPoint] = useState(false);
+  const [customNewTrackLinearStage, setCustomNewTrackLinearStage] = useState(false);
+  const [customLayoutScope, setCustomLayoutScope] = useState("PRIVATE"); // PRIVATE | SUBMIT_PUBLIC
+  const [customLayoutLifespan, setCustomLayoutLifespan] = useState("PERMANENT"); // PERMANENT | SEASONAL
+  const [customSeasonWindow, setCustomSeasonWindow] = useState("May 2026 – Oct 2026");
   const [saveNoteInput, setSaveNoteInput] = useState("");
   const [showOptionalSetupOnSave, setShowOptionalSetupOnSave] = useState(false);
   const [saveSetupInput, setSaveSetupInput] = useState("");
@@ -922,6 +1364,88 @@ export default function App() {
     return Math.min(...liveLaps);
   }, [liveLaps]);
 
+  // Rank closest tracks & layouts based on current GPS coordinates
+  const recommendedTracksByGps = useMemo(() => {
+    const withDistances = tracks.map((trk) => {
+      let distKm = typeof trk.distanceAwayKm === "number" ? trk.distanceAwayKm : 50;
+      if (
+        currentUserCoords &&
+        typeof trk.lat === "number" &&
+        typeof trk.lon === "number"
+      ) {
+        distKm = calcHaversineKm(
+          currentUserCoords.lat,
+          currentUserCoords.lon,
+          trk.lat,
+          trk.lon
+        );
+      }
+      return {
+        ...trk,
+        liveGpsDistanceKm: Number(distKm.toFixed(2)),
+      };
+    });
+    return withDistances.sort((a, b) => a.liveGpsDistanceKm - b.liveGpsDistanceKm);
+  }, [tracks, currentUserCoords]);
+
+  const activeDetectedTrack = useMemo(
+    () =>
+      recommendedTracksByGps.find((t) => t.id === detectedTrackId) ||
+      recommendedTracksByGps[0] ||
+      tracks[0],
+    [recommendedTracksByGps, detectedTrackId, tracks]
+  );
+
+  // Sibling layouts at the exact same motorsport complex (e.g., Main Circuit vs Karting vs Reverse)
+  const siblingFacilityLayouts = useMemo(() => {
+    if (!activeDetectedTrack) return [];
+    const targetFacility = activeDetectedTrack.facilityName || activeDetectedTrack.name;
+    return recommendedTracksByGps.filter(
+      (t) =>
+        (t.facilityName || t.name) === targetFacility ||
+        t.liveGpsDistanceKm <= 2.5
+    );
+  }, [recommendedTracksByGps, activeDetectedTrack]);
+
+  // Passive GPS Geofence check when entering the Record tab
+  useEffect(() => {
+    if (
+      activeTab !== "drive" ||
+      driveMode !== "OUTDOOR_GPS" ||
+      !timerRules.autoDetectCircuitGeofence ||
+      typeof navigator === "undefined" ||
+      !navigator.geolocation
+    ) {
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        setCurrentUserCoords({ lat: latitude, lon: longitude });
+        let nearest = null;
+        let minKm = Infinity;
+        tracks.forEach((trk) => {
+          if (typeof trk.lat === "number" && typeof trk.lon === "number") {
+            const d = calcHaversineKm(latitude, longitude, trk.lat, trk.lon);
+            if (d < minKm) {
+              minKm = d;
+              nearest = trk;
+            }
+          }
+        });
+        if (nearest && minKm <= 3.0) {
+          setDetectedTrackId(nearest.id);
+          setSelectedTrackIdForSave(nearest.id);
+        }
+      },
+      () => {
+        // Ignore silent permission denial until user starts recording
+      },
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 15000 }
+    );
+  }, [activeTab, driveMode, timerRules.autoDetectCircuitGeofence, tracks]);
+
   const seasonStats = useMemo(() => {
     const own = activities.filter((a) => a.isOwnPost);
     const mult = snapshotPeriod === "YEAR" ? 11 : 1;
@@ -962,6 +1486,7 @@ export default function App() {
         (pos) => {
           const { latitude, longitude, speed, accuracy } = pos.coords;
           if (accuracy && accuracy > 65) return;
+          setCurrentUserCoords({ lat: latitude, lon: longitude });
           const prev = lastGeoCoordRef.current;
           if (prev) {
             const deltaKm = calcHaversineKm(prev.lat, prev.lon, latitude, longitude);
@@ -1109,7 +1634,16 @@ export default function App() {
     if (driveMode === "SIM_RIG") {
       setSelectedDisciplineId("SIM_RACING");
     } else if (realGpsDistanceKm > 0.05) {
-      setSelectedDisciplineId("HILLCLIMB");
+      if (detectedTrackId) {
+        setSelectedTrackIdForSave(detectedTrackId);
+      } else if (recommendedTracksByGps[0]) {
+        setSelectedTrackIdForSave(recommendedTracksByGps[0].id);
+      }
+      if (activeDetectedTrack?.category === "OUTDOOR_KARTING") {
+        setSelectedDisciplineId("KARTING");
+      } else if (activeDetectedTrack?.category === "HILLCLIMB") {
+        setSelectedDisciplineId("HILLCLIMB");
+      }
     } else if (selectedDisciplineId === "SIM_RACING") {
       setSelectedDisciplineId("GT");
     }
@@ -1124,22 +1658,39 @@ export default function App() {
 
     if (customNewTrackName.trim()) {
       const measuredLengthKm = Number(realGpsDistanceKm.toFixed(2));
+      const activeWindowLabel =
+        customLayoutLifespan === "SEASONAL" && customSeasonWindow.trim()
+          ? customSeasonWindow.trim()
+          : null;
       const newTrack = {
         id: `custom-${Date.now()}`,
         name: customNewTrackName.trim(),
         shortName: customNewTrackName.trim(),
-        location: customNewTrackPrivate ? "Saved Private Road / Track" : "Community Custom Route",
+        facilityName: activeDetectedTrack?.facilityName || customNewTrackName.trim(),
+        layoutName: customNewTrackName.trim(),
+        activeSeasonWindow: activeWindowLabel,
+        lat: currentUserCoords?.lat ?? activeDetectedTrack?.lat,
+        lon: currentUserCoords?.lon ?? activeDetectedTrack?.lon,
+        category: customNewTrackCategory,
+        categoryLabel:
+          TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
+          "Road Course",
+        location:
+          customLayoutScope === "SUBMIT_PUBLIC"
+            ? `${activeDetectedTrack?.location || "Venue"} (Unlisted • Pending Approval)`
+            : "Personal / Club Layout (Unlisted)",
         distanceAwayKm: 0,
         lengthKm: measuredLengthKm,
         turns: 6,
-        elevationGainM: customNewTrackPointToPoint ? 65 : 15,
-        isPointToPoint: customNewTrackPointToPoint,
-        isCustomPrivate: customNewTrackPrivate,
-        svgPath: customNewTrackPointToPoint
+        elevationGainM: customNewTrackLinearStage ? 65 : 15,
+        isLinearStage: customNewTrackLinearStage,
+        isCustomPrivate: true,
+        pendingVerification: customLayoutScope === "SUBMIT_PUBLIC",
+        svgPath: customNewTrackLinearStage
           ? "M 28 164 C 66 146, 88 112, 134 106 C 176 100, 194 64, 266 32"
           : "M 54 136 C 34 104, 52 56, 98 52 C 144 48, 162 84, 198 78 C 234 72, 256 108, 232 142 C 204 172, 82 168, 54 136 Z",
         startCoord: { x: 28, y: 164 },
-        endCoord: customNewTrackPointToPoint ? { x: 266, y: 32 } : undefined,
+        endCoord: customNewTrackLinearStage ? { x: 266, y: 32 } : undefined,
         highlightCorner: { x: 168, y: 84, name: "Mid-Run Apex" },
         records: {
           OVERALL: {
@@ -1261,103 +1812,15 @@ export default function App() {
     setLiveCalories(0);
     setGpsStatusLabel("Ready");
     setCustomNewTrackName("");
+    setCustomLayoutScope("PRIVATE");
+    setCustomLayoutLifespan("PERMANENT");
     setSaveNoteInput("");
     setSaveSetupInput("");
     setActiveTab("feed");
-    showToast("Saved to your Stint logbook!");
-  };
-
-  // Split & Trim Stationary Idle Tool
-  const handleApplyStintSplit = () => {
-    if (!splitTargetStint) return;
-    const firstLaps = Math.max(1, Math.min(splitTargetStint.laps - 1, splitAfterLap));
-    const secondLaps = Math.max(1, splitTargetStint.laps - firstLaps);
-    setTodayStints((prev) =>
-      prev.flatMap((st) => {
-        if (st.id !== splitTargetStint.id) return [st];
-        return [
-          {
-            ...st,
-            id: `${st.id}-a`,
-            name: `${st.name} (Part 1)`,
-            laps: firstLaps,
-          },
-          {
-            ...st,
-            id: `${st.id}-b`,
-            name: `${st.name} (Part 2 • ${trimIdleMinutes}m Idle Trimmed)`,
-            laps: secondLaps,
-            bestLapSec: Number((st.bestLapSec - 0.34).toFixed(2)),
-          },
-        ];
-      })
-    );
-    setSplitTargetStint(null);
-    showToast(`Split session & trimmed ${trimIdleMinutes}m stationary idle`);
-  };
-
-  // Publish Sim Queue Item (Public vs Private)
-  const handlePublishSimQueueItem = (item, makePublic) => {
-    const newSimPost = {
-      id: `sim-post-${Date.now()}`,
-      isOwnPost: true,
-      driverName: userAccount.name,
-      driverHandle: "@arivera_gt3",
-      avatarInitials: "AR",
-      dateLabel: `Just now • ${item.platform}`,
-      title: `Sim Session — ${item.laps} Laps Logged`,
-      trackId: "laguna-seca",
-      trackName: item.platform,
-      trackLocation: "Sim Telemetry Log",
-      discipline: "SIM_RACING",
-      disciplineLabel: "Sim Racing",
-      vehicle: item.summary,
-      isSim: true,
-      totalLaps: item.laps,
-      bestLap: item.bestLap,
-      theoreticalBest: item.bestLap,
-      distanceKm: Number((item.laps * 4.2).toFixed(1)),
-      seatTime: "52m",
-      topSpeedKmh: 268,
-      avgHr: item.hrBlended ? item.avgBpm : null,
-      maxHr: item.hrBlended ? item.maxBpm : null,
-      activeCalories: item.hrBlended ? 518 : null,
-      cardioStrain: item.hrBlended ? 13.6 : null,
-      zone45Minutes: item.hrBlended ? 24 : null,
-      sweatLossMl: item.hrBlended ? 680 : null,
-      biometricSource: item.hrBlended ? "Apple Health / Garmin HR Stream" : null,
-      kudosCount: 1,
-      hasKudosed: true,
-      comments: [],
-      stintsBreakdown: [
-        { name: item.summary, laps: item.laps, best: item.bestLap, avgHr: item.avgBpm },
-      ],
-      setupNotes: "",
-      visibility: {
-        lapTimes: makePublic,
-        gpsMap: makePublic,
-        photos: makePublic,
-        onboardVideo: makePublic,
-        setupNotes: false,
-      },
-      achievements: [
-        {
-          id: `sim-ach-${Date.now()}`,
-          medal: "SILVER",
-          isPersonalPrivate: true,
-          label: `Personal Sim Log Saved: ${item.laps} Laps`,
-          sub: item.platform,
-        },
-      ],
-      media: [],
-    };
-    setActivities((prev) => [newSimPost, ...prev]);
-    setPendingSimQueue((prev) => prev.filter((q) => q.id !== item.id));
-    setActiveTab("feed");
     showToast(
-      makePublic
-        ? "Sim session published publicly to your feed"
-        : "Sim session saved privately to your logbook"
+      customNewTrackName.trim() && customLayoutScope === "SUBMIT_PUBLIC"
+        ? "Session saved! New layout stays unlisted until approved."
+        : "Saved to your Stint logbook!"
     );
   };
 
@@ -1418,6 +1881,47 @@ export default function App() {
       );
     }
     setBlendTarget(null);
+  };
+
+  const handlePublishSimQueueItem = (item, isPublic) => {
+    const created = {
+      id: `sim-pub-${Date.now()}`,
+      isOwnPost: true,
+      driverName: userAccount.name,
+      driverHandle: "@arivera_gt3",
+      avatarInitials: "AR",
+      dateLabel: `Just now • ${item.platform}`,
+      title: item.summary,
+      trackId: "laguna-seca",
+      trackName: "WeatherTech Raceway Laguna Seca",
+      trackLocation: "Sim Racing",
+      discipline: "SIM_RACING",
+      disciplineLabel: "Sim Racing",
+      vehicle: item.platform,
+      isSim: true,
+      totalLaps: item.laps,
+      bestLap: item.bestLap,
+      theoreticalBest: item.bestLap,
+      distanceKm: Number((item.laps * 3.6).toFixed(1)),
+      seatTime: "32m",
+      topSpeedKmh: 242,
+      avgHr: item.avgBpm || null,
+      maxHr: item.maxBpm || null,
+      kudosCount: 1,
+      hasKudosed: true,
+      comments: [],
+      stintsBreakdown: [],
+      setupNotes: "",
+      privacyLevel: isPublic ? "EVERYONE" : "ONLY_YOU",
+      isPrivate: !isPublic,
+      visibility: { ...defaultVisibility },
+      achievements: [],
+      media: [],
+    };
+    setActivities((prev) => [created, ...prev]);
+    setPendingSimQueue((prev) => prev.filter((q) => q.id !== item.id));
+    setActiveTab("feed");
+    showToast(isPublic ? "Sim session posted to feed!" : "Saved private sim session");
   };
 
   // Manual Activity / Logger Import Handler
@@ -2281,1399 +2785,624 @@ export default function App() {
   // TAB 2: TRACKS (CIRCUITS, HILL CLIMBS & CUSTOM PRIVATE LOOPS)
   // =========================================================================
   const renderTracksTab = () => {
+    const toggleTrackCategory = (catId) => {
+      setSelectedTrackCategories((prev) =>
+        prev.includes(catId) ? prev.filter((id) => id !== catId) : [...prev, catId]
+      );
+    };
+
+    const activeFilterCount =
+      selectedTrackCategories.length +
+      (trackLayoutFilter !== "ALL" ? 1 : 0) +
+      (trackAccessFilter !== "ALL" ? 1 : 0);
+
+    const filteredTracks = tracks.filter((t) => {
+      if (t.pendingVerification && trackAccessFilter !== "PRIVATE") {
+        return false;
+      }
+      const catMatch =
+        selectedTrackCategories.length === 0 ||
+        selectedTrackCategories.includes(t.category || "ROAD_COURSE");
+      const layoutMatch =
+        trackLayoutFilter === "ALL" ||
+        (trackLayoutFilter === "LINEAR_STAGE" ? Boolean(t.isLinearStage) : !t.isLinearStage);
+      const accessMatch =
+        trackAccessFilter === "ALL" ||
+        (trackAccessFilter === "PRIVATE" ? Boolean(t.isCustomPrivate) : !t.isCustomPrivate);
+      return catMatch && layoutMatch && accessMatch;
+    });
+
+    const resetAllTrackFilters = () => {
+      setSelectedTrackCategories([]);
+      setTrackLayoutFilter("ALL");
+      setTrackAccessFilter("ALL");
+    };
+
     return (
       <div className="space-y-4 pb-24">
         <div className="flex items-center justify-between">
-          <h1 className="text-base font-black">Tracks &amp; Records</h1>
+          <div>
+            <h1 className="text-base font-black">Tracks &amp; Records</h1>
+            <p className="text-[11px] text-slate-500">
+              {activeFilterCount === 0
+                ? `All ${tracks.length} circuits, ovals & timed stages`
+                : `${filteredTracks.length} matching venue${
+                    filteredTracks.length === 1 ? "" : "s"
+                  } • ${activeFilterCount} filter${activeFilterCount === 1 ? "" : "s"} active`}
+            </p>
+          </div>
           <button
             onClick={() => {
               setPlusTab("CUSTOM_TRACK");
               setShowPlusSheet(true);
             }}
-            className="inline-flex items-center gap-1 rounded-full bg-[#00B140] px-3 py-1.5 text-xs font-black text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-[#00B140] px-3 py-1.5 text-xs font-black text-white shadow-sm"
           >
             <Plus className="h-3.5 w-3.5" /> Name Track
           </button>
         </div>
 
-        {tracks.map((track) => (
-          <div
-            key={track.id}
-            onClick={() => setSelectedTrackDetailId(track.id)}
-            className={`cursor-pointer rounded-2xl border p-4 shadow-sm space-y-3 transition ${
-              darkMode
-                ? "border-slate-800 bg-slate-900 hover:border-[#00B140]/60"
-                : "border-slate-200 bg-white hover:border-[#00B140]"
+        {/* Strava-Style Horizontal Scrollable Filter Strip + Configurator (+) Button */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowTrackFilterSheet(true)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-black transition ${
+              activeFilterCount > 0
+                ? "bg-[#00B140] text-white shadow-sm"
+                : darkMode
+                ? "bg-slate-900 text-white ring-1 ring-slate-700 hover:border-[#00B140]"
+                : "bg-white text-slate-900 ring-1 ring-slate-300 hover:border-[#00B140]"
             }`}
           >
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-black">{track.name}</h2>
-                <p className="text-xs text-slate-500">
-                  {track.location} • {track.lengthKm} km
-                </p>
-              </div>
-              <span className="font-mono text-xs font-black text-[#00B140]">
-                {track.records.OVERALL.time}
-              </span>
-            </div>
+            <Sliders className="h-3.5 w-3.5" />
+            <span>Filters</span>
+            <span
+              className={`ml-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-black ${
+                activeFilterCount > 0
+                  ? "bg-white text-[#00B140]"
+                  : "bg-[#00B140]/15 text-[#00B140]"
+              }`}
+            >
+              {activeFilterCount > 0 ? activeFilterCount : "+"}
+            </span>
+          </button>
 
-            <ProminentGpsMap track={track} darkMode={darkMode} compact />
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button
+              onClick={resetAllTrackFilters}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                activeFilterCount === 0
+                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950"
+                  : darkMode
+                  ? "bg-slate-900 text-slate-400 ring-1 ring-slate-800"
+                  : "bg-white text-slate-600 ring-1 ring-slate-200"
+              }`}
+            >
+              All
+            </button>
+
+            {TRACK_CATEGORIES.map((cat) => {
+              const isSelected = selectedTrackCategories.includes(cat.id);
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => toggleTrackCategory(cat.id)}
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                    isSelected
+                      ? "bg-[#00B140] text-white shadow-sm"
+                      : darkMode
+                      ? "bg-slate-900 text-slate-400 ring-1 ring-slate-800 hover:text-white"
+                      : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-slate-900"
+                  }`}
+                >
+                  {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
           </div>
-        ))}
+        </div>
+
+        {/* Active Filter Summary Chips (when configured) */}
+        {activeFilterCount > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {selectedTrackCategories.map((catId) => {
+              const catObj = TRACK_CATEGORIES.find((c) => c.id === catId);
+              if (!catObj) return null;
+              return (
+                <button
+                  key={catId}
+                  onClick={() => toggleTrackCategory(catId)}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#00B140]/15 px-2.5 py-1 text-[11px] font-black text-[#00B140]"
+                >
+                  <span>{catObj.label}</span>
+                  <X className="h-3 w-3" />
+                </button>
+              );
+            })}
+            {trackLayoutFilter !== "ALL" && (
+              <button
+                onClick={() => setTrackLayoutFilter("ALL")}
+                className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-black text-amber-600"
+              >
+                <span>
+                  {trackLayoutFilter === "LINEAR_STAGE" ? "Timed Stage" : "Closed Circuit"}
+                </span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+            {trackAccessFilter !== "ALL" && (
+              <button
+                onClick={() => setTrackAccessFilter("ALL")}
+                className="inline-flex items-center gap-1 rounded-full bg-slate-500/15 px-2.5 py-1 text-[11px] font-black text-slate-600"
+              >
+                <span>{trackAccessFilter === "PRIVATE" ? "Private Venues" : "Public Venues"}</span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+            <button
+              onClick={resetAllTrackFilters}
+              className="px-2 py-1 text-[11px] font-black text-slate-400 hover:text-rose-500"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
+
+        {/* Filtered Track Cards */}
+        {filteredTracks.length === 0 ? (
+          <div
+            className={`rounded-3xl border p-8 text-center space-y-2 ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <p className="text-sm font-black">No venues match this exact filter combination</p>
+            <p className="text-xs text-slate-500">
+              Try removing one of your selected filters or create a custom venue.
+            </p>
+            <button
+              onClick={resetAllTrackFilters}
+              className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#00B140] px-4 py-2 text-xs font-black text-white"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          filteredTracks.map((trk) => {
+            const overallRec = trk.records?.OVERALL || {
+              holder: "—",
+              vehicle: "—",
+              time: "—",
+            };
+            return (
+              <div
+                key={trk.id}
+                onClick={() => setSelectedTrackDetailId(trk.id)}
+                className={`cursor-pointer rounded-3xl border p-4 shadow-sm transition hover:-translate-y-0.5 ${
+                  darkMode
+                    ? "border-slate-800/90 bg-slate-900 hover:border-[#00B140]/60"
+                    : "border-slate-200/90 bg-white hover:border-[#00B140]"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-[#00B140]/12 px-2.5 py-0.5 text-[10px] font-black text-[#00B140]">
+                        {trk.categoryLabel || "Road Course"}
+                      </span>
+                      {trk.activeSeasonWindow && (
+                        <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black text-amber-600">
+                          {trk.activeSeasonWindow}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        {trk.location}
+                      </span>
+                    </div>
+                    <h2 className="mt-1.5 text-[15px] font-black">{trk.name}</h2>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-[10px] font-bold uppercase text-slate-500">Course Record</p>
+                    <p className="font-mono text-sm font-black text-[#00B140]">
+                      {overallRec.time}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-3">
+                  <ProminentGpsMap
+                    track={trk}
+                    darkMode={darkMode}
+                    compact
+                    onClickTrack={() => setSelectedTrackDetailId(trk.id)}
+                  />
+                </div>
+
+                <div className="mt-3 flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-slate-500">
+                    <Trophy className="h-3.5 w-3.5 text-amber-500" />
+                    {overallRec.holder} • {overallRec.vehicle}
+                  </span>
+                  <span className="font-black text-[#00B140]">Records →</span>
+                </div>
+              </div>
+            );
+          })
+        )}
+
+        {/* Car-Configurator Style Multi-Category Filter Sheet */}
+        {showTrackFilterSheet && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+            <div
+              className={`max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-5 shadow-2xl space-y-5 ${
+                darkMode ? "border-slate-800 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-900"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-black">Configure Venue Filters</h2>
+                  <p className="text-xs text-slate-500">
+                    Select one or multiple motorsport disciplines &amp; formats
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowTrackFilterSheet(false)}
+                  className="rounded-full bg-slate-500/10 p-2"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Course Format */}
+              <div className="space-y-2">
+                <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                  Course Format
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: "ALL", label: "All Formats" },
+                    { id: "LOOP", label: "Closed Circuit" },
+                    { id: "LINEAR_STAGE", label: "Timed Stage" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => setTrackLayoutFilter(opt.id)}
+                      className={`rounded-xl py-2 text-xs font-black transition ${
+                        trackLayoutFilter === opt.id
+                          ? "bg-[#00B140] text-white"
+                          : "bg-slate-500/10 text-slate-500"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Venue Access */}
+              <div className="space-y-2">
+                <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                  Venue Access
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: "ALL", label: "All Venues" },
+                    { id: "PUBLIC", label: "Public" },
+                    { id: "PRIVATE", label: "Private" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      onClick={() => setTrackAccessFilter(opt.id)}
+                      className={`rounded-xl py-2 text-xs font-black transition ${
+                        trackAccessFilter === opt.id
+                          ? "bg-[#00B140] text-white"
+                          : "bg-slate-500/10 text-slate-500"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Grouped Motorsport Categories */}
+              {TRACK_CATEGORY_GROUPS.map((grp) => (
+                <div key={grp.groupName} className="space-y-2">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                    {grp.groupName}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {grp.items.map((item) => {
+                      const active = selectedTrackCategories.includes(item.id);
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => toggleTrackCategory(item.id)}
+                          className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                            active
+                              ? "bg-[#00B140] text-white"
+                              : "bg-slate-500/10 text-slate-500"
+                          }`}
+                        >
+                          {active && <Check className="h-3 w-3 stroke-[3]" />}
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              <div className="flex items-center gap-2 pt-2">
+                <button
+                  onClick={resetAllTrackFilters}
+                  className="flex-1 rounded-2xl bg-slate-500/10 py-3 text-xs font-black text-slate-500"
+                >
+                  Reset
+                </button>
+                <button
+                  onClick={() => setShowTrackFilterSheet(false)}
+                  className="flex-[2] rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white shadow-md"
+                >
+                  Show {filteredTracks.length} Venue{filteredTracks.length === 1 ? "" : "s"}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   };
 
   // =========================================================================
-  // TAB 3: DRIVE (STRAVA-SIMPLE RECORD + SIMULATOR TIME)
+  // TAB 3: DRIVE / RECORD (LIVE GPS & SIM RIG TELEMETRY HUD)
   // =========================================================================
   const renderDriveTab = () => {
-    const isSessionActive = timerStatus !== "IDLE";
+    const displaySpeed =
+      speedUnit === "MPH" ? Math.round(liveSpeedKmh * 0.621371) : liveSpeedKmh;
 
     return (
       <div className="space-y-4 pb-24">
-        {/* Mode Switcher — Hidden once a session is started (Strava-style focus lock) */}
-        {!isSessionActive && (
-          <div
-            className={`grid grid-cols-2 gap-1.5 rounded-2xl border p-1.5 ${
-              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-            }`}
-          >
-            <button
-              onClick={() => setDriveMode("OUTDOOR_GPS")}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition ${
-                driveMode === "OUTDOOR_GPS"
-                  ? "bg-[#00B140] text-white shadow"
-                  : "text-slate-500"
-              }`}
-            >
-              <Navigation className="h-4 w-4" /> Outdoor Track GPS
-            </button>
-            <button
-              onClick={() => setDriveMode("SIM_RIG")}
-              className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition ${
-                driveMode === "SIM_RIG"
-                  ? "bg-[#00B140] text-white shadow"
-                  : "text-slate-500"
-              }`}
-            >
-              <Cpu className="h-4 w-4" /> Sim Racing
-            </button>
-          </div>
-        )}
-
-        {/* Main Live Telemetry Timer Card */}
+        {/* Mode Switcher: Outdoor GPS vs Sim Racing */}
         <div
-          className={`relative overflow-hidden rounded-3xl border p-6 shadow-lg transition-all ${
-            darkMode
-              ? "border-slate-800 bg-[radial-gradient(circle_at_top,_rgba(0,177,64,0.16),_rgba(15,23,42,0.98)_65%)]"
-              : "border-slate-200/90 bg-[radial-gradient(circle_at_top,_rgba(0,177,64,0.10),_rgba(255,255,255,0.99)_65%)]"
+          className={`grid grid-cols-2 rounded-2xl p-1 text-xs font-black ${
+            darkMode ? "bg-slate-900 border border-slate-800" : "bg-slate-200/80"
           }`}
         >
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-52 w-80 -translate-x-1/2 rounded-full bg-[#00B140]/15 blur-3xl" />
+          <button
+            onClick={() => setDriveMode("OUTDOOR_GPS")}
+            className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 transition ${
+              driveMode === "OUTDOOR_GPS"
+                ? "bg-[#00B140] text-white shadow-sm"
+                : "text-slate-500"
+            }`}
+          >
+            <Navigation className="h-3.5 w-3.5" /> Outdoor GPS
+          </button>
+          <button
+            onClick={() => setDriveMode("SIM_RIG")}
+            className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 transition ${
+              driveMode === "SIM_RIG"
+                ? "bg-[#00B140] text-white shadow-sm"
+                : "text-slate-500"
+            }`}
+          >
+            <Cpu className="h-3.5 w-3.5" /> Sim Racing
+          </button>
+        </div>
 
-          <div className="relative flex items-center justify-between">
+        {/* Main Telemetry Timer Card */}
+        <div
+          className={`relative overflow-hidden rounded-3xl border p-6 text-center shadow-lg ${
+            darkMode
+              ? "border-slate-800 bg-[radial-gradient(ellipse_at_top,_rgba(0,177,64,0.22),_rgba(9,13,22,0.98)_70%)]"
+              : "border-slate-200 bg-[radial-gradient(ellipse_at_top,_rgba(0,177,64,0.12),_rgba(255,255,255,0.98)_70%)]"
+          }`}
+        >
+          <div className="flex items-center justify-between text-[11px] font-black">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140]/15 px-3 py-1 text-[#00B140]">
+              <Radio className="h-3 w-3" />
+              {driveMode === "SIM_RIG" ? "Sim Rig Log" : gpsStatusLabel}
+            </span>
             <button
-              onClick={() => {
-                setBleStatusNotice(null);
-                setShowHrSensorModal(true);
-              }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-black transition ${
+              onClick={() => setShowHrSensorModal(true)}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
                 hrmConnected
-                  ? "bg-rose-500/15 text-rose-500 ring-1 ring-rose-500/30"
-                  : darkMode
-                  ? "bg-slate-950/80 text-slate-300 ring-1 ring-slate-800 hover:border-[#00B140]"
-                  : "bg-slate-100 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-200/70"
+                  ? "bg-rose-500/15 text-rose-500"
+                  : "bg-slate-500/10 text-slate-500"
               }`}
             >
-              <Heart className="h-3.5 w-3.5 fill-current" />
-              {hrmConnected && connectedHrSource
-                ? `${liveBpm} BPM • ${connectedHrSource.name}`
-                : "Connect HR"}
+              <Heart className="h-3 w-3" />
+              {hrmConnected ? `${liveBpm} BPM` : "Pair HR"}
             </button>
-
-            {isSessionActive ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140]/15 px-3.5 py-1.5 text-xs font-black text-[#00B140] ring-1 ring-[#00B140]/30">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#00B140]" />
-                {driveMode === "SIM_RIG" ? "Sim Racing" : "Outdoor Track GPS"}
-              </span>
-            ) : null}
           </div>
 
-          <div className="relative my-8 flex flex-col items-center justify-center text-center">
-            <div
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] ${
-                darkMode
-                  ? "bg-emerald-500/10 text-[#00E054] ring-1 ring-emerald-500/20"
-                  : "bg-emerald-50 text-[#009937] ring-1 ring-emerald-200"
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  timerStatus === "RECORDING" ? "animate-ping bg-[#00E054]" : "bg-[#00B140]"
-                }`}
-              />
-              {driveMode === "SIM_RIG" ? "Sim Racing" : gpsStatusLabel}
-            </div>
-            <p className="mt-3 font-mono text-6xl font-black tracking-tight tabular-nums">
+          {/* Primary Clock */}
+          <div className="my-6">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+              Elapsed Stint Time
+            </p>
+            <p className="mt-1 font-mono text-5xl font-black tracking-tight tabular-nums">
               {formatTimerClock(elapsedSec)}
             </p>
           </div>
 
-          {/* Live Metrics Row */}
-          {driveMode === "OUTDOOR_GPS" ? (
-            <div className={`grid grid-cols-3 gap-2 rounded-2xl border p-3.5 text-center ${darkMode ? "border-slate-800/80 bg-slate-950/70" : "border-slate-200/70 bg-white/80"}`}>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Speed</p>
-                <p className="mt-0.5 text-base font-black tabular-nums">{liveSpeedKmh} km/h</p>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Laps</p>
-                <p className="mt-0.5 text-base font-black tabular-nums">{liveLaps.length}</p>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Distance</p>
-                <p className="mt-0.5 text-base font-black tabular-nums">{realGpsDistanceKm.toFixed(2)} km</p>
-              </div>
+          {/* 3 Live Telemetry Metrics */}
+          <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-500/5 p-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase text-slate-500">Speed</p>
+              <p className="mt-0.5 text-base font-black tabular-nums">
+                {driveMode === "SIM_RIG" ? "—" : `${displaySpeed} ${speedUnit === "MPH" ? "mph" : "km/h"}`}
+              </p>
             </div>
-          ) : (
-            <div className={`grid grid-cols-2 gap-2 rounded-2xl border p-3.5 text-center ${darkMode ? "border-slate-800/80 bg-slate-950/70" : "border-slate-200/70 bg-white/80"}`}>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Heart Rate</p>
-                <p className="mt-0.5 text-base font-black text-rose-500 tabular-nums">
-                  {hrmConnected ? `${liveBpm} bpm` : "Not Connected"}
+            <div>
+              <p className="text-[10px] font-bold uppercase text-slate-500">Distance</p>
+              <p className="mt-0.5 text-base font-black tabular-nums">
+                {driveMode === "SIM_RIG" ? "—" : `${realGpsDistanceKm.toFixed(2)} km`}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold uppercase text-slate-500">Laps / Passes</p>
+              <p className="mt-0.5 text-base font-black text-[#00B140] tabular-nums">
+                {liveLaps.length}
+              </p>
+            </div>
+          </div>
+
+          {/* Automatic GPS Venue & Layout/Direction Detector (Simple & Clean) */}
+          {driveMode === "OUTDOOR_GPS" && activeDetectedTrack && (
+            <div
+              className={`mt-4 flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left ${
+                darkMode
+                  ? "border-slate-800 bg-slate-950/80"
+                  : "border-slate-200 bg-slate-50"
+              }`}
+            >
+              <div className="min-w-0 flex-1 pr-2">
+                <div className="flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#00B140]" />
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#00B140]">
+                    {activeDetectedTrack.liveGpsDistanceKm <= 3
+                      ? "GPS Venue Detected"
+                      : "Nearest Venue"}
+                  </span>
+                </div>
+                <p className="mt-0.5 truncate text-xs font-black">
+                  {activeDetectedTrack.name}
+                </p>
+                <p className="truncate text-[11px] text-slate-500">
+                  {activeDetectedTrack.categoryLabel} •{" "}
+                  {activeDetectedTrack.liveGpsDistanceKm} km away
                 </p>
               </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Calories</p>
-                <p className="mt-0.5 text-base font-black tabular-nums">
-                  {hrmConnected ? `${Math.round(liveCalories)} kcal` : "—"}
-                </p>
-              </div>
+              <button
+                onClick={() => setShowLayoutPickerModal(true)}
+                className="shrink-0 rounded-full bg-slate-500/10 px-3 py-1.5 text-[11px] font-black text-slate-600 hover:bg-[#00B140] hover:text-white transition"
+              >
+                {siblingFacilityLayouts.length > 1 ? "Switch" : "Change"}
+              </button>
             </div>
           )}
 
-          {/* Strava-Style Big Record Controls */}
-          <div className="mt-7 flex items-center justify-center gap-4">
+          {/* Primary Start / Lap / Finish Controls */}
+          <div className="mt-6 flex items-center justify-center gap-3">
             {timerStatus === "IDLE" && (
               <button
                 onClick={handleStartOrResumeTimer}
-                className="flex h-22 w-22 items-center justify-center rounded-full bg-gradient-to-br from-[#00D24B] to-[#009937] text-sm font-black uppercase tracking-widest text-white shadow-xl shadow-[#00B140]/35 ring-4 ring-[#00B140]/20 transition active:scale-95"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#00D24B] to-[#009937] py-4 text-sm font-black text-white shadow-lg shadow-[#00B140]/30 active:scale-[0.99]"
               >
-                Start
+                <Play className="h-4 w-4 fill-current" /> Start Stint
               </button>
             )}
 
             {timerStatus === "RECORDING" && (
               <>
-                {driveMode === "OUTDOOR_GPS" && (
-                  <button
-                    onClick={handleManualLapSplit}
-                    className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-500/30 text-xs font-black"
-                  >
-                    Lap
-                  </button>
-                )}
+                <button
+                  onClick={handleManualLapSplit}
+                  className="flex-1 rounded-2xl bg-slate-900 py-4 text-xs font-black text-white dark:bg-slate-800"
+                >
+                  + Mark Lap
+                </button>
                 <button
                   onClick={() => setTimerStatus("PAUSED")}
-                  className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-lg transition active:scale-95"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-amber-500 py-4 text-xs font-black text-slate-950"
                 >
-                  <Pause className="h-7 w-7 fill-current" />
+                  <Pause className="h-4 w-4 fill-current" /> Pause
+                </button>
+                <button
+                  onClick={handleOpenSaveStint}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#00B140] py-4 text-xs font-black text-white"
+                >
+                  <Square className="h-3.5 w-3.5 fill-current" /> Finish
                 </button>
               </>
             )}
 
             {timerStatus === "PAUSED" && (
-              <div className="flex flex-col items-center gap-4">
-                <div className="flex items-center justify-center gap-4">
-                  <button
-                    onClick={handleStartOrResumeTimer}
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-[#00B140] text-white shadow-md"
-                  >
-                    <Play className="h-6 w-6 fill-current" />
-                  </button>
-                  <button
-                    onClick={handleOpenSaveStint}
-                    className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-950 text-xs font-black uppercase tracking-wider text-white ring-2 ring-[#00B140]"
-                  >
-                    Finish
-                  </button>
-                </div>
+              <>
                 <button
-                  onClick={() => {
-                    setTimerStatus("IDLE");
-                    setElapsedSec(0);
-                    setCurrentLapSec(0);
-                    setLiveLaps([]);
-                    setRealGpsDistanceKm(0);
-                    setRealGpsPoints([]);
-                    setPeakLiveSpeedKmh(0);
-                    setLiveCalories(0);
-                    showToast("Session discarded");
-                  }}
-                  className="text-xs font-bold text-slate-400 hover:text-rose-500"
+                  onClick={handleStartOrResumeTimer}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-slate-900 py-4 text-xs font-black text-white dark:bg-slate-800"
                 >
-                  Discard Session
+                  <Play className="h-3.5 w-3.5 fill-current" /> Resume
                 </button>
-              </div>
+                <button
+                  onClick={handleOpenSaveStint}
+                  className="flex-[2] inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#00B140] py-4 text-xs font-black text-white shadow-md"
+                >
+                  <Check className="h-4 w-4" /> Save Session
+                </button>
+              </>
             )}
           </div>
         </div>
 
-        {/* Sim Rig Connections & Ready-to-Review Queue (Only when idle) */}
-        {!isSessionActive && driveMode === "SIM_RIG" && (
+        {/* Sim Rig Queue (when in Sim Racing mode) */}
+        {driveMode === "SIM_RIG" && (
           <div
-            className={`rounded-2xl border p-4 space-y-3 ${
+            className={`rounded-3xl border p-4 space-y-3 ${
               darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
             }`}
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
-                Sim Accounts &amp; Log Files
-              </h3>
+              <div>
+                <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
+                  Sim Telemetry Staging Queue
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Import .FIT / .CSV / .GPX telemetry or review iRacing auto-syncs
+                </p>
+              </div>
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1 rounded-full bg-[#00B140]/15 px-2.5 py-1 text-[11px] font-black text-[#00B140]"
+                className="inline-flex items-center gap-1 rounded-full bg-[#00B140] px-3 py-1.5 text-xs font-black text-white"
               >
-                <Upload className="h-3 w-3" /> Upload File
+                <Upload className="h-3.5 w-3.5" /> Import File
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { key: "iracing", label: "iRacing" },
-                { key: "assettoCorsa", label: "Assetto Corsa / EVO" },
-                { key: "leMansUltimate", label: "Le Mans Ultimate" },
-              ].map((sim) => {
-                const connected = simConnections[sim.key];
-                return (
-                  <button
-                    key={sim.key}
-                    onClick={() => {
-                      setSimConnections((prev) => ({
-                        ...prev,
-                        [sim.key]: !prev[sim.key],
-                      }));
-                      showToast(
-                        !connected
-                          ? `${sim.label} connected`
-                          : `${sim.label} disconnected`
-                      );
-                    }}
-                    className={`rounded-xl border p-2.5 text-center text-xs font-black transition ${
-                      connected
-                        ? "border-[#00B140] bg-[#00B140]/10 text-[#00B140]"
-                        : darkMode
-                        ? "border-slate-800 bg-slate-950 text-slate-500"
-                        : "border-slate-200 bg-slate-50 text-slate-500"
-                    }`}
-                  >
-                    <p>{sim.label}</p>
-                    <p className="mt-0.5 text-[10px]">
-                      {connected ? "Connected" : "Connect"}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Private-by-Default Sim Staging Queue */}
-            {pendingSimQueue.map((item) => (
-              <div
-                key={item.id}
-                className={`rounded-xl border p-3 space-y-2.5 ${
-                  darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black">{item.platform}</span>
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600">
-                    Private Draft
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500">{item.summary}</p>
-
-                {!item.hrBlended ? (
-                  <button
-                    onClick={() => setBlendTarget({ kind: "QUEUE", id: item.id })}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#00B140] py-2 text-xs font-black text-[#00B140]"
-                  >
-                    <Heart className="h-3.5 w-3.5" /> Add Watch Heart Rate &amp; Calories
-                  </button>
-                ) : (
-                  <p className="text-[11px] font-black text-[#00B140]">
-                    HR Blended ({item.avgBpm} avg / {item.maxBpm} max bpm)
-                  </p>
-                )}
-
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => handlePublishSimQueueItem(item, false)}
-                    className={`rounded-xl border py-2 text-xs font-black ${
-                      darkMode ? "border-slate-700 text-slate-300" : "border-slate-300 text-slate-700"
-                    }`}
-                  >
-                    Keep Private
-                  </button>
-                  <button
-                    onClick={() => handlePublishSimQueueItem(item, true)}
-                    className="rounded-xl bg-[#00B140] py-2 text-xs font-black text-white"
-                  >
-                    Post to Feed
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Today's Track Day Stints (Only when idle) */}
-        {!isSessionActive && driveMode === "OUTDOOR_GPS" && todayStints.length > 0 && (
-          <div
-            className={`rounded-2xl border p-4 space-y-2.5 ${
-              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-            }`}
-          >
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
-              Today&apos;s Stints
-            </h3>
-            {todayStints.map((st) => (
-              <div
-                key={st.id}
-                className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-xs ${
-                  darkMode ? "bg-slate-950" : "bg-slate-50"
-                }`}
-              >
-                <div>
-                  <p className="font-black">{st.name}</p>
-                  <p className="text-[11px] text-slate-500">
-                    {st.laps} laps • Best {formatLapSeconds(st.bestLapSec)}
-                  </p>
-                </div>
-                <button
-                  onClick={() => {
-                    setSplitTargetStint(st);
-                    setSplitAfterLap(Math.max(1, Math.floor(st.laps / 2)));
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full bg-slate-500/15 px-2.5 py-1 text-[10px] font-black"
-                >
-                  <Scissors className="h-3 w-3" /> Split
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  // =========================================================================
-  // TAB 4: GROUPS
-  // =========================================================================
-  const renderGroupsTab = () => {
-    return (
-      <div className="space-y-4 pb-24">
-        <div className="flex items-center justify-between">
-          <h1 className="text-base font-black">Groups</h1>
-          <span className="text-xs font-bold text-slate-500">
-            {groups.filter((g) => g.joined).length} Joined
-          </span>
-        </div>
-
-        {groups.map((grp) => (
-          <div
-            key={grp.id}
-            className={`rounded-2xl border p-4 shadow-sm space-y-2.5 ${
-              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-            }`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="rounded-full bg-[#00B140]/15 px-2 py-0.5 text-[10px] font-black text-[#00B140]">
-                  {grp.tag}
-                </span>
-                <h2 className="mt-1 text-sm font-black">{grp.name}</h2>
-                <p className="text-xs text-slate-500">
-                  {grp.location} • {grp.members.toLocaleString()} drivers
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setGroups((prev) =>
-                    prev.map((g) => (g.id === grp.id ? { ...g, joined: !g.joined } : g))
-                  );
-                  showToast(grp.joined ? `Left ${grp.name}` : `Joined ${grp.name}`);
-                }}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-black transition ${
-                  grp.joined
-                    ? "bg-slate-500/15 text-slate-600"
-                    : "bg-[#00B140] text-white"
-                }`}
-              >
-                {grp.joined ? "Joined" : "Join"}
-              </button>
-            </div>
-            <p className="text-[11px] font-bold text-slate-500">{grp.nextEvent}</p>
-          </div>
-        ))}
-      </div>
-    );
-  };
-
-  // =========================================================================
-  // TAB 5: YOU (STRAVA-STYLE PROFILE: PROGRESS | STINTS | GALLERY | MORE)
-  // =========================================================================
-  const renderYouTab = () => {
-    const ownStints = activities.filter((a) => a.isOwnPost);
-    const allMedia = ownStints.flatMap((a) =>
-      (a.media || []).map((m) => ({
-        ...m,
-        sessionTitle: a.title,
-        trackName: a.trackName,
-        activityId: a.id,
-      }))
-    );
-    const allTrophies = ownStints.flatMap((a) => a.achievements || []);
-    const weeklyBars = [
-      { wk: "W1", hrs: 3.2 },
-      { wk: "W2", hrs: 4.8 },
-      { wk: "W3", hrs: 2.5 },
-      { wk: "W4", hrs: 5.4 },
-      { wk: "W5", hrs: 4.1 },
-      { wk: "W6", hrs: 6.4 },
-    ];
-    const maxBarHrs = 7;
-
-    const moreMenuItems = [
-      {
-        id: "garage",
-        icon: Wrench,
-        title: "Garage & Cars",
-        sub: "2024 Porsche 911 GT3 (992) • Setup Log",
-      },
-      {
-        id: "stats",
-        icon: TrendingUp,
-        title: "2026 Statistics",
-        sub: `${seasonStats.totalLaps} laps • ${seasonStats.distanceKm} km`,
-      },
-      {
-        id: "tracks_visited",
-        icon: MapPin,
-        title: "Tracks Visited",
-        sub: `${tracks.length} circuits & custom routes`,
-      },
-      {
-        id: "segments",
-        icon: Flag,
-        title: "Segments & Corner Crowns",
-        sub: "Corkscrew Apex, Carousel & Speed Traps",
-      },
-      {
-        id: "trophies",
-        icon: Trophy,
-        title: "Trophy Case",
-        sub: `${allTrophies.length} earned milestones & records`,
-      },
-      {
-        id: "coach",
-        icon: Lock,
-        title: "Private Coach",
-        sub: "Sam Mercer • 1-on-1 telemetry debrief",
-      },
-      {
-        id: "sync",
-        icon: Settings,
-        title: "Settings & Account",
-        sub: "Profile, Privacy, Units, Night Mode, Apps & Lap Rules",
-      },
-    ];
-
-    return (
-      <div className="space-y-4 pb-24">
-        {/* Strava-Style Profile Header */}
-        <div
-          className={`relative overflow-hidden rounded-3xl border p-5 shadow-md ${
-            darkMode
-              ? "border-slate-800/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.16),_rgba(15,23,42,0.97)_65%)]"
-              : "border-slate-200/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.10),_rgba(255,255,255,0.99)_65%)]"
-          }`}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-4 min-w-0">
-              <button
-                type="button"
-                onClick={() => avatarInputRef.current?.click()}
-                aria-label="Upload Profile Picture"
-                className="group relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-lg font-black text-white ring-2 ring-[#00B140] shadow-lg shadow-[#00B140]/20"
-              >
-                {userAccount.avatarUrl ? (
-                  <img
-                    src={userAccount.avatarUrl}
-                    alt={userAccount.name}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  userAccount.name
-                    .split(" ")
-                    .map((w) => w[0])
-                    .join("")
-                    .slice(0, 2)
-                    .toUpperCase() || "AR"
-                )}
-                <span className="absolute inset-x-0 bottom-0 bg-black/70 py-0.5 text-[9px] font-black uppercase tracking-wider text-white backdrop-blur-xs">
-                  Photo
-                </span>
-              </button>
-              <div className="min-w-0 flex-1">
-                <h1 className="truncate text-lg font-black tracking-tight">{userAccount.name}</h1>
-                <p className="text-xs font-medium text-slate-500">Penticton, BC • @arivera_gt3</p>
-                <div className="mt-2 flex items-center gap-4 text-xs">
-                  <span>
-                    <strong className="font-black">{ownStints.length}</strong>{" "}
-                    <span className="text-slate-500">Activities</span>
-                  </span>
-                  <span>
-                    <strong className="font-black text-amber-500">6 Wks</strong>{" "}
-                    <span className="text-slate-500">Streak</span>
-                  </span>
-                  <span>
-                    <strong className="font-black">148</strong>{" "}
-                    <span className="text-slate-500">Followers</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <button
-              onClick={() => {
-                setYouSubTab("more");
-                setYouMoreSection("sync");
-              }}
-              aria-label="Open Settings"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
-                darkMode
-                  ? "border-slate-700 bg-slate-950 text-slate-200 hover:border-[#00B140] hover:text-[#00B140]"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#00B140] hover:text-[#00B140]"
-              }`}
-            >
-              <Settings className="h-4.5 w-4.5" />
-            </button>
-          </div>
-
-          {/* Primary Edit & Share Profile Actions */}
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <button
-              onClick={() => setShowAccountModal(true)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-black transition ${
-                darkMode
-                  ? "border-slate-700 bg-slate-950 text-white hover:border-[#00B140]"
-                  : "border-slate-300 bg-slate-50 text-slate-900 hover:border-[#00B140]"
-              }`}
-            >
-              <Edit3 className="h-3.5 w-3.5 text-[#00B140]" /> Edit Profile
-            </button>
-            <button
-              onClick={() =>
-                showToast(`Copied profile link for ${userAccount.name}`)
-              }
-              className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-black transition ${
-                darkMode
-                  ? "border-slate-700 bg-slate-950 text-white hover:border-[#00B140]"
-                  : "border-slate-300 bg-slate-50 text-slate-900 hover:border-[#00B140]"
-              }`}
-            >
-              <Share2 className="h-3.5 w-3.5 text-[#00B140]" /> Share Profile
-            </button>
-          </div>
-
-          {/* Strava-Style 4-Tab Bar: Progress | Stints | Gallery | More */}
-          <div className="mt-4 grid grid-cols-4 border-t border-slate-500/15 pt-1 text-xs font-black">
-            {[
-              { id: "progress", label: "Progress" },
-              { id: "stints", label: "Stints" },
-              { id: "gallery", label: "Gallery" },
-              { id: "more", label: "More" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setYouSubTab(tab.id);
-                  if (tab.id !== "more") setYouMoreSection(null);
-                }}
-                className={`border-b-2 py-2.5 text-center transition ${
-                  youSubTab === tab.id
-                    ? "border-[#00B140] text-[#00B140]"
-                    : "border-transparent text-slate-500"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* SUB-TAB 1: PROGRESS (Weekly Seat Time, Distance, Streaks & Stint Log) */}
-        {youSubTab === "progress" && (
-          <div className="space-y-4">
-            <div
-              className={`rounded-2xl border p-4 shadow-sm space-y-3 ${
-                darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-                    This Week • All Motorsports
-                  </p>
-                  <h2 className="text-base font-black">6h 24m Seat Time</h2>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-black text-amber-600">
-                  <Flame className="h-3.5 w-3.5 fill-current" /> 6-Week Streak
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className={`rounded-xl p-2.5 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                  <p className="text-[10px] font-bold uppercase text-slate-500">Time</p>
-                  <p className="mt-0.5 text-sm font-black">6h 24m</p>
-                </div>
-                <div className={`rounded-xl p-2.5 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                  <p className="text-[10px] font-bold uppercase text-slate-500">Distance</p>
-                  <p className="mt-0.5 text-sm font-black">332 km</p>
-                </div>
-                <div className={`rounded-xl p-2.5 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                  <p className="text-[10px] font-bold uppercase text-slate-500">Laps</p>
-                  <p className="mt-0.5 text-sm font-black">84</p>
-                </div>
-              </div>
-
-              {/* Weekly Stint Log Bar Chart */}
-              <div className="pt-2">
-                <p className="mb-2 text-[11px] font-bold text-slate-500">
-                  6-Week Stint Log
-                </p>
-                <div className="grid grid-cols-6 items-end gap-2 h-24 pt-2">
-                  {weeklyBars.map((b, idx) => {
-                    const heightPct = Math.round((b.hrs / maxBarHrs) * 100);
-                    const isCurrent = idx === weeklyBars.length - 1;
-                    return (
-                      <div key={b.wk} className="flex flex-col items-center gap-1">
-                        <span className="text-[10px] font-bold text-slate-400">
-                          {b.hrs}h
-                        </span>
-                        <div className="flex h-14 w-full items-end rounded-lg bg-slate-500/10 p-0.5">
-                          <div
-                            style={{ height: `${heightPct}%` }}
-                            className={`w-full rounded-md ${
-                              isCurrent ? "bg-[#00B140]" : "bg-[#00B140]/45"
-                            }`}
-                          />
-                        </div>
-                        <span className="text-[10px] font-black text-slate-500">
-                          {b.wk}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Stint Log Calendar Dots */}
-            <div
-              className={`rounded-2xl border p-4 shadow-sm ${
-                darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
-                  Stint Log • December
-                </h3>
-                <span className="text-xs font-bold text-[#00B140]">
-                  {ownStints.length} Stints Logged
-                </span>
-              </div>
-              <div className="grid grid-cols-7 gap-2 text-center text-[11px]">
-                {["M", "T", "W", "T", "F", "S", "S"].map((day, idx) => (
-                  <span key={idx} className="font-bold text-slate-400">
-                    {day}
-                  </span>
-                ))}
-                {Array.from({ length: 14 }, (_, i) => i + 1).map((dayNum) => {
-                  const hasSession = [2, 5, 6, 9, 11, 12].includes(dayNum);
-                  return (
-                    <div
-                      key={dayNum}
-                      className={`flex h-8 items-center justify-center rounded-full font-black ${
-                        hasSession
-                          ? "bg-[#00B140] text-white"
-                          : darkMode
-                          ? "bg-slate-950 text-slate-500"
-                          : "bg-slate-50 text-slate-500"
-                      }`}
-                    >
-                      {dayNum}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* SUB-TAB 2: STINTS (Personal Chronological Logbook) */}
-        {youSubTab === "stints" && (
-          <div className="space-y-3">
-            {ownStints.map((stint) => (
-              <div
-                key={stint.id}
-                onClick={() => setSelectedActivityDetailId(stint.id)}
-                className={`cursor-pointer rounded-2xl border p-4 shadow-sm transition ${
-                  darkMode
-                    ? "border-slate-800 bg-slate-900 hover:border-[#00B140]/60"
-                    : "border-slate-200 bg-white hover:border-[#00B140]"
-                }`}
-              >
-                <div className="flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="rounded bg-[#00B140]/15 px-2 py-0.5 font-black text-[#00B140]">
-                    {stint.disciplineLabel}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <span>{stint.dateLabel}</span>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActivityToDelete(stint);
-                      }}
-                      className="rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-black text-rose-500 hover:bg-rose-500 hover:text-white transition"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-                <h3 className="mt-1.5 text-sm font-black">{stint.title}</h3>
-                <p className="text-xs text-slate-500">{stint.trackName}</p>
-                <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-500/5 p-2.5 text-center">
-                  <div>
-                    <p className="text-[10px] text-slate-500">Best Lap</p>
-                    <p className="font-mono text-xs font-black text-[#00B140]">
-                      {stint.bestLap}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500">Laps</p>
-                    <p className="text-xs font-black">{stint.totalLaps}</p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-slate-500">Distance</p>
-                    <p className="text-xs font-black">{stint.distanceKm} km</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* SUB-TAB 3: GALLERY (Onboard Videos & Paddock Photos) */}
-        {youSubTab === "gallery" && (
-          <div className="space-y-3">
-            {allMedia.length === 0 ? (
-              <div
-                className={`rounded-2xl border p-6 text-center text-xs text-slate-500 ${
-                  darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}
-              >
-                No onboard videos or paddock photos yet.
-              </div>
+            {pendingSimQueue.length === 0 ? (
+              <p className="rounded-2xl bg-slate-500/5 p-4 text-center text-xs text-slate-500">
+                No queued sim sessions yet. Tap <strong>Import File</strong> to load telemetry.
+              </p>
             ) : (
-              <div className="grid grid-cols-1 gap-3">
-                {allMedia.map((item) => (
-                  <div
-                    key={item.id}
-                    onClick={() => setSelectedActivityDetailId(item.activityId)}
-                    className={`cursor-pointer rounded-2xl bg-gradient-to-br ${item.accent} p-4 text-white shadow-sm`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-black/40 px-2.5 py-0.5 text-[10px] font-black">
-                        {item.type === "VIDEO" ? (
-                          <Play className="h-3 w-3 text-[#00B140]" />
-                        ) : (
-                          <ImageIcon className="h-3 w-3 text-[#00B140]" />
-                        )}
-                        {item.duration}
-                      </span>
-                      <span className="text-[11px] font-bold text-slate-300">
-                        {item.trackName}
-                      </span>
-                    </div>
-                    <p className="mt-6 text-xs font-black">{item.title}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* SUB-TAB 4: MORE (Garage, 2026 Stats, Tracks Visited, Segments, Trophies, Coach, Sync) */}
-        {youSubTab === "more" && !youMoreSection && (
-          <div
-            className={`divide-y overflow-hidden rounded-2xl border shadow-sm ${
-              darkMode
-                ? "divide-slate-800 border-slate-800 bg-slate-900"
-                : "divide-slate-100 border-slate-200 bg-white"
-            }`}
-          >
-            {moreMenuItems.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setYouMoreSection(item.id)}
-                  className="flex w-full items-center justify-between px-4 py-3.5 text-left transition hover:bg-slate-500/5"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#00B140]/12 text-[#00B140]">
-                      <IconComponent className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-black">{item.title}</p>
-                      <p className="text-[11px] text-slate-500">{item.sub}</p>
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-slate-400" />
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* MORE -> DRILL-DOWN VIEWS */}
-        {youSubTab === "more" && youMoreSection && (
-          <div className="space-y-3">
-            <button
-              onClick={() => setYouMoreSection(null)}
-              className="inline-flex items-center gap-1 text-xs font-black text-[#00B140]"
-            >
-              <ChevronLeft className="h-4 w-4" /> Back to More
-            </button>
-
-            {youMoreSection === "garage" && (
-              <div
-                className={`rounded-2xl border p-4 space-y-3 ${
-                  darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-black">2024 Porsche 911 GT3 (992)</h2>
-                  <span className="rounded-full bg-[#00B140]/15 px-2.5 py-0.5 text-[10px] font-black text-[#00B140]">
-                    PRIMARY CAR
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {garageNotes.map((item) => (
-                    <div
-                      key={item.id}
-                      className={`rounded-xl p-3 ${
-                        darkMode ? "bg-slate-950" : "bg-slate-50"
-                      }`}
-                    >
-                      <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                        {item.label}
-                      </p>
-                      <p className="mt-0.5 text-xs font-semibold">{item.value}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="border-t border-slate-500/10 pt-3 space-y-2">
-                  <p className="text-[11px] font-black text-slate-500">
-                    + Add Custom Setup Field
-                  </p>
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      value={newGarageFieldLabel}
-                      onChange={(e) => setNewGarageFieldLabel(e.target.value)}
-                      placeholder="Field (e.g., Dampers)"
-                      className={`rounded-xl border px-3 py-2 text-xs outline-none ${
-                        darkMode
-                          ? "border-slate-700 bg-slate-950 text-white"
-                          : "border-slate-200 bg-slate-50 text-slate-900"
-                      }`}
-                    />
-                    <input
-                      value={newGarageFieldValue}
-                      onChange={(e) => setNewGarageFieldValue(e.target.value)}
-                      placeholder="Value (e.g., +4 clicks)"
-                      className={`rounded-xl border px-3 py-2 text-xs outline-none ${
-                        darkMode
-                          ? "border-slate-700 bg-slate-950 text-white"
-                          : "border-slate-200 bg-slate-50 text-slate-900"
-                      }`}
-                    />
-                  </div>
-                  <button
-                    onClick={() => {
-                      if (!newGarageFieldLabel.trim() || !newGarageFieldValue.trim()) return;
-                      setGarageNotes((prev) => [
-                        ...prev,
-                        {
-                          id: `g-${Date.now()}`,
-                          label: newGarageFieldLabel.trim(),
-                          value: newGarageFieldValue.trim(),
-                        },
-                      ]);
-                      setNewGarageFieldLabel("");
-                      setNewGarageFieldValue("");
-                      showToast("Added custom setup field to Garage");
-                    }}
-                    className="w-full rounded-xl bg-[#00B140] py-2 text-xs font-black text-white"
-                  >
-                    Save Setup Field
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {youMoreSection === "stats" && (
-              <div
-                className={`rounded-2xl border p-4 space-y-3 ${
-                  darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}
-              >
-                <h2 className="text-sm font-black">2026 Season Statistics</h2>
-                <div className="grid grid-cols-2 gap-2.5 text-center">
-                  <div className={`rounded-xl p-3 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                    <p className="text-[10px] font-bold uppercase text-slate-500">Track &amp; Sim Days</p>
-                    <p className="mt-1 text-lg font-black">26</p>
-                  </div>
-                  <div className={`rounded-xl p-3 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                    <p className="text-[10px] font-bold uppercase text-slate-500">Total Laps</p>
-                    <p className="mt-1 text-lg font-black">842</p>
-                  </div>
-                  <div className={`rounded-xl p-3 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                    <p className="text-[10px] font-bold uppercase text-slate-500">Distance Driven</p>
-                    <p className="mt-1 text-lg font-black">3,190 km</p>
-                  </div>
-                  <div className={`rounded-xl p-3 ${darkMode ? "bg-slate-950" : "bg-slate-50"}`}>
-                    <p className="text-[10px] font-bold uppercase text-slate-500">Total Seat Time</p>
-                    <p className="mt-1 text-lg font-black">44.5 hrs</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {youMoreSection === "tracks_visited" && (
-              <div className="space-y-2.5">
-                {tracks.map((t) => (
-                  <div
-                    key={t.id}
-                    onClick={() => setSelectedTrackDetailId(t.id)}
-                    className={`flex cursor-pointer items-center justify-between rounded-2xl border p-3.5 ${
-                      darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                    }`}
-                  >
-                    <div>
-                      <p className="text-xs font-black">{t.name}</p>
-                      <p className="text-[11px] text-slate-500">
-                        {t.location} • {t.lengthKm} km
-                      </p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#00B140]" />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {youMoreSection === "segments" && (
-              <div className="space-y-2.5">
-                {tracks.flatMap((t) =>
-                  (t.cornerCrowns || []).map((c, idx) => (
-                    <div
-                      key={`${t.id}-${idx}`}
-                      onClick={() => setSelectedTrackDetailId(t.id)}
-                      className={`flex cursor-pointer items-center justify-between rounded-2xl border p-3.5 ${
-                        darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                      }`}
-                    >
-                      <div>
-                        <p className="text-xs font-black">{c.corner}</p>
-                        <p className="text-[11px] text-slate-500">
-                          {t.shortName} • {c.holder}
-                        </p>
-                      </div>
-                      <span className="font-mono text-xs font-black text-[#00B140]">
-                        {c.metric}
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-
-            {youMoreSection === "trophies" && (
-              <div className="space-y-2.5">
-                {allTrophies.map((ach) => (
-                  <div
-                    key={ach.id}
-                    className={`flex items-center justify-between rounded-2xl border p-3.5 ${
-                      darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Trophy className="h-4 w-4 text-amber-500" />
-                      <div>
-                        <p className="text-xs font-black">{ach.label}</p>
-                        <p className="text-[11px] text-slate-500">{ach.sub}</p>
-                      </div>
-                    </div>
-                    <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600">
-                      {ach.medal}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {youMoreSection === "coach" && (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-xl border border-[#00B140]/30 bg-[#00B140]/10 px-3.5 py-2.5 text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-black text-[#00B140]">
-                    <Lock className="h-3.5 w-3.5" /> Private 1-on-1 Coaching
-                  </span>
-                  <span className="text-[11px] font-bold text-slate-500">
-                    Coach: Sam Mercer
-                  </span>
-                </div>
-
-                {COACH_SESSIONS.map((cs) => (
-                  <div
-                    key={cs.id}
-                    className={`rounded-2xl border p-4 space-y-2 ${
-                      darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-slate-500">{cs.date}</span>
-                      <span className="rounded-full bg-[#00B140]/15 px-2 py-0.5 text-[10px] font-black text-[#00B140]">
-                        {cs.status}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-black">{cs.title}</h3>
-                    <p className="text-xs italic text-slate-500">
-                      &ldquo;{cs.coachNote}&rdquo;
-                    </p>
-                  </div>
-                ))}
-
-                <div className="flex gap-2">
-                  <input
-                    value={coachReplyText}
-                    onChange={(e) => setCoachReplyText(e.target.value)}
-                    placeholder="Send private note to Coach..."
-                    className={`flex-1 rounded-xl border px-3 py-2 text-xs outline-none ${
-                      darkMode
-                        ? "border-slate-700 bg-slate-900 text-white"
-                        : "border-slate-200 bg-white text-slate-900"
-                    }`}
-                  />
-                  <button
-                    onClick={() => {
-                      setSentToCoachCount((c) => c + 1);
-                      setCoachReplyText("");
-                      showToast("Sent privately to Coach Sam Mercer");
-                    }}
-                    className="rounded-xl bg-[#00B140] px-4 py-2 text-xs font-black text-white"
-                  >
-                    Send ({sentToCoachCount})
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {youMoreSection === "sync" && (
-              <div className="space-y-3">
-                {/* 1. Account & Personal Details */}
+              pendingSimQueue.map((item) => (
                 <div
-                  className={`rounded-2xl border p-4 space-y-3 ${
-                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+                  key={item.id}
+                  className={`rounded-2xl border p-3 space-y-2 ${
+                    darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
-                      Account &amp; Profile
-                    </h3>
-                    <button
-                      onClick={() => setShowAccountModal(true)}
-                      className="text-xs font-black text-[#00B140] hover:underline"
-                    >
-                      Edit
-                    </button>
-                  </div>
-
-                  <div className="divide-y divide-slate-500/10 text-xs">
-                    <div className="flex items-center justify-between py-2">
-                      <span className="text-slate-500">Driver Name</span>
-                      <span className="font-black">{userAccount.name}</span>
-                    </div>
-                    <div className="flex items-center justify-between py-2">
-                      <span className="text-slate-500">Email</span>
-                      <span className="font-bold">{userAccount.email}</span>
-                    </div>
-                    <div className="flex items-center justify-between py-2">
-                      <span className="text-slate-500">Security</span>
-                      <span className="font-bold text-[#00B140]">{userAccount.authMethod}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Preferences & Display */}
-                <div
-                  className={`rounded-2xl border p-4 space-y-2.5 ${
-                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                  }`}
-                >
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
-                    Preferences &amp; Display
-                  </h3>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
                     <div>
-                      <p className="text-xs font-black">Night Mode</p>
-                      <p className="text-[10px] text-slate-500">
-                        {darkMode ? "Dark theme enabled" : "Light theme enabled"}
+                      <p className="text-xs font-black">{item.summary}</p>
+                      <p className="text-[11px] text-slate-500">
+                        {item.laps} laps • Best {item.bestLap}
                       </p>
                     </div>
                     <button
-                      onClick={() => setDarkMode((d) => !d)}
-                      className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                        darkMode
-                          ? "bg-[#00B140] text-white"
-                          : "bg-slate-500/15 text-slate-600"
-                      }`}
+                      onClick={() => setBlendTarget({ kind: "QUEUE", id: item.id })}
+                      className="rounded-full bg-rose-500/10 px-2.5 py-1 text-[10px] font-black text-rose-500"
                     >
-                      {darkMode ? "ON" : "OFF"}
+                      {item.hrBlended ? `${item.avgBpm} BPM Linked` : "+ Blend Watch HR"}
                     </button>
                   </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Units of Measurement</p>
-                      <p className="text-[10px] text-slate-500">Speed &amp; track distance</p>
-                    </div>
-                    <div className="flex rounded-full bg-slate-500/15 p-0.5 text-[10px] font-black">
-                      <button
-                        onClick={() => {
-                          setSpeedUnit("KMH");
-                          showToast("Switched to Metric (km/h & km)");
-                        }}
-                        className={`rounded-full px-2.5 py-0.5 ${
-                          speedUnit === "KMH" ? "bg-[#00B140] text-white" : "text-slate-500"
-                        }`}
-                      >
-                        km/h
-                      </button>
-                      <button
-                        onClick={() => {
-                          setSpeedUnit("MPH");
-                          showToast("Switched to Imperial (mph & mi)");
-                        }}
-                        className={`rounded-full px-2.5 py-0.5 ${
-                          speedUnit === "MPH" ? "bg-[#00B140] text-white" : "text-slate-500"
-                        }`}
-                      >
-                        mph
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Default Motorsport</p>
-                      <p className="text-[10px] text-slate-500">Pre-selected when saving</p>
-                    </div>
-                    <select
-                      value={defaultSportOnRecord}
-                      onChange={(e) => {
-                        setDefaultSportOnRecord(e.target.value);
-                        setSelectedDisciplineId(e.target.value);
-                        showToast("Updated default sport");
-                      }}
-                      className="rounded-lg border border-slate-500/20 bg-transparent px-2 py-1 text-[11px] font-black text-[#00B140] outline-none"
-                    >
-                      {MOTORSPORT_DISCIPLINES.map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {d.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* 3. Privacy & Recording Controls */}
-                <div
-                  className={`rounded-2xl border p-4 space-y-2.5 ${
-                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                  }`}
-                >
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
-                    Privacy &amp; Recording
-                  </h3>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Default Activity Privacy</p>
-                      <p className="text-[10px] text-slate-500">
-                        {savePrivacyLevel === "ONLY_YOU"
-                          ? "Only You (Private)"
-                          : savePrivacyLevel === "FOLLOWERS"
-                          ? "Followers"
-                          : "Everyone"}
-                      </p>
-                    </div>
-                    <select
-                      value={savePrivacyLevel}
-                      onChange={(e) => {
-                        setSavePrivacyLevel(e.target.value);
-                        showToast("Updated default post privacy");
-                      }}
-                      className="rounded-lg border border-slate-500/20 bg-transparent px-2 py-1 text-[11px] font-black text-[#00B140] outline-none"
-                    >
-                      <option value="EVERYONE">Everyone</option>
-                      <option value="FOLLOWERS">Followers</option>
-                      <option value="ONLY_YOU">Only You</option>
-                    </select>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Telemetry Sharing Preset</p>
-                      <p className="text-[10px] text-slate-500">
-                        {privacyPreset === "SOCIAL_PADDOCK"
-                          ? "Social Paddock"
-                          : privacyPreset === "STEALTH"
-                          ? "Stealth Mode"
-                          : "Open Book"}
-                      </p>
-                    </div>
+                  <div className="flex gap-2">
                     <button
-                      onClick={() => setShowPrivacyModal(true)}
-                      className="rounded-full bg-slate-500/15 px-3 py-1 text-[10px] font-black text-[#00B140]"
+                      onClick={() => handlePublishSimQueueItem(item, false)}
+                      className="flex-1 rounded-xl bg-slate-500/15 py-2 text-[11px] font-black"
                     >
-                      Change
+                      Save Private
                     </button>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Smart Lap Timer Rules</p>
-                      <p className="text-[10px] text-slate-500">
-                        Auto-start at {timerRules.autoStartSpeedKmh} km/h • Auto-save {timerRules.idleAutoSaveMinutes}m
-                      </p>
-                    </div>
                     <button
-                      onClick={() => setShowRulesModal(true)}
-                      className="rounded-full bg-slate-500/15 px-3 py-1 text-[10px] font-black text-[#00B140]"
+                      onClick={() => handlePublishSimQueueItem(item, true)}
+                      className="flex-1 rounded-xl bg-[#00B140] py-2 text-[11px] font-black text-white"
                     >
-                      Configure
+                      Post to Feed
                     </button>
                   </div>
                 </div>
-
-                {/* 4. Connected Apps & Wearables */}
-                <div
-                  className={`rounded-2xl border p-4 space-y-2.5 ${
-                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                  }`}
-                >
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
-                    Connected Apps &amp; Wearables
-                  </h3>
-
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                      <div>
-                        <p className="text-xs font-black">Garmin Connect</p>
-                        <p className="text-[10px] text-slate-500">HR, Calories &amp; .FIT</p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setGarminConnectLinked((v) => !v);
-                          showToast(
-                            !garminConnectLinked
-                              ? "Garmin Connect connected"
-                              : "Garmin Connect disconnected"
-                          );
-                        }}
-                        className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                          garminConnectLinked
-                            ? "bg-[#00B140] text-white"
-                            : "bg-slate-500/15 text-slate-500"
-                        }`}
-                      >
-                        {garminConnectLinked ? "CONNECTED" : "CONNECT"}
-                      </button>
-                    </div>
-
-                    <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                      <div>
-                        <p className="text-xs font-black">Apple Health</p>
-                        <p className="text-[10px] text-slate-500">Calories &amp; Heart Rate</p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setAppleHealthLinked((v) => !v);
-                          showToast(
-                            !appleHealthLinked
-                              ? "Apple Health connected"
-                              : "Apple Health disconnected"
-                          );
-                        }}
-                        className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                          appleHealthLinked
-                            ? "bg-[#00B140] text-white"
-                            : "bg-slate-500/15 text-slate-500"
-                        }`}
-                      >
-                        {appleHealthLinked ? "CONNECTED" : "CONNECT"}
-                      </button>
-                    </div>
-
-                    <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                      <div>
-                        <p className="text-xs font-black">WHOOP / Oura</p>
-                        <p className="text-[10px] text-slate-500">Strain &amp; Calories</p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setWhoopLinked((v) => !v);
-                          showToast(
-                            !whoopLinked
-                              ? "WHOOP / Oura connected"
-                              : "WHOOP / Oura disconnected"
-                          );
-                        }}
-                        className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                          whoopLinked
-                            ? "bg-[#00B140] text-white"
-                            : "bg-slate-500/15 text-slate-500"
-                        }`}
-                      >
-                        {whoopLinked ? "CONNECTED" : "CONNECT"}
-                      </button>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => setShowAccountModal(true)}
-                    className="w-full rounded-xl bg-[#00B140] py-2.5 text-xs font-black text-white"
-                  >
-                    Edit Account &amp; iPhone Home Screen Setup
-                  </button>
-                </div>
-              </div>
+              ))
             )}
           </div>
         )}
@@ -3682,198 +3411,113 @@ export default function App() {
   };
 
   // =========================================================================
-  // FULL-PAGE INSTAGRAM-STYLE MESSAGES VIEW
+  // FULL-PAGE INSTAGRAM-STYLE DIRECT MESSAGES VIEW
   // =========================================================================
   const renderMessagesPageView = () => {
-    const friendsList = [
-      { name: "Elena Vance", handle: "@evance_gt3", initials: "EV" },
-      { name: "Devon Brooks", handle: "@dbrooks_moto", initials: "DB" },
-      { name: "Marcus Chen", handle: "@mchen_gt4", initials: "MC" },
-    ];
+    const threads = ["Elena Vance", "Devon Brooks", "Marcus Chen"].map((person) => {
+      const msgs = dmMessages.filter((m) => m.thread === person);
+      const last = msgs[msgs.length - 1];
+      return {
+        person,
+        initials: person
+          .split(" ")
+          .map((w) => w[0])
+          .join(""),
+        lastText: last
+          ? last.sharedActivity
+            ? `${last.isMe ? "You sent" : "Sent"} a session: ${last.sharedActivity.title}`
+            : `${last.isMe ? "You: " : ""}${last.text}`
+          : "Tap to message",
+        lastTime: last ? last.time : "",
+      };
+    });
 
     if (activeDmRecipient) {
-      const friendObj =
-        friendsList.find((f) => f.name === activeDmRecipient) || {
-          name: activeDmRecipient,
-          handle: "@driver",
-          initials: activeDmRecipient
-            .split(" ")
-            .map((w) => w[0])
-            .join(""),
-        };
-
+      const threadMessages = dmMessages.filter((m) => m.thread === activeDmRecipient);
       return (
-        <div className="flex min-h-[calc(100vh-8.5rem)] flex-col justify-between pb-20">
-          <div>
-            {/* Thread Header */}
-            <div className="flex items-center justify-between border-b border-slate-500/15 pb-3">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setActiveDmRecipient(null)}
-                  aria-label="Back to Messages Inbox"
-                  className="rounded-full p-1.5 text-slate-500 transition hover:bg-slate-500/10 hover:text-[#00B140]"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-slate-800 to-slate-950 text-xs font-black text-white ring-2 ring-[#00B140]">
-                  {friendObj.initials}
-                </div>
-                <div>
-                  <h1 className="text-sm font-black leading-none">{friendObj.name}</h1>
-                  <p className="mt-1 text-[11px] text-slate-500">{friendObj.handle}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Messages Stream */}
-            <div className="mt-4 space-y-3">
-              {dmMessages
-                .filter((m) => (m.thread || "Elena Vance") === activeDmRecipient)
-                .map((m) => (
-                  <div
-                    key={m.id}
-                    className={`flex flex-col ${m.isMe ? "items-end" : "items-start"}`}
-                  >
-                    <div
-                      className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs shadow-sm ${
-                        m.isMe
-                          ? "rounded-br-sm bg-[#00B140] text-white"
-                          : darkMode
-                          ? "rounded-bl-sm bg-slate-900 text-slate-100 ring-1 ring-slate-800"
-                          : "rounded-bl-sm bg-white text-slate-900 ring-1 ring-slate-200"
-                      }`}
-                    >
-                      {m.sharedActivity && (
-                        <button
-                          onClick={() => {
-                            setShowDmModal(false);
-                            setSelectedActivityDetailId(m.sharedActivity.id);
-                          }}
-                          className="mb-2 block w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-950 text-left text-white shadow-md transition hover:border-[#00E054]"
-                        >
-                          {/* Instagram-style Post Header */}
-                          <div className="flex items-center justify-between border-b border-slate-800/90 px-3 py-2">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-black text-white ring-1 ring-[#00E054]">
-                                {m.sharedActivity.avatarInitials ||
-                                  m.sharedActivity.driverName
-                                    .split(" ")
-                                    .map((w) => w[0])
-                                    .join("")}
-                              </span>
-                              <span className="truncate text-[11px] font-black text-white">
-                                {m.sharedActivity.driverName}
-                              </span>
-                            </div>
-                            <span className="shrink-0 rounded-full bg-[#00B140]/20 px-2 py-0.5 text-[9px] font-black text-[#00E054]">
-                              {m.sharedActivity.disciplineLabel || "Session"}
-                            </span>
-                          </div>
-
-                          {/* Mini Circuit Telemetry Preview */}
-                          {!m.sharedActivity.isSim && (
-                            <div className="relative h-24 w-full bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.25),_rgba(7,11,18,1)_70%)] px-3 py-2">
-                              <svg
-                                viewBox="0 0 300 200"
-                                className="h-full w-full"
-                                preserveAspectRatio="xMidYMid meet"
-                              >
-                                <path
-                                  d={
-                                    (
-                                      tracks.find((t) => t.id === m.sharedActivity.trackId) ||
-                                      tracks[0]
-                                    ).svgPath
-                                  }
-                                  fill="none"
-                                  stroke="rgba(255,255,255,0.12)"
-                                  strokeWidth="14"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                                <path
-                                  d={
-                                    (
-                                      tracks.find((t) => t.id === m.sharedActivity.trackId) ||
-                                      tracks[0]
-                                    ).svgPath
-                                  }
-                                  fill="none"
-                                  stroke="#00E054"
-                                  strokeWidth="4.5"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                              </svg>
-                              <span className="absolute bottom-1.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-bold text-slate-200 backdrop-blur-sm">
-                                <MapPin className="h-2.5 w-2.5 text-[#00E054]" />
-                                {m.sharedActivity.trackName}
-                              </span>
-                            </div>
-                          )}
-
-                          {/* Session Caption & Key Metrics */}
-                          <div className="p-3">
-                            <p className="line-clamp-2 text-xs font-black leading-snug text-white">
-                              {m.sharedActivity.title}
-                            </p>
-                            <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-900/90 px-2.5 py-1.5 text-center">
-                              <div>
-                                <p className="text-[9px] font-bold uppercase text-slate-400">Best</p>
-                                <p className="font-mono text-[11px] font-black text-[#00E054]">
-                                  {m.sharedActivity.bestLap}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[9px] font-bold uppercase text-slate-400">Laps</p>
-                                <p className="text-[11px] font-black text-white">
-                                  {m.sharedActivity.totalLaps}
-                                </p>
-                              </div>
-                              <div>
-                                <p className="text-[9px] font-bold uppercase text-slate-400">Dist</p>
-                                <p className="text-[11px] font-black text-white">
-                                  {m.sharedActivity.distanceKm} km
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </button>
-                      )}
-                      <p className="leading-relaxed">{m.text}</p>
-                    </div>
-                    <span className="mt-1 px-1 text-[10px] text-slate-400">{m.time}</span>
-                  </div>
-                ))}
+        <div className="space-y-4 pb-24">
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setActiveDmRecipient(null)}
+              className="rounded-full bg-slate-500/10 p-2"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <div>
+              <h1 className="text-sm font-black">{activeDmRecipient}</h1>
+              <p className="text-[11px] text-slate-500">Paddock Direct Message</p>
             </div>
           </div>
 
-          {/* Bottom Message Composer */}
-          <div className="mt-6 flex items-center gap-2 pt-2">
+          <div className="space-y-2.5">
+            {threadMessages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex flex-col ${msg.isMe ? "items-end" : "items-start"}`}
+              >
+                {msg.sharedActivity && (
+                  <div
+                    onClick={() => {
+                      setShowDmModal(false);
+                      setSelectedActivityDetailId(msg.sharedActivity.id);
+                    }}
+                    className={`mb-1.5 w-72 cursor-pointer overflow-hidden rounded-2xl border p-3 shadow-sm ${
+                      darkMode
+                        ? "border-slate-800 bg-slate-900"
+                        : "border-slate-200 bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-black">{msg.sharedActivity.driverName}</span>
+                      <span className="rounded-full bg-[#00B140]/15 px-2 py-0.5 text-[10px] font-black text-[#00B140]">
+                        {msg.sharedActivity.disciplineLabel}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-black">{msg.sharedActivity.title}</p>
+                    <p className="text-[11px] text-slate-500">{msg.sharedActivity.trackName}</p>
+                    <div className="mt-2 grid grid-cols-3 gap-1 rounded-xl bg-slate-500/10 p-2 text-center text-[10px]">
+                      <div>
+                        <p className="text-slate-500">Best</p>
+                        <p className="font-mono font-black text-[#00B140]">
+                          {msg.sharedActivity.bestLap}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Laps</p>
+                        <p className="font-black">{msg.sharedActivity.totalLaps}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Dist</p>
+                        <p className="font-black">{msg.sharedActivity.distanceKm} km</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div
+                  className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-xs ${
+                    msg.isMe
+                      ? "bg-[#00B140] font-semibold text-white"
+                      : darkMode
+                      ? "bg-slate-900 text-slate-100"
+                      : "bg-white text-slate-900 shadow-sm"
+                  }`}
+                >
+                  {msg.text}
+                </div>
+                <span className="mt-0.5 text-[10px] text-slate-400">{msg.time}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-2 pt-2">
             <input
+              type="text"
               value={dmInput}
               onChange={(e) => setDmInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && dmInput.trim()) {
-                  setDmMessages((prev) => [
-                    ...prev,
-                    {
-                      id: `dm-${Date.now()}`,
-                      thread: activeDmRecipient,
-                      sender: "You",
-                      text: dmInput.trim(),
-                      time: "Just now",
-                      isMe: true,
-                    },
-                  ]);
-                  setDmInput("");
-                }
-              }}
-              placeholder="Message..."
-              className={`flex-1 rounded-full border px-4 py-2.5 text-xs outline-none transition focus:border-[#00B140] ${
-                darkMode
-                  ? "border-slate-800 bg-slate-900 text-white"
-                  : "border-slate-200 bg-white text-slate-900"
+              placeholder={`Message ${activeDmRecipient}...`}
+              className={`flex-1 rounded-full border px-4 py-2.5 text-xs outline-none ${
+                darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
               }`}
             />
             <button
@@ -3892,7 +3536,7 @@ export default function App() {
                 ]);
                 setDmInput("");
               }}
-              className="rounded-full bg-[#00B140] px-4 py-2.5 text-xs font-black text-white shadow-sm"
+              className="rounded-full bg-[#00B140] px-4 py-2.5 text-xs font-black text-white"
             >
               Send
             </button>
@@ -3902,136 +3546,67 @@ export default function App() {
     }
 
     return (
-      <div className="space-y-4 pb-24">
+      <div className="space-y-3 pb-24">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowDmModal(false)}
-              aria-label="Back"
-              className="rounded-full p-1 text-slate-500 transition hover:text-[#00B140]"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <div>
-              <h1 className="text-base font-black leading-none">@arivera_gt3</h1>
-              <p className="mt-0.5 text-[11px] font-bold text-slate-500">Messages</p>
-            </div>
-          </div>
+          <h1 className="text-base font-black">Messages</h1>
+          <button
+            onClick={() => setShowDmModal(false)}
+            className="text-xs font-black text-[#00B140]"
+          >
+            Done
+          </button>
         </div>
 
-        {/* Instagram-style Inbox Search */}
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search messages"
-            className={`w-full rounded-2xl border py-2.5 pl-10 pr-3.5 text-xs outline-none transition focus:border-[#00B140] ${
+        {threads.map((t) => (
+          <button
+            key={t.person}
+            onClick={() => setActiveDmRecipient(t.person)}
+            className={`flex w-full items-center justify-between rounded-2xl border p-3.5 text-left transition ${
               darkMode
-                ? "border-slate-800 bg-slate-900 text-white"
-                : "border-slate-200 bg-white text-slate-900"
+                ? "border-slate-800 bg-slate-900 hover:border-[#00B140]"
+                : "border-slate-200 bg-white hover:border-[#00B140]"
             }`}
-          />
-        </div>
-
-        {/* Top-Down Conversation List */}
-        <div
-          className={`divide-y overflow-hidden rounded-3xl border ${
-            darkMode
-              ? "divide-slate-800/80 border-slate-800 bg-slate-900"
-              : "divide-slate-100 border-slate-200 bg-white"
-          }`}
-        >
-          {friendsList
-            .filter((p) => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
-            .map((person) => {
-              const threadMsgs = dmMessages.filter(
-                (m) => (m.thread || "Elena Vance") === person.name
-              );
-              const lastMsg = threadMsgs[threadMsgs.length - 1];
-              const lastIndex = dmMessages.findIndex((m) => m.id === lastMsg?.id);
-              return { ...person, lastMsg, lastIndex };
-            })
-            .sort((a, b) => b.lastIndex - a.lastIndex)
-            .map((convo) => {
-              const previewText = convo.lastMsg
-                ? convo.lastMsg.sharedActivity
-                  ? `${convo.lastMsg.isMe ? "You sent" : "Sent"} a session: ${
-                      convo.lastMsg.sharedActivity.title
-                    }`
-                  : `${convo.lastMsg.isMe ? "You: " : ""}${convo.lastMsg.text}`
-                : "Tap to message";
-              const isUnread = convo.lastMsg && !convo.lastMsg.isMe;
-
-              return (
-                <button
-                  key={convo.name}
-                  onClick={() => setActiveDmRecipient(convo.name)}
-                  className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition hover:bg-slate-500/5"
-                >
-                  <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-800 to-slate-950 text-xs font-black text-white ring-2 ring-[#00B140]/60">
-                    {convo.initials}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-xs font-black">{convo.name}</p>
-                      <span className="shrink-0 text-[11px] text-slate-400">
-                        {convo.lastMsg?.time || ""}
-                      </span>
-                    </div>
-                    <p
-                      className={`mt-1 truncate text-xs ${
-                        isUnread
-                          ? darkMode
-                            ? "font-black text-white"
-                            : "font-black text-slate-950"
-                          : "text-slate-500"
-                      }`}
-                    >
-                      {previewText}
-                    </p>
-                  </div>
-                  {isUnread && (
-                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00B140]" />
-                  )}
-                </button>
-              );
-            })}
-        </div>
+          >
+            <div className="flex items-center gap-3 min-w-0 flex-1 pr-2">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-xs font-black text-white ring-2 ring-[#00B140]">
+                {t.initials}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-black">{t.person}</p>
+                <p className="truncate text-[11px] text-slate-500">{t.lastText}</p>
+              </div>
+            </div>
+            <span className="shrink-0 text-[10px] font-bold text-slate-400">{t.lastTime}</span>
+          </button>
+        ))}
       </div>
     );
   };
 
   // =========================================================================
-  // MAIN SHELL
+  // MAIN SHELL & MODALS
   // =========================================================================
-  const unreadDmCount = dmMessages.filter((m) => !m.isMe).length;
+  const hasMovementForSaveModal =
+    driveMode === "OUTDOOR_GPS" && (realGpsDistanceKm >= 0.02 || liveLaps.length > 0);
 
   return (
     <div
       className={`min-h-screen transition-colors ${
-        darkMode ? "bg-slate-950 text-slate-100" : "bg-slate-100 text-slate-900"
+        darkMode ? "bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"
       }`}
     >
-      {/* Hidden Real File Input for SimDriving / Garmin / Telemetry Uploads */}
+      {/* Hidden File Input for Telemetry (.FIT / .CSV / .GPX) */}
       <input
         ref={fileInputRef}
         type="file"
-        accept=".fit,.csv,.gpx,.json,.txt,.vbo,.ibt,.ld"
+        accept=".fit,.csv,.gpx,.json,.txt"
         onChange={handleRealFileSelected}
         className="hidden"
       />
-      <input
-        ref={avatarInputRef}
-        type="file"
-        accept="image/*"
-        onChange={handleAvatarFileSelected}
-        className="hidden"
-      />
 
-      {/* Toast Notification Banner */}
+      {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed left-1/2 top-16 z-50 -translate-x-1/2 rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white shadow-xl ring-1 ring-[#00B140]">
+        <div className="fixed left-1/2 top-16 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-black text-white shadow-xl ring-1 ring-[#00B140]/50">
           {toastMessage}
         </div>
       )}
@@ -4044,21 +3619,17 @@ export default function App() {
             : "border-slate-200/80 bg-white/85"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-4">
-          <div className="flex items-center gap-2.5">
+        <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-2">
             <button
               onClick={() => {
                 setPlusTab("IMPORT");
                 setShowPlusSheet(true);
               }}
-              aria-label="Upload or Log Session"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${
-                darkMode
-                  ? "border-slate-800 bg-slate-900 text-slate-200 hover:border-[#00B140]"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#00B140]"
-              }`}
+              aria-label="Import or Log Stint"
+              className="rounded-full bg-slate-500/10 p-2 text-slate-600 hover:text-[#00B140]"
             >
-              <Plus className="h-4.5 w-4.5" />
+              <Plus className="h-4 w-4" />
             </button>
             <StintWordmark darkMode={darkMode} />
           </div>
@@ -4067,39 +3638,26 @@ export default function App() {
             <button
               onClick={() => setShowSearchModal(true)}
               aria-label="Search"
-              className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
-                darkMode ? "hover:bg-slate-900 text-slate-300" : "hover:bg-slate-100 text-slate-700"
-              }`}
+              className="rounded-full bg-slate-500/10 p-2 text-slate-600 hover:text-[#00B140]"
             >
-              <Search className="h-4.5 w-4.5" />
-            </button>
-            <button
-              onClick={() => {
-                setActiveDmRecipient(null);
-                setShowDmModal((v) => !v);
-              }}
-              aria-label="Direct Messages"
-              className={`relative flex h-9 w-9 items-center justify-center rounded-full transition ${
-                showDmModal
-                  ? "bg-[#00B140]/15 text-[#00B140]"
-                  : darkMode
-                  ? "hover:bg-slate-900 text-slate-300"
-                  : "hover:bg-slate-100 text-slate-700"
-              }`}
-            >
-              <MessageSquare className="h-4.5 w-4.5" />
-              {unreadDmCount > 0 && (
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#00B140]" />
-              )}
+              <Search className="h-4 w-4" />
             </button>
             <button
               onClick={() => setShowNotificationsModal(true)}
               aria-label="Notifications"
-              className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
-                darkMode ? "hover:bg-slate-900 text-slate-300" : "hover:bg-slate-100 text-slate-700"
-              }`}
+              className="rounded-full bg-slate-500/10 p-2 text-slate-600 hover:text-[#00B140]"
             >
-              <Bell className="h-4.5 w-4.5" />
+              <Bell className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => {
+                setActiveDmRecipient(null);
+                setShowDmModal(true);
+              }}
+              aria-label="Direct Messages"
+              className="relative rounded-full bg-slate-500/10 p-2 text-slate-600 hover:text-[#00B140]"
+            >
+              <MessageCircle className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -4124,15 +3682,15 @@ export default function App() {
           : renderYouTab()}
       </main>
 
-      {/* Bottom 5-Tab Navigation Bar */}
+      {/* Bottom 5-Tab Strava-Style Navigation Bar */}
       <nav
-        className={`fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-xl ${
+        className={`fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur-xl ${
           darkMode
             ? "border-slate-800/90 bg-slate-950/90"
             : "border-slate-200/90 bg-white/90"
         }`}
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-2">
+        <div className="mx-auto grid max-w-lg grid-cols-5 py-2 text-center text-[10px] font-black">
           {[
             { id: "feed", label: "Feed", icon: Home },
             { id: "tracks", label: "Tracks", customIcon: MiniTrackIcon },
@@ -4140,8 +3698,8 @@ export default function App() {
             { id: "groups", label: "Groups", icon: Users },
             { id: "you", label: "You", icon: User },
           ].map((tab) => {
-            const isActive = !showDmModal && activeTab === tab.id;
             const IconComp = tab.customIcon || tab.icon;
+            const isActive = !showDmModal && activeTab === tab.id;
             return (
               <button
                 key={tab.id}
@@ -4151,12 +3709,8 @@ export default function App() {
                   setSelectedTrackDetailId(null);
                   setActiveTab(tab.id);
                 }}
-                className={`flex flex-col items-center justify-center gap-1 py-1 text-[10px] font-black transition ${
-                  isActive
-                    ? "text-[#00B140]"
-                    : darkMode
-                    ? "text-slate-500 hover:text-slate-300"
-                    : "text-slate-400 hover:text-slate-700"
+                className={`flex flex-col items-center justify-center gap-1 py-1 transition ${
+                  isActive ? "text-[#00B140]" : "text-slate-400"
                 }`}
               >
                 <IconComp className="h-5 w-5" />
@@ -4168,346 +3722,402 @@ export default function App() {
       </nav>
 
       {/* =================================================================== */}
-      {/* MODAL 1: SAVE SESSION / ACTIVITY MODAL                              */}
+      {/* MODAL 1: SAVE STINT / SESSION MODAL                                 */}
       {/* =================================================================== */}
       {showSaveStintModal && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
           <div
-            className={`max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl p-5 shadow-2xl ${
-              darkMode ? "bg-slate-900 text-white" : "bg-white text-slate-900"
+            className={`max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-5 shadow-2xl space-y-4 ${
+              darkMode
+                ? "border-slate-800 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-900"
             }`}
           >
             <div className="flex items-center justify-between">
               <h2 className="text-base font-black">Save Session</h2>
               <button
                 onClick={() => setShowSaveStintModal(false)}
-                className="rounded-full p-1 text-slate-500"
+                className="rounded-full bg-slate-500/10 p-1.5"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-3 space-y-3">
-              <div>
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-                  Motorsport / Activity Type
-                </label>
-                <select
-                  value={selectedDisciplineId}
-                  onChange={(e) => setSelectedDisciplineId(e.target.value)}
-                  className={`mt-1 w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
-                  }`}
-                >
-                  {MOTORSPORT_DISCIPLINES.map((d) => (
-                    <option key={d.id} value={d.id}>
-                      {d.label}
-                    </option>
-                  ))}
-                </select>
+            {!hasMovementForSaveModal && driveMode === "OUTDOOR_GPS" && (
+              <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-600">
+                <strong>No GPS movement detected</strong> — This session will save with your
+                elapsed time only (0 km, 0 laps, no track map).
               </div>
+            )}
 
-              {driveMode === "OUTDOOR_GPS" && (
-                <div className="space-y-2">
-                  {realGpsDistanceKm < 0.02 && liveLaps.length === 0 ? (
-                    <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-600 dark:text-amber-300">
-                      No GPS movement detected — This session will save with your elapsed time only (0 km, 0 laps, no track map).
-                    </div>
-                  ) : (
-                    <>
-                      <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-                        Circuit or Road Location
-                      </label>
-                      <input
-                        value={customNewTrackName}
-                        onChange={(e) => setCustomNewTrackName(e.target.value)}
-                        placeholder="Or name a new road / private loop..."
-                        className={`w-full rounded-xl border px-3 py-2 text-xs outline-none ${
-                          darkMode
-                            ? "border-slate-700 bg-slate-950 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-900"
-                        }`}
-                      />
-                      {customNewTrackName.trim() && (
-                        <div className="flex items-center justify-between text-xs">
-                          <label className="inline-flex items-center gap-1.5 font-bold">
-                            <input
-                              type="checkbox"
-                              checked={customNewTrackPrivate}
-                              onChange={(e) => setCustomNewTrackPrivate(e.target.checked)}
-                            />
-                            Keep road/track private to me
-                          </label>
-                          <label className="inline-flex items-center gap-1.5 font-bold">
-                            <input
-                              type="checkbox"
-                              checked={customNewTrackPointToPoint}
-                              onChange={(e) =>
-                                setCustomNewTrackPointToPoint(e.target.checked)
-                              }
-                            />
-                            Point-to-Point Road
-                          </label>
-                        </div>
-                      )}
-
-                      <select
-                        value={selectedTrackIdForSave}
-                        onChange={(e) => setSelectedTrackIdForSave(e.target.value)}
-                        className={`w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
-                          darkMode
-                            ? "border-slate-700 bg-slate-950 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-900"
-                        }`}
-                      >
-                        {tracks.map((t) => (
-                          <option key={t.id} value={t.id}>
-                            {t.name} ({t.location})
-                          </option>
-                        ))}
-                      </select>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4 space-y-2">
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-black uppercase text-slate-500">
+                Session Title
+              </label>
               <input
+                type="text"
                 value={saveNoteInput}
                 onChange={(e) => setSaveNoteInput(e.target.value)}
-                placeholder="Session title or notes..."
+                placeholder="Morning Track Session..."
                 className={`w-full rounded-xl border px-3 py-2.5 text-xs outline-none ${
-                  darkMode
-                    ? "border-slate-700 bg-slate-950 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-900"
+                  darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                 }`}
               />
-
-              <button
-                onClick={() => setShowOptionalSetupOnSave((v) => !v)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#00B140]"
-              >
-                <Wrench className="h-3.5 w-3.5 text-[#00B140]" />
-                {showOptionalSetupOnSave
-                  ? "Hide Tire Pressures & Setup Notes"
-                  : "+ Add Tire Pressures & Setup Notes (Optional — Private by Default)"}
-              </button>
-
-              {showOptionalSetupOnSave && (
-                <textarea
-                  rows={2}
-                  value={saveSetupInput}
-                  onChange={(e) => setSaveSetupInput(e.target.value)}
-                  placeholder="Hot tire pressures, camber, clickers..."
-                  className={`w-full rounded-xl border p-2.5 text-xs outline-none ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
-                  }`}
-                />
-              )}
             </div>
 
-            <div className="mt-4 space-y-1.5">
-              <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-                Privacy Controls • Who Can See
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-black uppercase text-slate-500">
+                Motorsport / Discipline
               </label>
-              <div className="relative">
-                <select
-                  value={savePrivacyLevel}
-                  onChange={(e) => setSavePrivacyLevel(e.target.value)}
-                  className={`w-full appearance-none rounded-xl border px-3.5 py-2.5 pr-9 text-xs font-black outline-none transition focus:border-[#00B140] ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
+              <select
+                value={selectedDisciplineId}
+                onChange={(e) => setSelectedDisciplineId(e.target.value)}
+                className={`w-full rounded-xl border px-3 py-2.5 text-xs font-bold outline-none ${
+                  darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                {MOTORSPORT_DISCIPLINES.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {hasMovementForSaveModal && (
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-black uppercase text-slate-500">
+                    GPS Track &amp; Layout Matches
+                  </label>
+                  <span className="text-[10px] font-bold text-[#00B140]">
+                    Sorted by GPS proximity
+                  </span>
+                </div>
+
+                {/* Top 3 GPS-Matched Track / Layout Suggestions */}
+                <div className="space-y-1.5">
+                  {recommendedTracksByGps.slice(0, 3).map((rec) => {
+                    const isPicked =
+                      selectedTrackIdForSave === rec.id && !customNewTrackName.trim();
+                    return (
+                      <button
+                        key={rec.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedTrackIdForSave(rec.id);
+                          setDetectedTrackId(rec.id);
+                          setCustomNewTrackName("");
+                        }}
+                        className={`flex w-full items-center justify-between rounded-2xl border p-3 text-left transition ${
+                          isPicked
+                            ? "border-[#00B140] bg-[#00B140]/10"
+                            : darkMode
+                            ? "border-slate-800 bg-slate-950"
+                            : "border-slate-200 bg-slate-50"
+                        }`}
+                      >
+                        <div className="min-w-0 flex-1 pr-2">
+                          <p className="truncate text-xs font-black">{rec.name}</p>
+                          <p className="text-[11px] text-slate-500">
+                            {rec.categoryLabel} • {rec.liveGpsDistanceKm} km away
+                          </p>
+                        </div>
+                        {isPicked && <Check className="h-4 w-4 shrink-0 text-[#00B140]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Post-Session New Layout / Rental Configuration Creator (Controlled Public Directory) */}
+                <div
+                  className={`rounded-2xl border p-3 space-y-2 ${
+                    darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                   }`}
                 >
-                  <option value="EVERYONE">Everyone (Public)</option>
-                  <option value="FOLLOWERS">Followers</option>
-                  <option value="ONLY_YOU">Only You (Private)</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    Alternate Layout / Rental Setup?
+                  </p>
+                  <input
+                    type="text"
+                    value={customNewTrackName}
+                    onChange={(e) => setCustomNewTrackName(e.target.value)}
+                    placeholder="Name layout (e.g. Rental Chicane B or Reverse)..."
+                    className={`w-full rounded-xl border px-3 py-2 text-xs outline-none ${
+                      darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+                    }`}
+                  />
+                  {customNewTrackName.trim() && (
+                    <div className="space-y-2 pt-1">
+                      <div className="grid grid-cols-2 gap-1.5 text-[11px] font-black">
+                        <button
+                          type="button"
+                          onClick={() => setCustomLayoutScope("PRIVATE")}
+                          className={`rounded-xl py-2 px-2 text-center transition ${
+                            customLayoutScope === "PRIVATE"
+                              ? "bg-[#00B140] text-white"
+                              : "bg-slate-500/10 text-slate-500"
+                          }`}
+                        >
+                          Personal / Club Only
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCustomLayoutScope("SUBMIT_PUBLIC")}
+                          className={`rounded-xl py-2 px-2 text-center transition ${
+                            customLayoutScope === "SUBMIT_PUBLIC"
+                              ? "bg-[#00B140] text-white"
+                              : "bg-slate-500/10 text-slate-500"
+                          }`}
+                        >
+                          Submit for Public
+                        </button>
+                      </div>
+
+                      {/* Layout Lifespan (Permanent vs Seasonal Rental Kart Config) */}
+                      <div className="space-y-1.5 pt-1">
+                        <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                          Layout Lifespan
+                        </p>
+                        <div className="grid grid-cols-2 gap-1.5 text-[11px] font-black">
+                          <button
+                            type="button"
+                            onClick={() => setCustomLayoutLifespan("PERMANENT")}
+                            className={`rounded-xl py-1.5 px-2 text-center transition ${
+                              customLayoutLifespan === "PERMANENT"
+                                ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950"
+                                : "bg-slate-500/10 text-slate-500"
+                            }`}
+                          >
+                            Permanent / Year-Round
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setCustomLayoutLifespan("SEASONAL")}
+                            className={`rounded-xl py-1.5 px-2 text-center transition ${
+                              customLayoutLifespan === "SEASONAL"
+                                ? "bg-amber-500 text-slate-950"
+                                : "bg-slate-500/10 text-slate-500"
+                            }`}
+                          >
+                            Seasonal / Rental Run
+                          </button>
+                        </div>
+                        {customLayoutLifespan === "SEASONAL" && (
+                          <input
+                            type="text"
+                            value={customSeasonWindow}
+                            onChange={(e) => setCustomSeasonWindow(e.target.value)}
+                            placeholder="e.g. May 2026 – Oct 2026"
+                            className={`w-full rounded-xl border px-3 py-1.5 text-xs outline-none ${
+                              darkMode
+                                ? "border-slate-800 bg-slate-900"
+                                : "border-slate-200 bg-white"
+                            }`}
+                          />
+                        )}
+                      </div>
+
+                      <p className="text-[10px] text-slate-500">
+                        {customLayoutScope === "PRIVATE"
+                          ? "Saves immediately to your personal/club logbook without listing publicly."
+                          : "Saves your session immediately, but the layout stays unlisted & unsynced on public leaderboards until approved."}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
+            )}
+
+            {/* Strava-Style Who Can See Privacy Selector */}
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-black uppercase text-slate-500">
+                Who Can See
+              </label>
+              <select
+                value={savePrivacyLevel}
+                onChange={(e) => setSavePrivacyLevel(e.target.value)}
+                className={`w-full rounded-xl border px-3 py-2.5 text-xs font-bold outline-none ${
+                  darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <option value="EVERYONE">Everyone</option>
+                <option value="FOLLOWERS">Followers</option>
+                <option value="ONLY_YOU">Only You</option>
+              </select>
             </div>
 
-            <label
-              className={`mt-2.5 flex cursor-pointer items-center justify-between rounded-xl border p-3 text-xs ${
-                darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
-              }`}
-            >
-              <span className="font-black">Export to Strava</span>
-              <input
-                type="checkbox"
-                checked={exportToStravaOnSave}
-                onChange={(e) => setExportToStravaOnSave(e.target.checked)}
-                className="h-4 w-4 accent-[#00B140]"
-              />
-            </label>
-
-            <button
-              onClick={handleConfirmSaveStint}
-              className="mt-4 w-full rounded-2xl bg-[#00B140] py-3 text-sm font-black text-white shadow-lg shadow-[#00B140]/25"
-            >
-              Save Activity
-            </button>
+            <div className="flex gap-2 pt-2">
+              <button
+                onClick={() => {
+                  setShowSaveStintModal(false);
+                  setTimerStatus("IDLE");
+                  setElapsedSec(0);
+                  setLiveLaps([]);
+                  setRealGpsDistanceKm(0);
+                }}
+                className="flex-1 rounded-2xl bg-rose-500/10 py-3 text-xs font-black text-rose-500"
+              >
+                Discard
+              </button>
+              <button
+                onClick={handleConfirmSaveStint}
+                className="flex-[2] rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white shadow-md"
+              >
+                Save Activity
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* MODAL 2: POST-SESSION TELEMETRY & HEART RATE STREAM BLENDER         */}
+      {/* MODAL 2: DELETE ACTIVITY CONFIRMATION                               */}
       {/* =================================================================== */}
-      {blendTarget && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
+      {activityToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
           <div
-            className={`w-full max-w-md rounded-3xl p-5 shadow-2xl ${
-              darkMode ? "bg-slate-900 text-white" : "bg-white text-slate-900"
+            className={`w-full max-w-sm rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <h3 className="text-base font-black">Delete Activity?</h3>
+            <p className="text-xs text-slate-500">
+              Are you sure you want to permanently delete{" "}
+              <strong>{activityToDelete.title}</strong>?
+            </p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setActivityToDelete(null)}
+                className="flex-1 rounded-2xl bg-slate-500/10 py-2.5 text-xs font-black"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmDeleteActivity}
+                className="flex-1 rounded-2xl bg-rose-500 py-2.5 text-xs font-black text-white"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* MODAL 3: INSTAGRAM-STYLE SHARE TO DM MODAL                          */}
+      {/* =================================================================== */}
+      {shareActivity && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
             }`}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-black">Add Watch or Telemetry Data</h2>
+              <h3 className="text-sm font-black">Send Session in DM</h3>
               <button
-                onClick={() => setBlendTarget(null)}
-                className="rounded-full p-1 text-slate-500"
+                onClick={() => setShareActivity(null)}
+                className="rounded-full bg-slate-500/10 p-1.5"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-3 space-y-2">
-              {[
-                {
-                  id: "GARMIN_WATCH",
-                  title: "Garmin / Apple Watch HR & Calories",
-                  sub: "Match Heart Rate, Peak BPM & Calories",
-                },
-                {
-                  id: "GARMIN_FIT",
-                  title: "Garmin .FIT File",
-                  sub: "GPS, G-force & Heart Rate",
-                },
-                {
-                  id: "RACEBOX_25HZ",
-                  title: "RaceBox / AiM 25Hz GPS",
-                  sub: "High-precision corner apex trace",
-                },
-              ].map((opt) => (
+            <div className="flex gap-2">
+              {["Elena Vance", "Devon Brooks", "Marcus Chen"].map((friend) => (
                 <button
-                  key={opt.id}
-                  onClick={() => setBlendSourceType(opt.id)}
-                  className={`w-full rounded-xl border p-3 text-left transition ${
-                    blendSourceType === opt.id
-                      ? "border-[#00B140] bg-[#00B140]/10"
-                      : darkMode
-                      ? "border-slate-800 bg-slate-950"
-                      : "border-slate-200 bg-slate-50"
+                  key={friend}
+                  onClick={() => setShareDmRecipient(friend)}
+                  className={`flex-1 rounded-xl py-2 text-xs font-black transition ${
+                    shareDmRecipient === friend
+                      ? "bg-[#00B140] text-white"
+                      : "bg-slate-500/10 text-slate-500"
                   }`}
                 >
-                  <p className="text-xs font-black">{opt.title}</p>
-                  <p className="text-[11px] text-slate-500">{opt.sub}</p>
+                  {friend.split(" ")[0]}
                 </button>
               ))}
             </div>
 
+            <input
+              type="text"
+              value={shareDmNote}
+              onChange={(e) => setShareDmNote(e.target.value)}
+              placeholder="Write a message..."
+              className={`w-full rounded-xl border px-3 py-2.5 text-xs outline-none ${
+                darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+              }`}
+            />
+
             <button
-              onClick={handleConfirmTelemetryBlend}
-              className="mt-4 w-full rounded-2xl bg-[#00B140] py-3 text-sm font-black text-white"
+              onClick={handleSendActivityViaDm}
+              className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white shadow-md"
             >
-              Merge Data
+              Send to {shareDmRecipient}
             </button>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* MODAL 3: + TOP-LEFT SHEET (UPLOAD FILE / MANUAL / NEW ROAD)         */}
+      {/* MODAL 4: + IMPORT / MANUAL / CREATE CUSTOM VENUE SHEET              */}
       {/* =================================================================== */}
       {showPlusSheet && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
           <div
-            className={`w-full max-w-md rounded-3xl p-5 shadow-2xl ${
-              darkMode ? "bg-slate-900 text-white" : "bg-white text-slate-900"
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
             }`}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-black">Upload Sim File or Log Run</h2>
+              <div className="flex gap-1.5">
+                {[
+                  { id: "IMPORT", label: "Import File" },
+                  { id: "MANUAL", label: "Manual Log" },
+                  { id: "CUSTOM_TRACK", label: "Name Track" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setPlusTab(tab.id)}
+                    className={`rounded-full px-3 py-1 text-xs font-black ${
+                      plusTab === tab.id ? "bg-[#00B140] text-white" : "bg-slate-500/10 text-slate-500"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
               <button
                 onClick={() => setShowPlusSheet(false)}
-                className="rounded-full p-1 text-slate-500"
+                className="rounded-full bg-slate-500/10 p-1.5"
               >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-slate-500/10 p-1 text-xs font-bold">
-              <button
-                onClick={() => setPlusTab("IMPORT")}
-                className={`rounded-lg py-1.5 ${
-                  plusTab === "IMPORT" ? "bg-[#00B140] text-white" : "text-slate-500"
-                }`}
-              >
-                Upload File
-              </button>
-              <button
-                onClick={() => setPlusTab("MANUAL")}
-                className={`rounded-lg py-1.5 ${
-                  plusTab === "MANUAL" ? "bg-[#00B140] text-white" : "text-slate-500"
-                }`}
-              >
-                Manual Entry
-              </button>
-              <button
-                onClick={() => setPlusTab("CUSTOM_TRACK")}
-                className={`rounded-lg py-1.5 ${
-                  plusTab === "CUSTOM_TRACK" ? "bg-[#00B140] text-white" : "text-slate-500"
-                }`}
-              >
-                Name Road
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             {plusTab === "IMPORT" && (
-              <div className="mt-4 space-y-2.5">
+              <div className="space-y-3">
+                <p className="text-xs text-slate-500">
+                  Upload a real <strong>.FIT</strong>, <strong>.CSV</strong>, or{" "}
+                  <strong>.GPX</strong> telemetry file from Garmin, RaceBox, or iRacing.
+                </p>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white shadow"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#00B140] py-3.5 text-xs font-black text-white"
                 >
-                  <Upload className="h-4 w-4" /> Select File from iPhone / Computer (.CSV, .JSON, .FIT, .GPX)
+                  <Upload className="h-4 w-4" /> Choose Telemetry File
                 </button>
-                <p className="text-[11px] text-slate-500">
-                  Or test with a sample preset below:
-                </p>
-                {[
-                  "iRacing Telemetry Export (.CSV / .IBT)",
-                  "Assetto Corsa / ACC Session (.JSON)",
-                  "Garmin Catalyst / Watch (.FIT)",
-                ].map((logger) => (
-                  <button
-                    key={logger}
-                    onClick={() => handleCreateManualOrImport(logger)}
-                    className={`flex w-full items-center justify-between rounded-xl border p-3 text-left text-xs font-bold transition hover:border-[#00B140] ${
-                      darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
-                    }`}
-                  >
-                    <span>{logger}</span>
-                    <Upload className="h-4 w-4 text-[#00B140]" />
-                  </button>
-                ))}
               </div>
             )}
 
             {plusTab === "MANUAL" && (
-              <div className="mt-4 space-y-2.5">
+              <div className="space-y-3">
                 <select
                   value={manualTrackId}
                   onChange={(e) => setManualTrackId(e.target.value)}
                   className={`w-full rounded-xl border px-3 py-2 text-xs font-bold ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
+                    darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                   }`}
                 >
                   {tracks.map((t) => (
@@ -4516,137 +4126,126 @@ export default function App() {
                     </option>
                   ))}
                 </select>
-
-                <select
-                  value={manualDisciplineId}
-                  onChange={(e) => setManualDisciplineId(e.target.value)}
-                  className={`w-full rounded-xl border px-3 py-2 text-xs font-bold ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
-                  }`}
-                >
-                  {MOTORSPORT_DISCIPLINES.map((d) => (
-                    <option key={d.id} value={d.id}>
-                      {d.label}
-                    </option>
-                  ))}
-                </select>
-
                 <div className="grid grid-cols-2 gap-2">
                   <input
+                    type="number"
                     value={manualLaps}
                     onChange={(e) => setManualLaps(e.target.value)}
-                    placeholder="Laps (e.g. 18)"
+                    placeholder="Laps"
                     className={`rounded-xl border px-3 py-2 text-xs ${
-                      darkMode
-                        ? "border-slate-700 bg-slate-950 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-900"
+                      darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                     }`}
                   />
                   <input
+                    type="text"
                     value={manualBestLap}
                     onChange={(e) => setManualBestLap(e.target.value)}
-                    placeholder="Best Lap (e.g. 1:58.20)"
+                    placeholder="Best Lap (1:58.20)"
                     className={`rounded-xl border px-3 py-2 text-xs ${
-                      darkMode
-                        ? "border-slate-700 bg-slate-950 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-900"
+                      darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                     }`}
                   />
                 </div>
-
-                <input
-                  value={manualVehicle}
-                  onChange={(e) => setManualVehicle(e.target.value)}
-                  placeholder="Vehicle / Car / Bike"
-                  className={`w-full rounded-xl border px-3 py-2 text-xs ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
-                  }`}
-                />
-
                 <button
-                  onClick={() => handleCreateManualOrImport("Manual Track Log")}
-                  className="w-full rounded-2xl bg-[#00B140] py-2.5 text-xs font-black text-white"
+                  onClick={() => handleCreateManualOrImport("Manual Log")}
+                  className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white"
                 >
-                  Save Manual Session
+                  Save Manual Activity
                 </button>
               </div>
             )}
 
             {plusTab === "CUSTOM_TRACK" && (
-              <div className="mt-4 space-y-2.5">
-                <p className="text-xs text-slate-500">
-                  Create a saved private backyard MX loop, kart track, or point-to-point hill climb:
-                </p>
+              <div className="space-y-3">
                 <input
+                  type="text"
                   value={customNewTrackName}
                   onChange={(e) => setCustomNewTrackName(e.target.value)}
-                  placeholder="Track Name (e.g. Backyard MX Loop)"
-                  className={`w-full rounded-xl border px-3 py-2 text-xs font-bold ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
+                  placeholder="Venue Name (e.g. Chute Lake Forest Stage)"
+                  className={`w-full rounded-xl border px-3 py-2.5 text-xs ${
+                    darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                   }`}
                 />
-                <div className="flex items-center justify-between text-xs">
-                  <label className="inline-flex items-center gap-1.5 font-bold">
-                    <input
-                      type="checkbox"
-                      checked={customNewTrackPrivate}
-                      onChange={(e) => setCustomNewTrackPrivate(e.target.checked)}
-                    />
-                    Private (Only visible to me)
-                  </label>
-                  <label className="inline-flex items-center gap-1.5 font-bold">
-                    <input
-                      type="checkbox"
-                      checked={customNewTrackPointToPoint}
-                      onChange={(e) => setCustomNewTrackPointToPoint(e.target.checked)}
-                    />
-                    Point-to-Point Route
-                  </label>
-                </div>
+                <select
+                  value={customNewTrackCategory}
+                  onChange={(e) => setCustomNewTrackCategory(e.target.value)}
+                  className={`w-full rounded-xl border px-3 py-2.5 text-xs font-bold ${
+                    darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+                  }`}
+                >
+                  {TRACK_CATEGORIES.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                <label className="flex items-center gap-2 text-xs font-bold">
+                  <input
+                    type="checkbox"
+                    checked={customNewTrackLinearStage}
+                    onChange={(e) => setCustomNewTrackLinearStage(e.target.checked)}
+                  />
+                  Timed Stage (Start to Finish instead of Closed Circuit)
+                </label>
+                <label className="flex items-center gap-2 text-xs font-bold">
+                  <input
+                    type="checkbox"
+                    checked={customNewTrackPrivate}
+                    onChange={(e) => setCustomNewTrackPrivate(e.target.checked)}
+                  />
+                  Keep Venue Private (Public venues undergo quick approval)
+                </label>
                 <button
                   onClick={() => {
                     if (!customNewTrackName.trim()) return;
-                    const newTrack = {
+                    const needsApproval = !customNewTrackPrivate;
+                    const createdTrack = {
                       id: `custom-${Date.now()}`,
                       name: customNewTrackName.trim(),
                       shortName: customNewTrackName.trim(),
-                      location: customNewTrackPrivate ? "Saved Private Track" : "Community Custom Track",
+                      category: customNewTrackCategory,
+                      categoryLabel:
+                        TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
+                        "Road Course",
+                      location: needsApproval
+                        ? "Public Submission (Pending Quick Approval)"
+                        : "Private Venue",
                       distanceAwayKm: 0,
-                      lengthKm: 1.4,
-                      turns: 8,
-                      elevationGainM: customNewTrackPointToPoint ? 140 : 12,
-                      isPointToPoint: customNewTrackPointToPoint,
-                      isCustomPrivate: customNewTrackPrivate,
-                      svgPath: customNewTrackPointToPoint
+                      lengthKm: 3.2,
+                      turns: 10,
+                      elevationGainM: 40,
+                      isLinearStage: customNewTrackLinearStage,
+                      isCustomPrivate: true,
+                      pendingVerification: needsApproval,
+                      svgPath: customNewTrackLinearStage
                         ? "M 28 164 C 66 146, 88 112, 134 106 C 176 100, 194 64, 266 32"
                         : "M 54 136 C 34 104, 52 56, 98 52 C 144 48, 162 84, 198 78 C 234 72, 256 108, 232 142 C 204 172, 82 168, 54 136 Z",
                       startCoord: { x: 28, y: 164 },
-                      endCoord: customNewTrackPointToPoint ? { x: 266, y: 32 } : undefined,
-                      highlightCorner: { x: 168, y: 84, name: "Main Apex" },
+                      endCoord: customNewTrackLinearStage ? { x: 266, y: 32 } : undefined,
+                      highlightCorner: { x: 168, y: 84, name: "Key Apex" },
                       records: {
-                        OVERALL: { holder: userAccount.name, vehicle: "Personal Best", time: "—", date: "Dec 2026" },
-                        GT: { holder: "—", vehicle: "—", time: "—", date: "—" },
-                        OPEN_WHEEL: { holder: "—", vehicle: "—", time: "—", date: "—" },
-                        PROTOTYPE: { holder: "—", vehicle: "—", time: "—", date: "—" },
-                        MOTO: { holder: "—", vehicle: "—", time: "—", date: "—" },
+                        OVERALL: {
+                          holder: userAccount.name,
+                          vehicle: "Personal Vehicle",
+                          time: "—",
+                          date: "Dec 2026",
+                        },
                       },
                       cornerCrowns: [],
                     };
-                    setTracks((prev) => [newTrack, ...prev]);
+                    setTracks((prev) => [createdTrack, ...prev]);
                     setCustomNewTrackName("");
                     setShowPlusSheet(false);
                     setActiveTab("tracks");
-                    showToast("Saved custom track to your directory");
+                    showToast(
+                      needsApproval
+                        ? `Submitted "${createdTrack.name}" for quick approval`
+                        : `Added private venue "${createdTrack.name}"`
+                    );
                   }}
-                  className="w-full rounded-2xl bg-[#00B140] py-2.5 text-xs font-black text-white"
+                  className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white"
                 >
-                  Save Custom Track
+                  {customNewTrackPrivate ? "Create Private Venue" : "Submit for Quick Approval"}
                 </button>
               </div>
             )}
@@ -4655,96 +4254,427 @@ export default function App() {
       )}
 
       {/* =================================================================== */}
-      {/* MODAL 4: SMART PRIVACY PROFILE                                      */}
+      {/* MODAL 5: BLUETOOTH HEART RATE MONITOR PAIRING                       */}
       {/* =================================================================== */}
-      {showPrivacyModal && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
+      {showHrSensorModal && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
           <div
-            className={`w-full max-w-md rounded-3xl p-5 shadow-2xl ${
-              darkMode ? "bg-slate-900 text-white" : "bg-white text-slate-900"
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
             }`}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-black">Privacy Defaults</h2>
+              <h3 className="text-sm font-black">Pair Bluetooth Heart Rate Sensor</h3>
               <button
-                onClick={() => setShowPrivacyModal(false)}
-                className="rounded-full p-1 text-slate-500"
+                onClick={() => setShowHrSensorModal(false)}
+                className="rounded-full bg-slate-500/10 p-1.5"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
-
-            <div className="mt-3 space-y-2">
-              {[
-                {
-                  key: "SOCIAL_PADDOCK",
-                  title: "Social Paddock",
-                  sub: "Lap times & GPS public; setup notes & PRs private",
-                },
-                {
-                  key: "STEALTH",
-                  title: "Stealth",
-                  sub: "Lap times & video private; GPS map & photos public",
-                },
-                {
-                  key: "OPEN_BOOK",
-                  title: "Open Book",
-                  sub: "Share lap times, GPS, video & setup notes",
-                },
-              ].map((p) => (
-                <button
-                  key={p.key}
-                  onClick={() => applyPrivacyPreset(p.key)}
-                  className={`w-full rounded-xl border p-3 text-left transition ${
-                    privacyPreset === p.key
-                      ? "border-[#00B140] bg-[#00B140]/10"
-                      : darkMode
-                      ? "border-slate-800 bg-slate-950"
-                      : "border-slate-200 bg-slate-50"
-                  }`}
-                >
-                  <p className="text-xs font-black">{p.title}</p>
-                  <p className="text-[11px] text-slate-500">{p.sub}</p>
-                </button>
-              ))}
-            </div>
+            {bleStatusNotice && (
+              <p className="rounded-2xl bg-amber-500/10 p-3 text-xs text-amber-600">
+                {bleStatusNotice}
+              </p>
+            )}
+            <button
+              onClick={() => handlePairHrDevice({ id: "ble-hr", name: "Bluetooth HR Strap / Watch" })}
+              disabled={isScanningBle}
+              className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white"
+            >
+              {isScanningBle ? "Scanning..." : "Scan for Live Bluetooth HR Sensor"}
+            </button>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* MODAL 10: DELETE ACTIVITY CONFIRMATION MODAL                        */}
+      {/* MODAL 6: EDIT PROFILE & ACCOUNT MODAL                               */}
       {/* =================================================================== */}
-      {activityToDelete && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
+      {showAccountModal && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
           <div
-            className={`w-full max-w-sm rounded-3xl p-5 shadow-2xl ${
-              darkMode ? "bg-slate-900 text-white" : "bg-white text-slate-900"
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
             }`}
           >
-            <h2 className="text-base font-black">Delete Activity?</h2>
-            <p className="mt-1.5 text-xs text-slate-500">
-              Are you sure you want to delete{" "}
-              <strong className={darkMode ? "text-white" : "text-slate-900"}>
-                {activityToDelete.title}
-              </strong>
-              ? This cannot be undone.
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black">Edit Profile &amp; Account</h3>
               <button
-                onClick={() => setActivityToDelete(null)}
-                className={`rounded-2xl border py-2.5 text-xs font-black ${
-                  darkMode ? "border-slate-700 text-slate-300" : "border-slate-300 text-slate-700"
+                onClick={() => setShowAccountModal(false)}
+                className="rounded-full bg-slate-500/10 p-1.5"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <button
+              onClick={() => avatarInputRef.current?.click()}
+              className="w-full rounded-xl bg-slate-500/10 py-2.5 text-xs font-black text-[#00B140]"
+            >
+              Upload New Profile Picture
+            </button>
+            <input
+              type="text"
+              value={authNameInput}
+              onChange={(e) => setAuthNameInput(e.target.value)}
+              placeholder="Driver Name"
+              className={`w-full rounded-xl border px-3 py-2.5 text-xs ${
+                darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+              }`}
+            />
+            <input
+              type="email"
+              value={authEmailInput}
+              onChange={(e) => setAuthEmailInput(e.target.value)}
+              placeholder="Email"
+              className={`w-full rounded-xl border px-3 py-2.5 text-xs ${
+                darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+              }`}
+            />
+            <button
+              onClick={() => {
+                setUserAccount((prev) => ({
+                  ...prev,
+                  name: authNameInput.trim() || prev.name,
+                  email: authEmailInput.trim() || prev.email,
+                }));
+                setShowAccountModal(false);
+                showToast("Profile updated");
+              }}
+              className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* MODAL 7: SMART LAP TIMER RULES & PRIVACY PRESETS                    */}
+      {/* =================================================================== */}
+      {showRulesModal && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black">Smart Lap Timer Rules</h3>
+              <button
+                onClick={() => setShowRulesModal(false)}
+                className="rounded-full bg-slate-500/10 p-1.5"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <label className="flex items-center justify-between text-xs font-bold">
+              <span>Exclude Out-Laps &amp; Pit-In Laps</span>
+              <input
+                type="checkbox"
+                checked={timerRules.excludeOutAndPitLaps}
+                onChange={(e) =>
+                  setTimerRules((r) => ({ ...r, excludeOutAndPitLaps: e.target.checked }))
+                }
+              />
+            </label>
+            <label className="flex items-center justify-between text-xs font-bold">
+              <span>Auto-Detect Circuit Geofence</span>
+              <input
+                type="checkbox"
+                checked={timerRules.autoDetectCircuitGeofence}
+                onChange={(e) =>
+                  setTimerRules((r) => ({ ...r, autoDetectCircuitGeofence: e.target.checked }))
+                }
+              />
+            </label>
+            <button
+              onClick={() => setShowRulesModal(false)}
+              className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showPrivacyModal && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-3 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black">Privacy Presets</h3>
+              <button
+                onClick={() => setShowPrivacyModal(false)}
+                className="rounded-full bg-slate-500/10 p-1.5"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            {[
+              { id: "SOCIAL_PADDOCK", label: "Paddock Social (Hide Setup Notes)" },
+              { id: "STEALTH", label: "Stealth Mode (Hide Lap Times & Video)" },
+              { id: "OPEN", label: "Open Telemetry (Share All)" },
+            ].map((p) => (
+              <button
+                key={p.id}
+                onClick={() => {
+                  applyPrivacyPreset(p.id);
+                  setShowPrivacyModal(false);
+                }}
+                className={`w-full rounded-2xl p-3 text-left text-xs font-black ${
+                  privacyPreset === p.id
+                    ? "bg-[#00B140] text-white"
+                    : "bg-slate-500/10"
                 }`}
               >
-                Cancel
+                {p.label}
               </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* MODAL 8: COMMENTS & SEARCH / NOTIFICATIONS                          */}
+      {/* =================================================================== */}
+      {activeCommentActivityId && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-3 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black">Comments</h3>
               <button
-                onClick={handleConfirmDeleteActivity}
-                className="rounded-2xl bg-rose-500 py-2.5 text-xs font-black text-white shadow-md shadow-rose-500/25"
+                onClick={() => setActiveCommentActivityId(null)}
+                className="rounded-full bg-slate-500/10 p-1.5"
               >
-                Delete
+                <X className="h-4 w-4" />
               </button>
+            </div>
+            <div className="max-h-52 space-y-2 overflow-y-auto">
+              {(
+                activities.find((a) => a.id === activeCommentActivityId)?.comments || []
+              ).map((c) => (
+                <div key={c.id} className="rounded-xl bg-slate-500/10 p-2.5 text-xs">
+                  <span className="font-black">{c.author}: </span>
+                  <span>{c.text}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newCommentText}
+                onChange={(e) => setNewCommentText(e.target.value)}
+                placeholder="Add a comment..."
+                className={`flex-1 rounded-full border px-3.5 py-2 text-xs ${
+                  darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+                }`}
+              />
+              <button
+                onClick={handleAddComment}
+                className="rounded-full bg-[#00B140] px-4 py-2 text-xs font-black text-white"
+              >
+                Post
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showSearchModal && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-4 space-y-3 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <Search className="h-4 w-4 text-slate-400" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search tracks, stages, or drivers..."
+                className="flex-1 bg-transparent text-xs outline-none"
+              />
+              <button onClick={() => setShowSearchModal(false)}>
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="space-y-1.5">
+              {tracks
+                .filter((t) =>
+                  t.name.toLowerCase().includes(searchQuery.trim().toLowerCase())
+                )
+                .slice(0, 5)
+                .map((t) => (
+                  <button
+                    key={t.id}
+                    onClick={() => {
+                      setShowSearchModal(false);
+                      setSelectedTrackDetailId(t.id);
+                    }}
+                    className="flex w-full items-center justify-between rounded-xl bg-slate-500/10 px-3 py-2 text-left text-xs font-bold"
+                  >
+                    <span>{t.name}</span>
+                    <span className="text-[10px] text-[#00B140]">{t.categoryLabel}</span>
+                  </button>
+                ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showNotificationsModal && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-4 space-y-3 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black">Notifications</h3>
+              <button onClick={() => setShowNotificationsModal(false)}>
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="rounded-xl bg-slate-500/10 p-3 text-xs">
+              <strong>Elena Vance</strong> gave you Kudos on your Laguna Seca track day.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {blendTarget && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-lg rounded-3xl border p-5 space-y-3 shadow-2xl ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black">Blend Wearable HR / .FIT Telemetry</h3>
+              <button onClick={() => setBlendTarget(null)}>
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <button
+              onClick={handleConfirmTelemetryBlend}
+              className="w-full rounded-2xl bg-[#00B140] py-3 text-xs font-black text-white"
+            >
+              Merge Garmin Watch Heart Rate &amp; Calories
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* MODAL 9: GPS VENUE, CIRCUIT & DIRECTION SWITCHER                    */}
+      {/* =================================================================== */}
+      {/* MODAL 9: SIMPLE CIRCUIT & VENUE SWITCHER (VERIFIED LAYOUTS ONLY)    */}
+      {/* =================================================================== */}
+      {showLayoutPickerModal && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm">
+          <div
+            className={`max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-5 space-y-4 shadow-2xl ${
+              darkMode
+                ? "border-slate-800 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-900"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-black">Select Circuit or Venue</h3>
+                <p className="text-[11px] text-slate-500">
+                  Pick an established circuit or record first to save a new layout
+                </p>
+              </div>
+              <button
+                onClick={() => setShowLayoutPickerModal(false)}
+                className="rounded-full bg-slate-500/10 p-1.5"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {siblingFacilityLayouts.length > 1 && (
+              <div className="space-y-2">
+                <p className="text-[10px] font-black uppercase tracking-wider text-[#00B140]">
+                  Established Circuits at {activeDetectedTrack?.facilityName || "This Venue"}
+                </p>
+                {siblingFacilityLayouts.map((layout) => {
+                  const selected = layout.id === detectedTrackId;
+                  return (
+                    <button
+                      key={layout.id}
+                      onClick={() => {
+                        setDetectedTrackId(layout.id);
+                        setSelectedTrackIdForSave(layout.id);
+                        setShowLayoutPickerModal(false);
+                        showToast(`Selected ${layout.name}`);
+                      }}
+                      className={`flex w-full items-center justify-between rounded-2xl border p-3 text-left transition ${
+                        selected
+                          ? "border-[#00B140] bg-[#00B140]/12"
+                          : darkMode
+                          ? "border-slate-800 bg-slate-950"
+                          : "border-slate-200 bg-slate-50"
+                      }`}
+                    >
+                      <div>
+                        <p className="text-xs font-black">{layout.name}</p>
+                        <p className="mt-0.5 text-[11px] text-slate-500">
+                          {layout.categoryLabel} • {layout.lengthKm} km • {layout.turns} turns
+                        </p>
+                      </div>
+                      {selected && <Check className="h-4 w-4 text-[#00B140]" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                Nearby Verified Venues
+              </p>
+              {recommendedTracksByGps.filter((t) => !t.isCustomPrivate).map((trk) => {
+                const selected = trk.id === detectedTrackId;
+                return (
+                  <button
+                    key={trk.id}
+                    onClick={() => {
+                      setDetectedTrackId(trk.id);
+                      setSelectedTrackIdForSave(trk.id);
+                      setShowLayoutPickerModal(false);
+                      showToast(`Selected ${trk.name}`);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-2xl border p-3 text-left transition ${
+                      selected
+                        ? "border-[#00B140] bg-[#00B140]/10"
+                        : darkMode
+                        ? "border-slate-800 bg-slate-950"
+                        : "border-slate-200 bg-slate-50"
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1 pr-2">
+                      <p className="truncate text-xs font-black">{trk.name}</p>
+                      <p className="text-[11px] text-slate-500">
+                        {trk.categoryLabel} • {trk.liveGpsDistanceKm} km away
+                      </p>
+                    </div>
+                    {selected && <Check className="h-4 w-4 shrink-0 text-[#00B140]" />}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
