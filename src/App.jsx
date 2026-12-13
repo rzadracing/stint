@@ -473,11 +473,11 @@ function calcHaversineKm(lat1, lon1, lat2, lon2) {
 function StintWordmark({ darkMode }) {
   return (
     <div className="flex items-center gap-2.5 select-none">
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00B140] shadow-sm shadow-[#00B140]/30">
-        <Flag className="h-4.5 w-4.5 text-white" strokeWidth={2.5} />
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#00E054] via-[#00B140] to-[#007D2D] shadow-md shadow-[#00B140]/25 ring-1 ring-white/20">
+        <Flag className="h-4 w-4 text-white drop-shadow-sm" strokeWidth={2.7} />
       </div>
       <span
-        className={`text-lg font-black tracking-tight leading-none ${
+        className={`text-[19px] font-black tracking-[0.08em] leading-none ${
           darkMode ? "text-white" : "text-slate-950"
         }`}
       >
@@ -498,8 +498,8 @@ function MiniTrackIcon({ className = "h-5 w-5" }) {
       strokeLinejoin="round"
       className={className}
     >
-      <path d="M5.5 18.5H16.5C19.2 18.5 21 16.7 21 14.2C21 12 19.4 10.6 17.2 10.3L14.5 10C13.1 9.8 12.6 8.3 13.7 7.3L15.1 6C16.2 5 15.5 3.5 14 3.5H8.5C5.2 3.5 3 5.8 3 9.2V15.5C3 17.3 4 18.5 5.5 18.5Z" />
-      <line x1="10.5" y1="16.7" x2="10.5" y2="20.3" strokeWidth="2.2" />
+      <path d="M5 18.5H15.5C18.5 18.5 20.5 16.5 20.5 13.8C20.5 11.4 18.8 10 16.5 10H14.5C13.2 10 12.5 9.2 12.5 8C12.5 6.4 11.2 5.2 9.4 5.2C6.4 5.2 3.5 8.2 3.5 12.4C3.5 16 4.1 18.5 5 18.5Z" />
+      <line x1="9.5" y1="16.5" x2="9.5" y2="20.5" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -517,17 +517,17 @@ function ProminentGpsMap({
       onClick={onClickTrack}
       role={onClickTrack ? "button" : undefined}
       tabIndex={onClickTrack ? 0 : undefined}
-      className={`group relative overflow-hidden rounded-xl border transition ${
+      className={`group relative overflow-hidden rounded-2xl border transition-all duration-300 ${
         onClickTrack ? "cursor-pointer" : ""
       } ${
         darkMode
-          ? "border-slate-800 bg-slate-950 hover:border-[#00B140]/60"
-          : "border-slate-200 bg-slate-900 hover:border-[#00B140]"
-      } ${compact ? "h-36" : "h-48"}`}
+          ? "border-slate-800/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.18),_rgba(7,11,18,0.98)_65%)] hover:border-[#00B140]/70 shadow-inner"
+          : "border-slate-200/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.22),_rgba(11,17,30,0.98)_65%)] hover:border-[#00B140] shadow-md"
+      } ${compact ? "h-38" : "h-52"}`}
     >
       <svg
         viewBox="0 0 300 200"
-        className="h-full w-full"
+        className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
         preserveAspectRatio="xMidYMid meet"
       >
         <defs>
@@ -540,18 +540,27 @@ function ProminentGpsMap({
             <path
               d="M 20 0 L 0 0 0 20"
               fill="none"
-              stroke="rgba(255,255,255,0.06)"
+              stroke="rgba(255,255,255,0.045)"
               strokeWidth="1"
             />
           </pattern>
+          <linearGradient id={`line-${safeTrack.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#34D399" />
+            <stop offset="50%" stopColor="#00E054" />
+            <stop offset="100%" stopColor="#10B981" />
+          </linearGradient>
+          <filter id={`glow-${safeTrack.id}`} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
         </defs>
         <rect width="300" height="200" fill={`url(#grid-${safeTrack.id})`} />
 
         <path
           d={safeTrack.svgPath}
           fill="none"
-          stroke="rgba(255,255,255,0.16)"
-          strokeWidth="12"
+          stroke="rgba(255,255,255,0.10)"
+          strokeWidth="15"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -559,10 +568,11 @@ function ProminentGpsMap({
         <path
           d={safeTrack.svgPath}
           fill="none"
-          stroke="#00B140"
-          strokeWidth="4"
+          stroke={`url(#line-${safeTrack.id})`}
+          strokeWidth="4.2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          filter={`url(#glow-${safeTrack.id})`}
         />
 
         {safeTrack.startCoord && (
@@ -580,7 +590,7 @@ function ProminentGpsMap({
                 cx={safeTrack.endCoord.x}
                 cy={safeTrack.endCoord.y}
                 r="5.5"
-                fill="#00B140"
+                fill="#00D24B"
                 stroke="#FFFFFF"
                 strokeWidth="2"
               />
@@ -593,8 +603,8 @@ function ProminentGpsMap({
             <circle
               cx={safeTrack.highlightCorner.x}
               cy={safeTrack.highlightCorner.y}
-              r="9"
-              fill="rgba(245, 158, 11, 0.25)"
+              r="10"
+              fill="rgba(245, 158, 11, 0.28)"
             />
             <circle
               cx={safeTrack.highlightCorner.x}
@@ -609,29 +619,28 @@ function ProminentGpsMap({
       </svg>
 
       <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
-          <MapPin className="h-3 w-3 text-[#00B140]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-950/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+          <MapPin className="h-3 w-3 text-[#00D24B]" />
           {safeTrack.name}
         </span>
         {safeTrack.isPointToPoint && (
-          <span className="rounded-full bg-amber-500/90 px-2 py-0.5 text-[10px] font-black text-slate-950">
+          <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-slate-950 shadow-sm">
             POINT-TO-POINT
           </span>
         )}
         {safeTrack.isCustomPrivate && (
-          <span className="rounded-full bg-slate-800/90 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+          <span className="rounded-full border border-emerald-400/20 bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-md">
             PRIVATE TRACK
           </span>
         )}
       </div>
 
       <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-slate-200">
-        <span className="rounded-md bg-slate-950/80 px-2 py-0.5 font-semibold backdrop-blur-sm">
-          {badgeLabel ||
-            `${safeTrack.lengthKm} km • ${safeTrack.turns} Turns`}
+        <span className="rounded-lg border border-white/10 bg-slate-950/75 px-2.5 py-1 font-semibold backdrop-blur-md">
+          {badgeLabel || `${safeTrack.lengthKm} km • ${safeTrack.turns} Turns`}
         </span>
         {onClickTrack && (
-          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#00B140] px-2.5 py-0.5 text-[10px] font-black text-white shadow">
+          <span className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#00D24B] to-[#009E39] px-2.5 py-1 text-[10px] font-black text-white shadow-md shadow-black/40 transition-transform group-hover:translate-x-0.5">
             Leaderboard <ChevronRight className="h-3 w-3" />
           </span>
         )}
@@ -756,134 +765,135 @@ export default function App() {
       durationSec: 720,
     },
   ]);
+
+  // Split & Trim Idle Modal State
   const [splitTargetStint, setSplitTargetStint] = useState(null);
   const [splitAfterLap, setSplitAfterLap] = useState(3);
   const [trimIdleMinutes, setTrimIdleMinutes] = useState(6);
 
-  // Save Stint / Pick Motorsport Modal
+  // Sim Rig Connections & Private Staging Queue
+  const [simConnections, setSimConnections] = useState({
+    iracing: true,
+    assettoCorsa: false,
+    leMansUltimate: false,
+  });
+  const [pendingSimQueue, setPendingSimQueue] = useState([]);
+  const [uploadedSimFileMeta, setUploadedSimFileMeta] = useState(null);
+  const fileInputRef = useRef(null);
+
+  // Universal Post-Session Telemetry & HR Stream Blender
+  const [blendTarget, setBlendTarget] = useState(null);
+  const [blendSourceType, setBlendSourceType] = useState("GARMIN_WATCH");
+
+  // Save Stint Modal State
   const [showSaveStintModal, setShowSaveStintModal] = useState(false);
   const [selectedDisciplineId, setSelectedDisciplineId] = useState("GT");
   const [selectedTrackIdForSave, setSelectedTrackIdForSave] = useState("area-27");
   const [customNewTrackName, setCustomNewTrackName] = useState("");
   const [customNewTrackPrivate, setCustomNewTrackPrivate] = useState(true);
-  const [customNewTrackPointToPoint, setCustomNewTrackPointToPoint] = useState(true);
+  const [customNewTrackPointToPoint, setCustomNewTrackPointToPoint] = useState(false);
   const [saveNoteInput, setSaveNoteInput] = useState("");
-  const [saveSetupInput, setSaveSetupInput] = useState("");
   const [showOptionalSetupOnSave, setShowOptionalSetupOnSave] = useState(false);
+  const [saveSetupInput, setSaveSetupInput] = useState("");
+  const [savePrivacyLevel, setSavePrivacyLevel] = useState("EVERYONE");
   const [exportToStravaOnSave, setExportToStravaOnSave] = useState(true);
 
-  // Sim Rig Connections & Private-by-Default Staging Queue
-  const [simConnections, setSimConnections] = useState({
-    iracing: true,
-    assettoCorsa: true,
-    ams2: false,
-  });
-  const [pendingSimQueue, setPendingSimQueue] = useState([
-    {
-      id: "sim-q-1",
-      platform: "iRacing Cloud OAuth",
-      timestampLabel: "Today • 17:10 – 18:02 (99% Phone HR Overlap)",
-      laps: 50,
-      tracksCount: 3,
-      carsCount: 3,
-      summary: "Spa (Porsche 911 GT3 R • 18 laps) • Suzuka (Dallara F3 • 16 laps) • Laguna Seca (MX-5 Cup • 16 laps)",
-      bestLap: "2:16.44 (Spa)",
-      hrBlended: false,
-      avgBpm: null,
-      maxBpm: null,
-    },
-  ]);
+  // Activity Delete & Share Modals
+  const [activityToDelete, setActivityToDelete] = useState(null);
+  const [shareActivity, setShareActivity] = useState(null);
+  const [shareDmRecipient, setShareDmRecipient] = useState("Elena Vance");
+  const [shareDmNote, setShareDmNote] = useState("");
 
-  // Real File Upload Ref & State (for Sim logs, .FIT, .CSV, .GPX, .JSON)
-  const fileInputRef = useRef(null);
-  const [uploadedSimFileMeta, setUploadedSimFileMeta] = useState(null);
-
-  // Post-Session Telemetry & Data Stream Blender
-  const [blendTarget, setBlendTarget] = useState(null);
-  const [blendSourceType, setBlendSourceType] = useState("GARMIN_WATCH");
-
-  // Top Bar Modals
+  // Top-Left + Sheet (Import / Manual / Custom Track)
   const [showPlusSheet, setShowPlusSheet] = useState(false);
   const [plusTab, setPlusTab] = useState("IMPORT");
   const [manualTrackId, setManualTrackId] = useState("area-27");
   const [manualDisciplineId, setManualDisciplineId] = useState("GT");
-  const [manualLaps, setManualLaps] = useState("18");
+  const [manualLaps, setManualLaps] = useState("14");
   const [manualBestLap, setManualBestLap] = useState("1:58.20");
   const [manualVehicle, setManualVehicle] = useState("2024 Porsche 911 GT3 (992)");
 
-  const [showSearchModal, setShowSearchModal] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [showDmModal, setShowDmModal] = useState(false);
-  const [dmMessages, setDmMessages] = useState([
-    {
-      id: "dm-1",
-      sender: "Elena Vance",
-      text: "Hey Alex! Are you running Area 27 next Thursday? I have an extra set of Cup 2 Rs.",
-      time: "1h ago",
-      isMe: false,
-    },
-    {
-      id: "dm-2",
-      sender: "You",
-      text: "Yes! Signed up for the morning and afternoon sessions. Let's grab adjacent paddock spots.",
-      time: "42m ago",
-      isMe: true,
-    },
-  ]);
-  const [dmInput, setDmInput] = useState("");
-  const [showNotificationsModal, setShowNotificationsModal] = useState(false);
-  const [unreadNotifications, setUnreadNotifications] = useState(3);
-
-  // Comments Drawer & Share Story Modal
-  const [activeCommentActivityId, setActiveCommentActivityId] = useState(null);
-  const [newCommentText, setNewCommentText] = useState("");
-  const [shareActivity, setShareActivity] = useState(null);
-
-  // Garage Custom Setup Fields & Coach Notes
-  const [garageNotes, setGarageNotes] = useState([
-    { id: "g-1", label: "Front / Rear Alignment", value: "-2.8° F / -2.3° R Camber • 0.0mm F / +2.0mm R Toe" },
-    { id: "g-2", label: "Target Hot Tire Pressures", value: "32.5 psi Front / 33.0 psi Rear" },
-    { id: "g-3", label: "Brake Pad & Fluid Log", value: "Ferodo DS3.12 (65% life) • Castrol SRF (Flushed Nov 2026)" },
-  ]);
-  const [newGarageFieldLabel, setNewGarageFieldLabel] = useState("");
-  const [newGarageFieldValue, setNewGarageFieldValue] = useState("");
-  const [coachReplyText, setCoachReplyText] = useState("");
-  const [sentToCoachCount, setSentToCoachCount] = useState(1);
-
-  // Account & iPhone Home Screen Modal (localStorage persisted)
-  const [showAccountModal, setShowAccountModal] = useState(false);
+  // User Account (localStorage-backed)
   const [userAccount, setUserAccount] = useState(() => {
     try {
-      const saved = localStorage.getItem("stint_user_account_v1");
+      const saved = localStorage.getItem("stint_account_v1");
       return saved
         ? JSON.parse(saved)
         : {
             signedIn: true,
             name: "Alex Rivera",
-            email: "alex.rivera@paddock.io",
-            authMethod: "Apple Passkey + 2FA",
+            email: "alex.rivera@trackday.io",
+            authMethod: "Passkey + 2FA Saved",
           };
     } catch {
       return {
         signedIn: true,
         name: "Alex Rivera",
-        email: "alex.rivera@paddock.io",
-        authMethod: "Apple Passkey + 2FA",
+        email: "alex.rivera@trackday.io",
+        authMethod: "Passkey + 2FA Saved",
       };
     }
   });
   useEffect(() => {
     try {
-      localStorage.setItem("stint_user_account_v1", JSON.stringify(userAccount));
+      localStorage.setItem("stint_account_v1", JSON.stringify(userAccount));
     } catch {
       // ignore
     }
   }, [userAccount]);
 
-  const [authEmailInput, setAuthEmailInput] = useState("");
+  const [showAccountModal, setShowAccountModal] = useState(false);
   const [authNameInput, setAuthNameInput] = useState("");
+  const [authEmailInput, setAuthEmailInput] = useState("");
 
-  // Real Geolocation Watcher when Outdoor GPS recording is active
+  // Garage, Coach, Search, DM & Notifications State
+  const [garageNotes, setGarageNotes] = useState([
+    { id: "g-1", label: "Tire Compound", value: "Michelin Pilot Sport Cup 2 R (255/315)" },
+    { id: "g-2", label: "Hot Pressure Target", value: "32.5 psi Front / 33.0 psi Rear" },
+    { id: "g-3", label: "Alignment", value: "-2.8° Front Camber / -2.3° Rear Camber" },
+  ]);
+  const [newGarageFieldLabel, setNewGarageFieldLabel] = useState("");
+  const [newGarageFieldValue, setNewGarageFieldValue] = useState("");
+  const [coachReplyText, setCoachReplyText] = useState("");
+  const [sentToCoachCount, setSentToCoachCount] = useState(0);
+
+  const [showSearchModal, setShowSearchModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showDmModal, setShowDmModal] = useState(false);
+  const [activeDmRecipient, setActiveDmRecipient] = useState(null);
+  const [dmInput, setDmInput] = useState("");
+  const [dmMessages, setDmMessages] = useState([
+    {
+      id: "dm-2",
+      thread: "Marcus Chen",
+      sender: "Marcus Chen",
+      text: "Did you see Devon's 1:56.90 superbike lap at Area 27? Unreal pace.",
+      time: "3h",
+      isMe: false,
+    },
+    {
+      id: "dm-3",
+      thread: "Devon Brooks",
+      sender: "Devon Brooks",
+      text: "Thanks man! Let me know next time you bring the GT3 up to Area 27.",
+      time: "2h",
+      isMe: false,
+    },
+    {
+      id: "dm-1",
+      thread: "Elena Vance",
+      sender: "Elena Vance",
+      text: "Are you heading down to Area 27 next Saturday? Bringing the GT3!",
+      time: "14m",
+      isMe: false,
+    },
+  ]);
+  const [showNotificationsModal, setShowNotificationsModal] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(3);
+  const [activeCommentActivityId, setActiveCommentActivityId] = useState(null);
+  const [newCommentText, setNewCommentText] = useState("");
+
+  // Real Browser / iPhone GPS Tracking Effect
   useEffect(() => {
     if (timerStatus !== "RECORDING" || driveMode !== "OUTDOOR_GPS") {
       if (geoWatchIdRef.current !== null && typeof navigator !== "undefined" && navigator.geolocation) {
@@ -1184,7 +1194,7 @@ export default function App() {
           ? "Sim Racing"
           : hasRealMovement
           ? "Outdoor GPS"
-          : "No movement detected"
+          : "Stationary Session"
       }`,
       title:
         saveNoteInput.trim() ||
@@ -1192,10 +1202,10 @@ export default function App() {
           ? "Sim Racing Session"
           : hasRealMovement
           ? `${targetTrack.shortName} — ${selectedDiscipline.label}`
-          : "Stationary Session (No Movement)"),
-      trackId: targetTrack.id,
-      trackName: driveMode === "SIM_RIG" ? "Sim Racing" : hasRealMovement ? targetTrack.name : "No movement detected",
-      trackLocation: driveMode === "SIM_RIG" ? "Sim Racing" : targetTrack.location,
+          : `${selectedDiscipline.label} — Stationary Timer`),
+      trackId: hasRealMovement ? targetTrack.id : null,
+      trackName: driveMode === "SIM_RIG" ? "Sim Racing" : hasRealMovement ? targetTrack.name : "No GPS movement detected",
+      trackLocation: driveMode === "SIM_RIG" ? "Sim Racing" : hasRealMovement ? targetTrack.location : "Indoor / Stationary",
       discipline: selectedDiscipline.id,
       disciplineLabel: selectedDiscipline.label,
       vehicle:
@@ -1221,13 +1231,25 @@ export default function App() {
       comments: [],
       stintsBreakdown: [],
       setupNotes: saveSetupInput.trim(),
-      visibility: { ...defaultVisibility },
+      privacyLevel: savePrivacyLevel,
+      isPrivate: savePrivacyLevel === "ONLY_YOU",
+      visibility:
+        savePrivacyLevel === "ONLY_YOU"
+          ? {
+              lapTimes: false,
+              gpsMap: false,
+              photos: false,
+              onboardVideo: false,
+              setupNotes: false,
+            }
+          : { ...defaultVisibility },
       achievements: [],
       media: [],
     };
 
     setActivities((prev) => [newActivity, ...prev]);
     setShowSaveStintModal(false);
+    setSavePrivacyLevel("EVERYONE");
     setTimerStatus("IDLE");
     setElapsedSec(0);
     setCurrentLapSec(0);
@@ -1551,6 +1573,72 @@ export default function App() {
     showToast("Comment posted");
   };
 
+  const handleConfirmDeleteActivity = () => {
+    if (!activityToDelete) return;
+    setActivities((prev) => prev.filter((a) => a.id !== activityToDelete.id));
+    if (selectedActivityDetailId === activityToDelete.id) {
+      setSelectedActivityDetailId(null);
+    }
+    setActivityToDelete(null);
+    showToast("Activity deleted");
+  };
+
+  const handleUpdateActivityPrivacy = (activityId, nextLevel) => {
+    setActivities((prev) =>
+      prev.map((a) =>
+        a.id === activityId
+          ? {
+              ...a,
+              privacyLevel: nextLevel,
+              isPrivate: nextLevel === "ONLY_YOU",
+            }
+          : a
+      )
+    );
+    showToast(
+      nextLevel === "ONLY_YOU"
+        ? "Privacy set to Only You"
+        : nextLevel === "FOLLOWERS"
+        ? "Privacy set to Followers"
+        : "Privacy set to Everyone"
+    );
+  };
+
+  const handleSendActivityViaDm = () => {
+    if (!shareActivity) return;
+    const recipient = shareDmRecipient || "Elena Vance";
+    const newMsg = {
+      id: `dm-${Date.now()}`,
+      thread: recipient,
+      sender: "You",
+      text: shareDmNote.trim() || `Check out ${shareActivity.driverName}'s session!`,
+      time: "Just now",
+      isMe: true,
+      sharedActivity: {
+        id: shareActivity.id,
+        driverName: shareActivity.driverName,
+        driverHandle: shareActivity.driverHandle || "@driver",
+        avatarInitials: shareActivity.avatarInitials || "DR",
+        disciplineLabel: shareActivity.disciplineLabel || "Motorsport",
+        title: shareActivity.title,
+        trackId: shareActivity.trackId,
+        trackName: shareActivity.trackName,
+        isSim: shareActivity.isSim,
+        bestLap: shareActivity.bestLap,
+        totalLaps: shareActivity.totalLaps,
+        distanceKm: shareActivity.distanceKm,
+      },
+    };
+    setDmMessages((prev) => [...prev, newMsg]);
+    setActiveDmRecipient(recipient);
+    setShareActivity(null);
+    setShareDmNote("");
+    setSelectedActivityDetailId(null);
+    setSelectedTrackDetailId(null);
+    setShowDmModal(true);
+    showToast(`Sent session to ${recipient} in DMs`);
+  };
+
   const activeTrackDetail = useMemo(
     () => tracks.find((t) => t.id === selectedTrackDetailId) || null,
     [tracks, selectedTrackDetailId]
@@ -1586,55 +1674,66 @@ export default function App() {
                 {activity.avatarInitials}
               </div>
               <div>
-                <p className="text-sm font-black">{activity.driverName}</p>
-                <p className="text-[11px] text-slate-500">{activity.dateLabel}</p>
+                <h1 className="text-lg font-black">{activity.title}</h1>
+                <button
+                  onClick={() => {
+                    setSelectedActivityDetailId(null);
+                    setSelectedTrackDetailId(trackObj.id);
+                  }}
+                  className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#00B140]"
+                >
+                  <MapPin className="h-3.5 w-3.5" />
+                  {activity.trackName} • {activity.vehicle}
+                </button>
               </div>
             </div>
-            <span className="rounded-full bg-[#00B140]/15 px-2.5 py-1 text-[10px] font-black text-[#00B140]">
-              {activity.disciplineLabel}
-            </span>
           </div>
 
-          <div>
-            <h1 className="text-lg font-black">{activity.title}</h1>
-            <button
-              onClick={() => {
-                setSelectedActivityDetailId(null);
-                setSelectedTrackDetailId(trackObj.id);
-              }}
-              className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#00B140]"
-            >
-              <MapPin className="h-3.5 w-3.5" />
-              {activity.trackName} • {activity.vehicle}
-            </button>
-          </div>
+            {activity.isOwnPost && (
+              <div
+                className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
+                  darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <span className="inline-flex items-center gap-1.5 font-black">
+                  {(activity.privacyLevel || (activity.isPrivate ? "ONLY_YOU" : "EVERYONE")) ===
+                  "ONLY_YOU" ? (
+                    <Lock className="h-3.5 w-3.5 text-slate-500" />
+                  ) : (activity.privacyLevel || "EVERYONE") === "FOLLOWERS" ? (
+                    <Users className="h-3.5 w-3.5 text-[#00B140]" />
+                  ) : (
+                    <Globe className="h-3.5 w-3.5 text-[#00B140]" />
+                  )}
+                  Who can see
+                </span>
+                <select
+                  value={activity.privacyLevel || (activity.isPrivate ? "ONLY_YOU" : "EVERYONE")}
+                  onChange={(e) => handleUpdateActivityPrivacy(activity.id, e.target.value)}
+                  className="bg-transparent font-black text-[#00B140] outline-none"
+                >
+                  <option value="EVERYONE">Everyone</option>
+                  <option value="FOLLOWERS">Followers</option>
+                  <option value="ONLY_YOU">Only You</option>
+                </select>
+              </div>
+            )}
 
-          <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-500/5 p-3 text-center">
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Best Lap</p>
-              <p className="font-mono text-sm font-black text-[#00B140]">{activity.bestLap}</p>
+            <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-500/5 p-3 text-center">
+              <div>
+                <p className="text-[10px] font-bold uppercase text-slate-500">Best Lap</p>
+                <p className="font-mono text-sm font-black text-[#00B140]">{activity.bestLap}</p>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase text-slate-500">Laps / Dist</p>
+                <p className="text-sm font-black">
+                  {activity.totalLaps} • {activity.distanceKm} km
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase text-slate-500">Seat Time</p>
+                <p className="text-sm font-black">{activity.seatTime}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Theoretical</p>
-              <p className="font-mono text-sm font-black">{activity.theoreticalBest || activity.bestLap}</p>
-            </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Top Speed</p>
-              <p className="text-sm font-black">{activity.topSpeedKmh} km/h</p>
-            </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Laps</p>
-              <p className="text-sm font-black">{activity.totalLaps}</p>
-            </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Distance</p>
-              <p className="text-sm font-black">{activity.distanceKm} km</p>
-            </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Seat Time</p>
-              <p className="text-sm font-black">{activity.seatTime}</p>
-            </div>
-          </div>
 
           {!activity.isSim && (
             <ProminentGpsMap
@@ -1820,12 +1919,23 @@ export default function App() {
                 <MessageCircle className="h-3.5 w-3.5" /> {activity.comments.length}
               </button>
             </div>
-            <button
-              onClick={() => setShareActivity(activity)}
-              className="rounded-full bg-slate-500/10 p-2 text-slate-600 hover:text-[#00B140]"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2">
+              {activity.isOwnPost && (
+                <button
+                  onClick={() => setActivityToDelete(activity)}
+                  className="rounded-full bg-rose-500/10 px-3 py-1.5 text-xs font-black text-rose-500 hover:bg-rose-500 hover:text-white transition"
+                >
+                  Delete Activity
+                </button>
+              )}
+              <button
+                onClick={() => setShareActivity(activity)}
+                aria-label="Send Session in DM"
+                className="inline-flex items-center gap-1.5 rounded-full bg-slate-500/10 px-3 py-1.5 text-xs font-black text-slate-600 transition hover:bg-[#00B140]/15 hover:text-[#00B140]"
+              >
+                <Send className="h-3.5 w-3.5" /> Send
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1869,12 +1979,12 @@ export default function App() {
           <ProminentGpsMap track={track} darkMode={darkMode} />
 
           {/* Class Filter */}
-          <div className="flex gap-1.5 overflow-x-auto pb-1">
+          <div className="flex flex-wrap gap-1.5">
             {classTabs.map((ct) => (
               <button
                 key={ct.id}
                 onClick={() => setTrackLeaderboardClass(ct.id)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                className={`rounded-full px-3 py-1 text-xs font-black transition ${
                   trackLeaderboardClass === ct.id
                     ? "bg-[#00B140] text-white"
                     : "bg-slate-500/10 text-slate-500"
@@ -1885,89 +1995,68 @@ export default function App() {
             ))}
           </div>
 
-          {/* King of the Track Crown Card */}
-          <div className="rounded-2xl bg-slate-950 p-4 text-white">
+          <div
+            className={`rounded-2xl border p-4 ${
+              darkMode ? "border-amber-500/30 bg-amber-500/10" : "border-amber-300 bg-amber-50"
+            }`}
+          >
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-400">
-                <Trophy className="h-4 w-4" /> King of the Track • {trackLeaderboardClass}
+              <span className="inline-flex items-center gap-1.5 text-xs font-black text-amber-600">
+                <Trophy className="h-4 w-4" /> King of the Track ({trackLeaderboardClass})
               </span>
-              <span className="text-[11px] text-slate-400">{activeRecord.date}</span>
-            </div>
-            <div className="mt-2 flex items-baseline justify-between">
-              <div>
-                <p className="text-base font-black">{activeRecord.holder}</p>
-                <p className="text-xs text-slate-400">{activeRecord.vehicle}</p>
-              </div>
-              <p className="font-mono text-xl font-black text-[#00B140]">
+              <span className="font-mono text-base font-black text-[#00B140]">
                 {activeRecord.time}
-              </p>
+              </span>
             </div>
+            <p className="mt-1 text-xs font-black">{activeRecord.holder}</p>
+            <p className="text-[11px] text-slate-500">
+              {activeRecord.vehicle} • {activeRecord.date}
+            </p>
           </div>
-
-          {/* Corner & Speed Trap Crowns */}
-          {track.cornerCrowns && track.cornerCrowns.length > 0 && (
-            <div className="space-y-2">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500">
-                Corner &amp; Speed Crowns
-              </h3>
-              {track.cornerCrowns.map((c, idx) => (
-                <div
-                  key={idx}
-                  className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-xs ${
-                    darkMode ? "bg-slate-950" : "bg-slate-50"
-                  }`}
-                >
-                  <div>
-                    <p className="font-black">{c.corner}</p>
-                    <p className="text-[11px] text-slate-500">
-                      {c.holder} • {c.classTag}
-                    </p>
-                  </div>
-                  <span className="font-mono font-black text-[#00B140]">{c.metric}</span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     );
   };
 
   // =========================================================================
-  // TAB 1: FEED (SNAPSHOT + CLEAN ACTIVITY STREAM)
+  // TAB 1: FEED
   // =========================================================================
   const renderFeedTab = () => {
     return (
       <div className="space-y-4 pb-24">
-        {/* Strava-Style Monthly / 2026 Snapshot + Weekly Streak */}
+        {/* Season Snapshot Banner (Strava-Simple Summary) */}
         <div
-          className={`rounded-2xl border p-4 shadow-sm ${
-            darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+          className={`relative overflow-hidden rounded-3xl border p-5 shadow-md ${
+            darkMode
+              ? "border-slate-800/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.16),_rgba(15,23,42,0.96)_65%)]"
+              : "border-slate-200/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.10),_rgba(255,255,255,0.98)_65%)]"
           }`}
         >
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-slate-500">
-                {snapshotPeriod === "MONTH" ? "December 2026" : "2026 Season"}
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#00B140]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00B140]" />
+                Season Telemetry
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black text-amber-600">
-                <Flame className="h-3 w-3 fill-current" /> 6-Wk Streak
-              </span>
+              <h2 className="mt-0.5 text-base font-black tracking-tight">Performance Snapshot</h2>
             </div>
-
-            <div className="flex rounded-full bg-slate-500/10 p-0.5 text-[10px] font-black">
+            <div className={`flex rounded-full p-1 text-[11px] font-black ${darkMode ? "bg-slate-950/80 ring-1 ring-slate-800" : "bg-slate-100 ring-1 ring-slate-200/80"}`}>
               <button
                 onClick={() => setSnapshotPeriod("MONTH")}
-                className={`rounded-full px-2.5 py-1 ${
-                  snapshotPeriod === "MONTH" ? "bg-[#00B140] text-white" : "text-slate-500"
+                className={`rounded-full px-3.5 py-1 transition ${
+                  snapshotPeriod === "MONTH"
+                    ? "bg-gradient-to-r from-[#00D24B] to-[#009937] text-white shadow-sm"
+                    : "text-slate-500"
                 }`}
               >
                 Month
               </button>
               <button
                 onClick={() => setSnapshotPeriod("YEAR")}
-                className={`rounded-full px-2.5 py-1 ${
-                  snapshotPeriod === "YEAR" ? "bg-[#00B140] text-white" : "text-slate-500"
+                className={`rounded-full px-3.5 py-1 transition ${
+                  snapshotPeriod === "YEAR"
+                    ? "bg-gradient-to-r from-[#00D24B] to-[#009937] text-white shadow-sm"
+                    : "text-slate-500"
                 }`}
               >
                 2026
@@ -1975,22 +2064,22 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-4 gap-2 text-center">
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Days</p>
-              <p className="mt-0.5 text-base font-black">{seasonStats.trackDays}</p>
+          <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+            <div className={`rounded-2xl border p-2.5 ${darkMode ? "border-slate-800/70 bg-slate-950/60" : "border-slate-200/60 bg-white/80"}`}>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Days</p>
+              <p className="mt-0.5 text-base font-black tabular-nums">{seasonStats.trackDays}</p>
             </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Laps</p>
-              <p className="mt-0.5 text-base font-black">{seasonStats.totalLaps}</p>
+            <div className={`rounded-2xl border p-2.5 ${darkMode ? "border-slate-800/70 bg-slate-950/60" : "border-slate-200/60 bg-white/80"}`}>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Laps</p>
+              <p className="mt-0.5 text-base font-black tabular-nums">{seasonStats.totalLaps}</p>
             </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Distance</p>
-              <p className="mt-0.5 text-base font-black">{seasonStats.distanceKm} km</p>
+            <div className={`rounded-2xl border p-2.5 ${darkMode ? "border-slate-800/70 bg-slate-950/60" : "border-slate-200/60 bg-white/80"}`}>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Distance</p>
+              <p className="mt-0.5 text-base font-black tabular-nums">{seasonStats.distanceKm} km</p>
             </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase text-slate-500">Time</p>
-              <p className="mt-0.5 text-base font-black">{seasonStats.seatHours}h</p>
+            <div className={`rounded-2xl border p-2.5 ${darkMode ? "border-slate-800/70 bg-slate-950/60" : "border-slate-200/60 bg-white/80"}`}>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Time</p>
+              <p className="mt-0.5 text-base font-black tabular-nums">{seasonStats.seatHours}h</p>
             </div>
           </div>
         </div>
@@ -2004,82 +2093,95 @@ export default function App() {
             <article
               key={activity.id}
               onClick={() => setSelectedActivityDetailId(activity.id)}
-              className={`cursor-pointer rounded-2xl border p-4 shadow-sm transition ${
+              className={`cursor-pointer rounded-3xl border p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 ${
                 darkMode
-                  ? "border-slate-800 bg-slate-900 hover:border-[#00B140]/50"
-                  : "border-slate-200 bg-white hover:border-[#00B140]"
+                  ? "border-slate-800/90 bg-slate-900/95 hover:border-[#00B140]/50 hover:shadow-lg hover:shadow-black/30"
+                  : "border-slate-200/90 bg-white hover:border-[#00B140] hover:shadow-md"
               }`}
             >
               {/* Driver Header */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 text-xs font-black text-white ring-2 ring-[#00B140]">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-slate-800 to-slate-950 text-xs font-black text-white ring-2 ring-[#00B140] shadow-sm">
                     {activity.avatarInitials}
                   </div>
                   <div>
-                    <p className="text-xs font-black">{activity.driverName}</p>
+                    <p className="text-xs font-black tracking-tight">{activity.driverName}</p>
                     <p className="text-[11px] text-slate-500">{activity.dateLabel}</p>
                   </div>
                 </div>
-                <span className="rounded-full bg-slate-500/10 px-2.5 py-0.5 text-[10px] font-black text-slate-500">
-                  {activity.disciplineLabel}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  {(activity.privacyLevel || (activity.isPrivate ? "ONLY_YOU" : "EVERYONE")) ===
+                    "ONLY_YOU" && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-2.5 py-0.5 text-[10px] font-black text-slate-500">
+                      <Lock className="h-2.5 w-2.5" /> Only You
+                    </span>
+                  )}
+                  {(activity.privacyLevel || "EVERYONE") === "FOLLOWERS" && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-2.5 py-0.5 text-[10px] font-black text-slate-500">
+                      <Users className="h-2.5 w-2.5" /> Followers
+                    </span>
+                  )}
+                  <span className="rounded-full bg-[#00B140]/12 px-2.5 py-1 text-[10px] font-black text-[#00B140]">
+                    {activity.disciplineLabel}
+                  </span>
+                </div>
               </div>
 
               {/* Title & Track */}
-              <div className="mt-3">
-                <h2 className="text-sm font-black">{activity.title}</h2>
+              <div className="mt-3.5">
+                <h2 className="text-[15px] font-black tracking-tight leading-snug">{activity.title}</h2>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedTrackDetailId(trackObj.id);
                   }}
-                  className="mt-0.5 inline-flex items-center gap-1 text-xs font-bold text-[#00B140] hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#00B140] hover:underline"
                 >
-                  <MapPin className="h-3 w-3" />
+                  <MapPin className="h-3.5 w-3.5" />
                   {activity.trackName}
                 </button>
               </div>
 
               {/* 4 Core General Stats */}
               {activity.isSim && activity.totalLaps === 0 ? (
-                <div className="mt-3 grid grid-cols-3 gap-2 border-y border-slate-500/10 py-2.5 text-center">
+                <div className={`mt-3.5 grid grid-cols-3 gap-2 rounded-2xl p-2.5 text-center ${darkMode ? "bg-slate-950/70" : "bg-slate-50"}`}>
                   <div>
-                    <p className="text-[10px] text-slate-500">Time</p>
-                    <p className="text-xs font-black text-[#00B140]">{activity.seatTime}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Time</p>
+                    <p className="mt-0.5 text-xs font-black text-[#00B140] tabular-nums">{activity.seatTime}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-500">Avg HR</p>
-                    <p className="text-xs font-black">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg HR</p>
+                    <p className="mt-0.5 text-xs font-black tabular-nums">
                       {activity.avgHr ? `${activity.avgHr} bpm` : "—"}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-500">Calories</p>
-                    <p className="text-xs font-black">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Calories</p>
+                    <p className="mt-0.5 text-xs font-black tabular-nums">
                       {activity.activeCalories ? `${activity.activeCalories} kcal` : "—"}
                     </p>
                   </div>
                 </div>
               ) : (
-                <div className="mt-3 grid grid-cols-4 gap-2 border-y border-slate-500/10 py-2.5 text-center">
+                <div className={`mt-3.5 grid grid-cols-4 gap-2 rounded-2xl p-2.5 text-center ${darkMode ? "bg-slate-950/70" : "bg-slate-50"}`}>
                   <div>
-                    <p className="text-[10px] text-slate-500">Best Lap</p>
-                    <p className="font-mono text-xs font-black text-[#00B140]">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Best Lap</p>
+                    <p className="mt-0.5 font-mono text-xs font-black text-[#00B140]">
                       {activity.bestLap}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-500">Laps</p>
-                    <p className="text-xs font-black">{activity.totalLaps}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Laps</p>
+                    <p className="mt-0.5 text-xs font-black tabular-nums">{activity.totalLaps}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-500">Distance</p>
-                    <p className="text-xs font-black">{activity.distanceKm} km</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Distance</p>
+                    <p className="mt-0.5 text-xs font-black tabular-nums">{activity.distanceKm} km</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-500">Time</p>
-                    <p className="text-xs font-black">{activity.seatTime}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Time</p>
+                    <p className="mt-0.5 text-xs font-black tabular-nums">{activity.seatTime}</p>
                   </div>
                 </div>
               )}
@@ -2136,6 +2238,16 @@ export default function App() {
                     className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-3 py-1 text-xs font-black text-slate-500"
                   >
                     <MessageCircle className="h-3.5 w-3.5" /> {activity.comments.length}
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShareDmNote("");
+                      setShareActivity(activity);
+                    }}
+                    aria-label="Share Session to DM"
+                    className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-3 py-1 text-xs font-black text-slate-500 transition hover:bg-[#00B140]/15 hover:text-[#00B140]"
+                  >
+                    <Send className="h-3.5 w-3.5" /> Share
                   </button>
                 </div>
                 <span className="text-[11px] font-bold text-slate-400">
@@ -2237,20 +2349,26 @@ export default function App() {
 
         {/* Main Live Telemetry Timer Card */}
         <div
-          className={`rounded-3xl border p-5 shadow-sm ${
-            darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+          className={`relative overflow-hidden rounded-3xl border p-6 shadow-lg transition-all ${
+            darkMode
+              ? "border-slate-800 bg-[radial-gradient(circle_at_top,_rgba(0,177,64,0.16),_rgba(15,23,42,0.98)_65%)]"
+              : "border-slate-200/90 bg-[radial-gradient(circle_at_top,_rgba(0,177,64,0.10),_rgba(255,255,255,0.99)_65%)]"
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-52 w-80 -translate-x-1/2 rounded-full bg-[#00B140]/15 blur-3xl" />
+
+          <div className="relative flex items-center justify-between">
             <button
               onClick={() => {
                 setBleStatusNotice(null);
                 setShowHrSensorModal(true);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-black transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-black transition ${
                 hrmConnected
-                  ? "bg-rose-500/15 text-rose-500"
-                  : "bg-slate-500/15 text-slate-500"
+                  ? "bg-rose-500/15 text-rose-500 ring-1 ring-rose-500/30"
+                  : darkMode
+                  ? "bg-slate-950/80 text-slate-300 ring-1 ring-slate-800 hover:border-[#00B140]"
+                  : "bg-slate-100 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-200/70"
               }`}
             >
               <Heart className="h-3.5 w-3.5 fill-current" />
@@ -2260,22 +2378,19 @@ export default function App() {
             </button>
 
             {isSessionActive ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140]/15 px-3 py-1.5 text-xs font-black text-[#00B140]">
-                {driveMode === "SIM_RIG" ? (
-                  <>
-                    <Cpu className="h-3.5 w-3.5" /> Sim Racing
-                  </>
-                ) : (
-                  <>
-                    <Navigation className="h-3.5 w-3.5" /> Outdoor Track GPS
-                  </>
-                )}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140]/15 px-3.5 py-1.5 text-xs font-black text-[#00B140] ring-1 ring-[#00B140]/30">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#00B140]" />
+                {driveMode === "SIM_RIG" ? "Sim Racing" : "Outdoor Track GPS"}
               </span>
             ) : (
               driveMode === "OUTDOOR_GPS" && (
                 <button
                   onClick={() => setShowRulesModal(true)}
-                  className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-3 py-1.5 text-xs font-bold text-slate-500 hover:text-[#00B140]"
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold transition hover:text-[#00B140] ${
+                    darkMode
+                      ? "bg-slate-950/80 text-slate-300 ring-1 ring-slate-800"
+                      : "bg-slate-100 text-slate-600 ring-1 ring-slate-200"
+                  }`}
                 >
                   <Sliders className="h-3.5 w-3.5" /> Auto-Rules
                 </button>
@@ -2283,42 +2398,53 @@ export default function App() {
             )}
           </div>
 
-          <div className="my-6 text-center">
-            <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">
+          <div className="relative my-8 flex flex-col items-center justify-center text-center">
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.22em] ${
+                darkMode
+                  ? "bg-emerald-500/10 text-[#00E054] ring-1 ring-emerald-500/20"
+                  : "bg-emerald-50 text-[#009937] ring-1 ring-emerald-200"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  timerStatus === "RECORDING" ? "animate-ping bg-[#00E054]" : "bg-[#00B140]"
+                }`}
+              />
               {driveMode === "SIM_RIG" ? "Sim Racing" : gpsStatusLabel}
-            </p>
-            <p className="mt-1 font-mono text-5xl font-black tracking-tight">
+            </div>
+            <p className="mt-3 font-mono text-6xl font-black tracking-tight tabular-nums">
               {formatTimerClock(elapsedSec)}
             </p>
           </div>
 
           {/* Live Metrics Row */}
           {driveMode === "OUTDOOR_GPS" ? (
-            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-500/5 p-3 text-center">
+            <div className={`grid grid-cols-3 gap-2 rounded-2xl border p-3.5 text-center ${darkMode ? "border-slate-800/80 bg-slate-950/70" : "border-slate-200/70 bg-white/80"}`}>
               <div>
-                <p className="text-[10px] font-bold uppercase text-slate-500">Speed</p>
-                <p className="mt-0.5 text-base font-black">{liveSpeedKmh} km/h</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Speed</p>
+                <p className="mt-0.5 text-base font-black tabular-nums">{liveSpeedKmh} km/h</p>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase text-slate-500">Laps</p>
-                <p className="mt-0.5 text-base font-black">{liveLaps.length}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Laps</p>
+                <p className="mt-0.5 text-base font-black tabular-nums">{liveLaps.length}</p>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase text-slate-500">Distance</p>
-                <p className="mt-0.5 text-base font-black">{realGpsDistanceKm.toFixed(2)} km</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Distance</p>
+                <p className="mt-0.5 text-base font-black tabular-nums">{realGpsDistanceKm.toFixed(2)} km</p>
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-500/5 p-3 text-center">
+            <div className={`grid grid-cols-2 gap-2 rounded-2xl border p-3.5 text-center ${darkMode ? "border-slate-800/80 bg-slate-950/70" : "border-slate-200/70 bg-white/80"}`}>
               <div>
-                <p className="text-[10px] font-bold uppercase text-slate-500">Heart Rate</p>
-                <p className="mt-0.5 text-base font-black text-rose-500">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Heart Rate</p>
+                <p className="mt-0.5 text-base font-black text-rose-500 tabular-nums">
                   {hrmConnected ? `${liveBpm} bpm` : "Not Connected"}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase text-slate-500">Calories</p>
-                <p className="mt-0.5 text-base font-black">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Calories</p>
+                <p className="mt-0.5 text-base font-black tabular-nums">
                   {hrmConnected ? `${Math.round(liveCalories)} kcal` : "—"}
                 </p>
               </div>
@@ -2326,11 +2452,11 @@ export default function App() {
           )}
 
           {/* Strava-Style Big Record Controls */}
-          <div className="mt-6 flex items-center justify-center gap-4">
+          <div className="mt-7 flex items-center justify-center gap-4">
             {timerStatus === "IDLE" && (
               <button
                 onClick={handleStartOrResumeTimer}
-                className="flex h-20 w-20 items-center justify-center rounded-full bg-[#00B140] text-sm font-black uppercase tracking-wider text-white shadow-lg shadow-[#00B140]/30 transition active:scale-95"
+                className="flex h-22 w-22 items-center justify-center rounded-full bg-gradient-to-br from-[#00D24B] to-[#009937] text-sm font-black uppercase tracking-widest text-white shadow-xl shadow-[#00B140]/35 ring-4 ring-[#00B140]/20 transition active:scale-95"
               >
                 Start
               </button>
@@ -2414,8 +2540,8 @@ export default function App() {
             <div className="grid grid-cols-3 gap-2">
               {[
                 { key: "iracing", label: "iRacing" },
-                { key: "assettoCorsa", label: "Assetto Corsa" },
-                { key: "ams2", label: "Automobilista 2" },
+                { key: "assettoCorsa", label: "Assetto Corsa / EVO" },
+                { key: "leMansUltimate", label: "Le Mans Ultimate" },
               ].map((sim) => {
                 const connected = simConnections[sim.key];
                 return (
@@ -2665,12 +2791,14 @@ export default function App() {
       <div className="space-y-4 pb-24">
         {/* Strava-Style Profile Header */}
         <div
-          className={`rounded-2xl border p-4 shadow-sm ${
-            darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+          className={`relative overflow-hidden rounded-3xl border p-5 shadow-md ${
+            darkMode
+              ? "border-slate-800/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.16),_rgba(15,23,42,0.97)_65%)]"
+              : "border-slate-200/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.10),_rgba(255,255,255,0.99)_65%)]"
           }`}
         >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-950 text-lg font-black text-white ring-2 ring-[#00B140]">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-lg font-black text-white ring-2 ring-[#00B140] shadow-lg shadow-[#00B140]/20">
               {userAccount.name
                 .split(" ")
                 .map((w) => w[0])
@@ -2679,9 +2807,9 @@ export default function App() {
                 .toUpperCase() || "AR"}
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="truncate text-lg font-black">{userAccount.name}</h1>
-              <p className="text-xs text-slate-500">Penticton, BC • @arivera_gt3</p>
-              <div className="mt-1.5 flex items-center gap-4 text-xs">
+              <h1 className="truncate text-lg font-black tracking-tight">{userAccount.name}</h1>
+              <p className="text-xs font-medium text-slate-500">Penticton, BC • @arivera_gt3</p>
+              <div className="mt-2 flex items-center gap-4 text-xs">
                 <span>
                   <strong className="font-black">{ownStints.length}</strong>{" "}
                   <span className="text-slate-500">Activities</span>
@@ -2876,7 +3004,18 @@ export default function App() {
                   <span className="rounded bg-[#00B140]/15 px-2 py-0.5 font-black text-[#00B140]">
                     {stint.disciplineLabel}
                   </span>
-                  <span>{stint.dateLabel}</span>
+                  <div className="flex items-center gap-2">
+                    <span>{stint.dateLabel}</span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActivityToDelete(stint);
+                      }}
+                      className="rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-black text-rose-500 hover:bg-rose-500 hover:text-white transition"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
                 <h3 className="mt-1.5 text-sm font-black">{stint.title}</h3>
                 <p className="text-xs text-slate-500">{stint.trackName}</p>
@@ -3225,6 +3364,29 @@ export default function App() {
                 }`}
               >
                 <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
+                  Appearance &amp; Settings
+                </h3>
+
+                <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                  <div>
+                    <p className="text-xs font-black">Night Mode</p>
+                    <p className="text-[10px] text-slate-500">
+                      {darkMode ? "Dark theme enabled" : "Light theme enabled"}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setDarkMode((d) => !d)}
+                    className={`rounded-full px-3 py-1 text-[10px] font-black ${
+                      darkMode
+                        ? "bg-[#00B140] text-white"
+                        : "bg-slate-500/15 text-slate-600"
+                    }`}
+                  >
+                    {darkMode ? "ON" : "OFF"}
+                  </button>
+                </div>
+
+                <h3 className="pt-1 text-xs font-black uppercase tracking-wider text-[#00B140]">
                   Connected Apps &amp; Wearables
                 </h3>
 
@@ -3317,6 +3479,327 @@ export default function App() {
   };
 
   // =========================================================================
+  // FULL-PAGE INSTAGRAM-STYLE MESSAGES VIEW
+  // =========================================================================
+  const renderMessagesPageView = () => {
+    const friendsList = [
+      { name: "Elena Vance", handle: "@evance_gt3", initials: "EV" },
+      { name: "Devon Brooks", handle: "@dbrooks_moto", initials: "DB" },
+      { name: "Marcus Chen", handle: "@mchen_gt4", initials: "MC" },
+    ];
+
+    if (activeDmRecipient) {
+      const friendObj =
+        friendsList.find((f) => f.name === activeDmRecipient) || {
+          name: activeDmRecipient,
+          handle: "@driver",
+          initials: activeDmRecipient
+            .split(" ")
+            .map((w) => w[0])
+            .join(""),
+        };
+
+      return (
+        <div className="flex min-h-[calc(100vh-8.5rem)] flex-col justify-between pb-20">
+          <div>
+            {/* Thread Header */}
+            <div className="flex items-center justify-between border-b border-slate-500/15 pb-3">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setActiveDmRecipient(null)}
+                  aria-label="Back to Messages Inbox"
+                  className="rounded-full p-1.5 text-slate-500 transition hover:bg-slate-500/10 hover:text-[#00B140]"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-slate-800 to-slate-950 text-xs font-black text-white ring-2 ring-[#00B140]">
+                  {friendObj.initials}
+                </div>
+                <div>
+                  <h1 className="text-sm font-black leading-none">{friendObj.name}</h1>
+                  <p className="mt-1 text-[11px] text-slate-500">{friendObj.handle}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Messages Stream */}
+            <div className="mt-4 space-y-3">
+              {dmMessages
+                .filter((m) => (m.thread || "Elena Vance") === activeDmRecipient)
+                .map((m) => (
+                  <div
+                    key={m.id}
+                    className={`flex flex-col ${m.isMe ? "items-end" : "items-start"}`}
+                  >
+                    <div
+                      className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs shadow-sm ${
+                        m.isMe
+                          ? "rounded-br-sm bg-[#00B140] text-white"
+                          : darkMode
+                          ? "rounded-bl-sm bg-slate-900 text-slate-100 ring-1 ring-slate-800"
+                          : "rounded-bl-sm bg-white text-slate-900 ring-1 ring-slate-200"
+                      }`}
+                    >
+                      {m.sharedActivity && (
+                        <button
+                          onClick={() => {
+                            setShowDmModal(false);
+                            setSelectedActivityDetailId(m.sharedActivity.id);
+                          }}
+                          className="mb-2 block w-full overflow-hidden rounded-2xl border border-white/15 bg-slate-950 text-left text-white shadow-md transition hover:border-[#00E054]"
+                        >
+                          {/* Instagram-style Post Header */}
+                          <div className="flex items-center justify-between border-b border-slate-800/90 px-3 py-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-black text-white ring-1 ring-[#00E054]">
+                                {m.sharedActivity.avatarInitials ||
+                                  m.sharedActivity.driverName
+                                    .split(" ")
+                                    .map((w) => w[0])
+                                    .join("")}
+                              </span>
+                              <span className="truncate text-[11px] font-black text-white">
+                                {m.sharedActivity.driverName}
+                              </span>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-[#00B140]/20 px-2 py-0.5 text-[9px] font-black text-[#00E054]">
+                              {m.sharedActivity.disciplineLabel || "Session"}
+                            </span>
+                          </div>
+
+                          {/* Mini Circuit Telemetry Preview */}
+                          {!m.sharedActivity.isSim && (
+                            <div className="relative h-24 w-full bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.25),_rgba(7,11,18,1)_70%)] px-3 py-2">
+                              <svg
+                                viewBox="0 0 300 200"
+                                className="h-full w-full"
+                                preserveAspectRatio="xMidYMid meet"
+                              >
+                                <path
+                                  d={
+                                    (
+                                      tracks.find((t) => t.id === m.sharedActivity.trackId) ||
+                                      tracks[0]
+                                    ).svgPath
+                                  }
+                                  fill="none"
+                                  stroke="rgba(255,255,255,0.12)"
+                                  strokeWidth="14"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <path
+                                  d={
+                                    (
+                                      tracks.find((t) => t.id === m.sharedActivity.trackId) ||
+                                      tracks[0]
+                                    ).svgPath
+                                  }
+                                  fill="none"
+                                  stroke="#00E054"
+                                  strokeWidth="4.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                              <span className="absolute bottom-1.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-bold text-slate-200 backdrop-blur-sm">
+                                <MapPin className="h-2.5 w-2.5 text-[#00E054]" />
+                                {m.sharedActivity.trackName}
+                              </span>
+                            </div>
+                          )}
+
+                          {/* Session Caption & Key Metrics */}
+                          <div className="p-3">
+                            <p className="line-clamp-2 text-xs font-black leading-snug text-white">
+                              {m.sharedActivity.title}
+                            </p>
+                            <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-900/90 px-2.5 py-1.5 text-center">
+                              <div>
+                                <p className="text-[9px] font-bold uppercase text-slate-400">Best</p>
+                                <p className="font-mono text-[11px] font-black text-[#00E054]">
+                                  {m.sharedActivity.bestLap}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-[9px] font-bold uppercase text-slate-400">Laps</p>
+                                <p className="text-[11px] font-black text-white">
+                                  {m.sharedActivity.totalLaps}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-[9px] font-bold uppercase text-slate-400">Dist</p>
+                                <p className="text-[11px] font-black text-white">
+                                  {m.sharedActivity.distanceKm} km
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </button>
+                      )}
+                      <p className="leading-relaxed">{m.text}</p>
+                    </div>
+                    <span className="mt-1 px-1 text-[10px] text-slate-400">{m.time}</span>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* Bottom Message Composer */}
+          <div className="mt-6 flex items-center gap-2 pt-2">
+            <input
+              value={dmInput}
+              onChange={(e) => setDmInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && dmInput.trim()) {
+                  setDmMessages((prev) => [
+                    ...prev,
+                    {
+                      id: `dm-${Date.now()}`,
+                      thread: activeDmRecipient,
+                      sender: "You",
+                      text: dmInput.trim(),
+                      time: "Just now",
+                      isMe: true,
+                    },
+                  ]);
+                  setDmInput("");
+                }
+              }}
+              placeholder="Message..."
+              className={`flex-1 rounded-full border px-4 py-2.5 text-xs outline-none transition focus:border-[#00B140] ${
+                darkMode
+                  ? "border-slate-800 bg-slate-900 text-white"
+                  : "border-slate-200 bg-white text-slate-900"
+              }`}
+            />
+            <button
+              onClick={() => {
+                if (!dmInput.trim()) return;
+                setDmMessages((prev) => [
+                  ...prev,
+                  {
+                    id: `dm-${Date.now()}`,
+                    thread: activeDmRecipient,
+                    sender: "You",
+                    text: dmInput.trim(),
+                    time: "Just now",
+                    isMe: true,
+                  },
+                ]);
+                setDmInput("");
+              }}
+              className="rounded-full bg-[#00B140] px-4 py-2.5 text-xs font-black text-white shadow-sm"
+            >
+              Send
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-4 pb-24">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setShowDmModal(false)}
+              aria-label="Back"
+              className="rounded-full p-1 text-slate-500 transition hover:text-[#00B140]"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <div>
+              <h1 className="text-base font-black leading-none">@arivera_gt3</h1>
+              <p className="mt-0.5 text-[11px] font-bold text-slate-500">Messages</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Instagram-style Inbox Search */}
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search messages"
+            className={`w-full rounded-2xl border py-2.5 pl-10 pr-3.5 text-xs outline-none transition focus:border-[#00B140] ${
+              darkMode
+                ? "border-slate-800 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-900"
+            }`}
+          />
+        </div>
+
+        {/* Top-Down Conversation List */}
+        <div
+          className={`divide-y overflow-hidden rounded-3xl border ${
+            darkMode
+              ? "divide-slate-800/80 border-slate-800 bg-slate-900"
+              : "divide-slate-100 border-slate-200 bg-white"
+          }`}
+        >
+          {friendsList
+            .filter((p) => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+            .map((person) => {
+              const threadMsgs = dmMessages.filter(
+                (m) => (m.thread || "Elena Vance") === person.name
+              );
+              const lastMsg = threadMsgs[threadMsgs.length - 1];
+              const lastIndex = dmMessages.findIndex((m) => m.id === lastMsg?.id);
+              return { ...person, lastMsg, lastIndex };
+            })
+            .sort((a, b) => b.lastIndex - a.lastIndex)
+            .map((convo) => {
+              const previewText = convo.lastMsg
+                ? convo.lastMsg.sharedActivity
+                  ? `${convo.lastMsg.isMe ? "You sent" : "Sent"} a session: ${
+                      convo.lastMsg.sharedActivity.title
+                    }`
+                  : `${convo.lastMsg.isMe ? "You: " : ""}${convo.lastMsg.text}`
+                : "Tap to message";
+              const isUnread = convo.lastMsg && !convo.lastMsg.isMe;
+
+              return (
+                <button
+                  key={convo.name}
+                  onClick={() => setActiveDmRecipient(convo.name)}
+                  className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition hover:bg-slate-500/5"
+                >
+                  <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-800 to-slate-950 text-xs font-black text-white ring-2 ring-[#00B140]/60">
+                    {convo.initials}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="truncate text-xs font-black">{convo.name}</p>
+                      <span className="shrink-0 text-[11px] text-slate-400">
+                        {convo.lastMsg?.time || ""}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1 truncate text-xs ${
+                        isUnread
+                          ? darkMode
+                            ? "font-black text-white"
+                            : "font-black text-slate-950"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      {previewText}
+                    </p>
+                  </div>
+                  {isUnread && (
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00B140]" />
+                  )}
+                </button>
+              );
+            })}
+        </div>
+      </div>
+    );
+  };
+
+  // =========================================================================
   // MAIN SHELL
   // =========================================================================
   return (
@@ -3344,10 +3827,10 @@ export default function App() {
       )}
 
       <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
+        className={`sticky top-0 z-30 border-b backdrop-blur-xl ${
           darkMode
-            ? "border-slate-800 bg-slate-950/90"
-            : "border-slate-200 bg-white/95"
+            ? "border-slate-800/80 bg-slate-950/85"
+            : "border-slate-200/80 bg-white/85"
         }`}
       >
         <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-2.5">
@@ -3365,18 +3848,31 @@ export default function App() {
             <StintWordmark darkMode={darkMode} />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setShowSearchModal(true)}
               aria-label="Search Drivers and Groups"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 hover:bg-slate-500/10 hover:text-[#00B140]"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition hover:text-[#00B140] ${
+                darkMode ? "text-slate-300 hover:bg-slate-800" : "text-slate-600 hover:bg-slate-100"
+              }`}
             >
               <Search className="h-5 w-5" />
             </button>
             <button
-              onClick={() => setShowDmModal(true)}
+              onClick={() => {
+                setSelectedActivityDetailId(null);
+                setSelectedTrackDetailId(null);
+                setActiveDmRecipient(null);
+                setShowDmModal(true);
+              }}
               aria-label="Direct Messages"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 hover:bg-slate-500/10 hover:text-[#00B140]"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition hover:text-[#00B140] ${
+                showDmModal
+                  ? "bg-[#00B140]/15 text-[#00B140]"
+                  : darkMode
+                  ? "text-slate-300 hover:bg-slate-800"
+                  : "text-slate-600 hover:bg-slate-100"
+              }`}
             >
               <MessageSquare className="h-5 w-5" />
             </button>
@@ -3386,11 +3882,13 @@ export default function App() {
                 setShowNotificationsModal(true);
               }}
               aria-label="Notifications"
-              className="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-600 hover:bg-slate-500/10 hover:text-[#00B140]"
+              className={`relative flex h-9 w-9 items-center justify-center rounded-full transition hover:text-[#00B140] ${
+                darkMode ? "text-slate-300 hover:bg-slate-800" : "text-slate-600 hover:bg-slate-100"
+              }`}
             >
               <Bell className="h-5 w-5" />
               {unreadNotifications > 0 && (
-                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#00B140]" />
+                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#00B140] ring-2 ring-white dark:ring-slate-950" />
               )}
             </button>
           </div>
@@ -3398,7 +3896,9 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-xl px-4 pt-4">
-        {activeActivityDetail
+        {showDmModal
+          ? renderMessagesPageView()
+          : activeActivityDetail
           ? renderActivityDetailView(activeActivityDetail)
           : activeTrackDetail
           ? renderTrackDetailView(activeTrackDetail)
@@ -3414,21 +3914,22 @@ export default function App() {
       </main>
 
       <nav
-        className={`fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-md ${
+        className={`fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-xl ${
           darkMode
-            ? "border-slate-800 bg-slate-950/95"
-            : "border-slate-200 bg-white/95"
+            ? "border-slate-800/80 bg-slate-950/90"
+            : "border-slate-200/80 bg-white/90"
         }`}
       >
         <div className="mx-auto grid max-w-xl grid-cols-5 items-center px-2 py-1.5">
           <button
             onClick={() => {
+              setShowDmModal(false);
               setSelectedActivityDetailId(null);
               setSelectedTrackDetailId(null);
               setActiveTab("feed");
             }}
             className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold ${
-              activeTab === "feed" && !activeTrackDetail && !activeActivityDetail
+              !showDmModal && activeTab === "feed" && !activeTrackDetail && !activeActivityDetail
                 ? "text-[#00B140]"
                 : "text-slate-500"
             }`}
@@ -3439,12 +3940,13 @@ export default function App() {
 
           <button
             onClick={() => {
+              setShowDmModal(false);
               setSelectedActivityDetailId(null);
               setSelectedTrackDetailId(null);
               setActiveTab("tracks");
             }}
             className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold ${
-              activeTab === "tracks" || activeTrackDetail
+              !showDmModal && (activeTab === "tracks" || activeTrackDetail)
                 ? "text-[#00B140]"
                 : "text-slate-500"
             }`}
@@ -3455,6 +3957,7 @@ export default function App() {
 
           <button
             onClick={() => {
+              setShowDmModal(false);
               setSelectedActivityDetailId(null);
               setSelectedTrackDetailId(null);
               setActiveTab("drive");
@@ -3463,7 +3966,7 @@ export default function App() {
           >
             <span
               className={`flex h-11 w-11 items-center justify-center rounded-full shadow-md transition ${
-                activeTab === "drive"
+                !showDmModal && activeTab === "drive"
                   ? "bg-[#00B140] text-white ring-4 ring-[#00B140]/25"
                   : "bg-slate-950 text-[#00B140] ring-2 ring-[#00B140]"
               }`}
@@ -3472,7 +3975,7 @@ export default function App() {
             </span>
             <span
               className={`mt-0.5 text-[10px] font-black ${
-                activeTab === "drive" ? "text-[#00B140]" : "text-slate-500"
+                !showDmModal && activeTab === "drive" ? "text-[#00B140]" : "text-slate-500"
               }`}
             >
               Record
@@ -3481,12 +3984,13 @@ export default function App() {
 
           <button
             onClick={() => {
+              setShowDmModal(false);
               setSelectedActivityDetailId(null);
               setSelectedTrackDetailId(null);
               setActiveTab("groups");
             }}
             className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold ${
-              activeTab === "groups" ? "text-[#00B140]" : "text-slate-500"
+              !showDmModal && activeTab === "groups" ? "text-[#00B140]" : "text-slate-500"
             }`}
           >
             <Users className="h-5 w-5" />
@@ -3495,12 +3999,13 @@ export default function App() {
 
           <button
             onClick={() => {
+              setShowDmModal(false);
               setSelectedActivityDetailId(null);
               setSelectedTrackDetailId(null);
               setActiveTab("you");
             }}
             className={`flex flex-col items-center gap-0.5 py-1 text-[10px] font-bold ${
-              activeTab === "you" ? "text-[#00B140]" : "text-slate-500"
+              !showDmModal && activeTab === "you" ? "text-[#00B140]" : "text-slate-500"
             }`}
           >
             <User className="h-5 w-5" />
@@ -3559,57 +4064,72 @@ export default function App() {
 
             {driveMode === "OUTDOOR_GPS" && (
               <div className="mt-4 space-y-2">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-                  Name Your Road Run or Select a Track
-                </label>
-                <input
-                  value={customNewTrackName}
-                  onChange={(e) => setCustomNewTrackName(e.target.value)}
-                  placeholder="Name this road or track (e.g., My Road Test Run)..."
-                  className={`w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
-                  }`}
-                />
-                {customNewTrackName.trim() && (
-                  <div className="flex items-center justify-between text-xs">
-                    <label className="inline-flex items-center gap-1.5 font-bold">
-                      <input
-                        type="checkbox"
-                        checked={customNewTrackPrivate}
-                        onChange={(e) => setCustomNewTrackPrivate(e.target.checked)}
-                      />
-                      Keep road/track private to me
-                    </label>
-                    <label className="inline-flex items-center gap-1.5 font-bold">
-                      <input
-                        type="checkbox"
-                        checked={customNewTrackPointToPoint}
-                        onChange={(e) =>
-                          setCustomNewTrackPointToPoint(e.target.checked)
-                        }
-                      />
-                      Point-to-Point Road
-                    </label>
+                {realGpsDistanceKm < 0.02 && liveLaps.length === 0 ? (
+                  <div
+                    className={`rounded-xl border p-3 text-xs ${
+                      darkMode ? "border-slate-800 bg-slate-950 text-slate-400" : "border-slate-200 bg-slate-50 text-slate-500"
+                    }`}
+                  >
+                    <p className="font-black text-slate-700 dark:text-slate-200">No GPS movement detected</p>
+                    <p className="mt-0.5 text-[11px]">
+                      This session will save with your elapsed time only (0 km, 0 laps, no track map).
+                    </p>
                   </div>
-                )}
+                ) : (
+                  <>
+                    <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                      Name Your Road Run or Select a Track
+                    </label>
+                    <input
+                      value={customNewTrackName}
+                      onChange={(e) => setCustomNewTrackName(e.target.value)}
+                      placeholder="Name this road or track (e.g., My Road Test Run)..."
+                      className={`w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
+                        darkMode
+                          ? "border-slate-700 bg-slate-950 text-white"
+                          : "border-slate-200 bg-slate-50 text-slate-900"
+                      }`}
+                    />
+                    {customNewTrackName.trim() && (
+                      <div className="flex items-center justify-between text-xs">
+                        <label className="inline-flex items-center gap-1.5 font-bold">
+                          <input
+                            type="checkbox"
+                            checked={customNewTrackPrivate}
+                            onChange={(e) => setCustomNewTrackPrivate(e.target.checked)}
+                          />
+                          Keep road/track private to me
+                        </label>
+                        <label className="inline-flex items-center gap-1.5 font-bold">
+                          <input
+                            type="checkbox"
+                            checked={customNewTrackPointToPoint}
+                            onChange={(e) =>
+                              setCustomNewTrackPointToPoint(e.target.checked)
+                            }
+                          />
+                          Point-to-Point Road
+                        </label>
+                      </div>
+                    )}
 
-                <select
-                  value={selectedTrackIdForSave}
-                  onChange={(e) => setSelectedTrackIdForSave(e.target.value)}
-                  className={`w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
-                    darkMode
-                      ? "border-slate-700 bg-slate-950 text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-900"
-                  }`}
-                >
-                  {tracks.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name} ({t.location})
-                    </option>
-                  ))}
-                </select>
+                    <select
+                      value={selectedTrackIdForSave}
+                      onChange={(e) => setSelectedTrackIdForSave(e.target.value)}
+                      className={`w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
+                        darkMode
+                          ? "border-slate-700 bg-slate-950 text-white"
+                          : "border-slate-200 bg-slate-50 text-slate-900"
+                      }`}
+                    >
+                      {tracks.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.name} ({t.location})
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
               </div>
             )}
 
@@ -3650,8 +4170,30 @@ export default function App() {
               )}
             </div>
 
+            <div className="mt-4 space-y-1.5">
+              <label className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                Privacy Controls • Who Can See
+              </label>
+              <div className="relative">
+                <select
+                  value={savePrivacyLevel}
+                  onChange={(e) => setSavePrivacyLevel(e.target.value)}
+                  className={`w-full appearance-none rounded-xl border px-3.5 py-2.5 pr-9 text-xs font-black outline-none transition focus:border-[#00B140] ${
+                    darkMode
+                      ? "border-slate-700 bg-slate-950 text-white"
+                      : "border-slate-200 bg-slate-50 text-slate-900"
+                  }`}
+                >
+                  <option value="EVERYONE">Everyone (Public)</option>
+                  <option value="FOLLOWERS">Followers</option>
+                  <option value="ONLY_YOU">Only You (Private)</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              </div>
+            </div>
+
             <label
-              className={`mt-4 flex cursor-pointer items-center justify-between rounded-xl border p-3 text-xs ${
+              className={`mt-2.5 flex cursor-pointer items-center justify-between rounded-xl border p-3 text-xs ${
                 darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
               }`}
             >
@@ -4306,71 +4848,6 @@ export default function App() {
         </div>
       )}
 
-      {showDmModal && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
-          <div
-            className={`w-full max-w-md rounded-3xl p-5 shadow-2xl ${
-              darkMode ? "bg-slate-900 text-white" : "bg-white text-slate-900"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-black">Paddock Direct Messages</h2>
-              <button onClick={() => setShowDmModal(false)}>
-                <X className="h-5 w-5 text-slate-500" />
-              </button>
-            </div>
-            <div className="mt-3 max-h-60 space-y-2 overflow-y-auto">
-              {dmMessages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`rounded-2xl p-3 text-xs ${
-                    m.isMe
-                      ? "ml-8 bg-[#00B140] text-white"
-                      : darkMode
-                      ? "mr-8 bg-slate-950 text-slate-200"
-                      : "mr-8 bg-slate-100 text-slate-800"
-                  }`}
-                >
-                  <p className="font-black">{m.sender}</p>
-                  <p className="mt-0.5">{m.text}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-3 flex gap-2">
-              <input
-                value={dmInput}
-                onChange={(e) => setDmInput(e.target.value)}
-                placeholder="Message Elena Vance..."
-                className={`flex-1 rounded-xl border px-3 py-2 text-xs outline-none ${
-                  darkMode
-                    ? "border-slate-700 bg-slate-950 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-900"
-                }`}
-              />
-              <button
-                onClick={() => {
-                  if (!dmInput.trim()) return;
-                  setDmMessages((prev) => [
-                    ...prev,
-                    {
-                      id: `dm-${Date.now()}`,
-                      sender: "You",
-                      text: dmInput.trim(),
-                      time: "Just now",
-                      isMe: true,
-                    },
-                  ]);
-                  setDmInput("");
-                }}
-                className="rounded-xl bg-[#00B140] px-4 py-2 text-xs font-black text-white"
-              >
-                Send
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {showNotificationsModal && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
           <div
@@ -4464,47 +4941,109 @@ export default function App() {
             }`}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-black">Share Track Card</h2>
+              <h2 className="text-base font-black">Send Session in DM</h2>
               <button onClick={() => setShareActivity(null)}>
                 <X className="h-5 w-5 text-slate-500" />
               </button>
             </div>
-            <div className="mt-3 rounded-2xl bg-slate-950 p-4 text-white">
-              <StintWordmark darkMode />
-              <p className="mt-3 text-sm font-black">{shareActivity.title}</p>
-              <p className="text-xs text-slate-400">{shareActivity.vehicle}</p>
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-800 pt-3">
+
+            {/* Session Preview Card */}
+            <div className="mt-3 rounded-2xl bg-slate-950 p-3.5 text-white">
+              <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-[#00E054]">
+                <span>{shareActivity.driverName}</span>
+                <span>{shareActivity.disciplineLabel}</span>
+              </div>
+              <p className="mt-1 text-xs font-black">{shareActivity.title}</p>
+              <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-slate-800 pt-2.5">
                 <div>
                   <p className="text-[10px] text-slate-400">BEST</p>
-                  <p className="font-mono text-sm font-black text-[#00B140]">
+                  <p className="font-mono text-xs font-black text-[#00B140]">
                     {shareActivity.bestLap}
                   </p>
                 </div>
                 <div>
                   <p className="text-[10px] text-slate-400">LAPS</p>
-                  <p className="text-sm font-black">{shareActivity.totalLaps}</p>
+                  <p className="text-xs font-black">{shareActivity.totalLaps}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-slate-400">DISTANCE</p>
-                  <p className="text-sm font-black">{shareActivity.distanceKm} km</p>
+                  <p className="text-xs font-black">{shareActivity.distanceKm} km</p>
                 </div>
               </div>
             </div>
-            <button
-              onClick={() => {
-                setShareActivity(null);
-                showToast("Copied story card & Strava link to clipboard");
-              }}
-              className="mt-4 w-full rounded-2xl bg-[#00B140] py-2.5 text-xs font-black text-white"
-            >
-              Copy Story Card &amp; Link
-            </button>
+
+            {/* Pick Paddock Friend */}
+            <div className="mt-3.5">
+              <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                Send To
+              </p>
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                {[
+                  { name: "Elena Vance", initials: "EV" },
+                  { name: "Marcus Chen", initials: "MC" },
+                  { name: "Devon Brooks", initials: "DB" },
+                ].map((friend) => {
+                  const selected = shareDmRecipient === friend.name;
+                  return (
+                    <button
+                      key={friend.name}
+                      onClick={() => setShareDmRecipient(friend.name)}
+                      className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center transition ${
+                        selected
+                          ? "border-[#00B140] bg-[#00B140]/12 text-[#00B140]"
+                          : darkMode
+                          ? "border-slate-800 bg-slate-950 text-slate-300"
+                          : "border-slate-200 bg-slate-50 text-slate-700"
+                      }`}
+                    >
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-[11px] font-black text-white">
+                        {friend.initials}
+                      </span>
+                      <span className="truncate text-[10px] font-black">
+                        {friend.name.split(" ")[0]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <input
+              value={shareDmNote}
+              onChange={(e) => setShareDmNote(e.target.value)}
+              placeholder="Write a message (e.g. Look at Turn 8 speed)..."
+              className={`mt-3 w-full rounded-xl border px-3 py-2 text-xs outline-none ${
+                darkMode
+                  ? "border-slate-700 bg-slate-950 text-white"
+                  : "border-slate-200 bg-slate-50 text-slate-900"
+              }`}
+            />
+
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button
+                onClick={() => {
+                  setShareActivity(null);
+                  showToast("Copied session link to clipboard");
+                }}
+                className={`rounded-2xl border py-2.5 text-xs font-black ${
+                  darkMode ? "border-slate-700 text-slate-300" : "border-slate-300 text-slate-700"
+                }`}
+              >
+                Copy Link
+              </button>
+              <button
+                onClick={handleSendActivityViaDm}
+                className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-[#00B140] py-2.5 text-xs font-black text-white shadow-md shadow-[#00B140]/25"
+              >
+                <Send className="h-3.5 w-3.5" /> Send DM
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* MODAL 9: GARMIN WATCH / HEART RATE STRAP BLUETOOTH PAIRING SHEET    */}
+      {/* MODAL 9: BLUETOOTH HEART RATE MONITOR PAIRING                       */}
       {/* =================================================================== */}
       {showHrSensorModal && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 sm:items-center">
@@ -4514,10 +5053,7 @@ export default function App() {
             }`}
           >
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Bluetooth className="h-4 w-4 text-[#00B140]" />
-                <h2 className="text-base font-black">Heart Rate Sensor</h2>
-              </div>
+              <h2 className="text-base font-black">Pair Heart Rate Monitor</h2>
               <button
                 onClick={() => setShowHrSensorModal(false)}
                 className="rounded-full p-1 text-slate-500"
@@ -4525,80 +5061,37 @@ export default function App() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-
-            <p className="mt-2 text-xs text-slate-500">
-              On Garmin watches, turn on <strong>Broadcast Heart Rate</strong> in Sensors &amp; Accessories, then tap Connect below.
+            <p className="mt-1 text-xs text-slate-500">
+              Turn on <strong>Broadcast Heart Rate</strong> on your Garmin watch or wear your chest strap, then tap Connect:
             </p>
 
             {bleStatusNotice && (
-              <div className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-medium text-amber-600">
+              <div className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-600 dark:text-amber-300">
                 {bleStatusNotice}
               </div>
             )}
 
             <div className="mt-3 space-y-2">
               {[
-                {
-                  id: "garmin-watch",
-                  name: "Garmin Watch (Broadcast HR)",
-                  protocol: "Bluetooth LE",
-                },
-                {
-                  id: "garmin-strap",
-                  name: "Garmin HRM-Pro / Dual Strap",
-                  protocol: "Bluetooth LE",
-                },
-                {
-                  id: "polar-strap",
-                  name: "Polar H10 / Wahoo TICKR",
-                  protocol: "Bluetooth LE",
-                },
-              ].map((dev) => {
-                const isSelected = hrmConnected && connectedHrSource?.id === dev.id;
-                return (
-                  <button
-                    key={dev.id}
-                    disabled={isScanningBle}
-                    onClick={() => handlePairHrDevice(dev)}
-                    className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
-                      isSelected
-                        ? "border-[#00B140] bg-[#00B140]/10"
-                        : darkMode
-                        ? "border-slate-800 bg-slate-950 hover:border-[#00B140]/50"
-                        : "border-slate-200 bg-slate-50 hover:border-[#00B140]"
-                    }`}
-                  >
-                    <div>
-                      <p className="text-xs font-black">{dev.name}</p>
-                      <p className="text-[10px] text-slate-500">{dev.protocol}</p>
-                    </div>
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-[10px] font-black ${
-                        isSelected
-                          ? "bg-[#00B140] text-white"
-                          : "bg-slate-500/15 text-slate-500"
-                      }`}
-                    >
-                      {isSelected ? `${liveBpm} BPM` : isScanningBle ? "Scanning..." : "Connect"}
-                    </span>
-                  </button>
-                );
-              })}
+                { id: "garmin-watch", name: "Garmin Watch (Broadcast HR)" },
+                { id: "garmin-hrm", name: "Garmin HRM-Pro / Dual" },
+                { id: "polar-h10", name: "Polar H10 / Wahoo TICKR" },
+              ].map((sensor) => (
+                <button
+                  key={sensor.id}
+                  disabled={isScanningBle}
+                  onClick={() => handlePairHrDevice(sensor)}
+                  className={`flex w-full items-center justify-between rounded-xl border p-3 text-left text-xs transition hover:border-[#00B140] ${
+                    darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
+                  }`}
+                >
+                  <span className="font-black">{sensor.name}</span>
+                  <span className="rounded-full bg-[#00B140] px-3 py-1 text-[11px] font-black text-white">
+                    {isScanningBle ? "Scanning..." : "Connect"}
+                  </span>
+                </button>
+              ))}
             </div>
-
-            {hrmConnected && (
-              <button
-                onClick={() => {
-                  setHrmConnected(false);
-                  setConnectedHrSource(null);
-                  setShowHrSensorModal(false);
-                  showToast("Sensor disconnected");
-                }}
-                className="mt-3 w-full text-center text-xs font-bold text-slate-500 hover:text-rose-500"
-              >
-                Disconnect
-              </button>
-            )}
           </div>
         </div>
       )}
