@@ -704,10 +704,10 @@ export default function App() {
     }
   }, [tracks]);
 
-  const [groups, setGroups] = useState(INITIAL_GROUPS);
-
-  // Smart Privacy Profile & Learned Defaults
+  // Privacy Profile & Learned Defaults
   const [privacyPreset, setPrivacyPreset] = useState("SOCIAL_PADDOCK");
+  const [speedUnit, setSpeedUnit] = useState("KMH"); // KMH | MPH
+  const [defaultSportOnRecord, setDefaultSportOnRecord] = useState("GT");
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [previewAsFollower, setPreviewAsFollower] = useState(false);
   const [defaultVisibility, setDefaultVisibility] = useState({
@@ -2382,20 +2382,7 @@ export default function App() {
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#00B140]" />
                 {driveMode === "SIM_RIG" ? "Sim Racing" : "Outdoor Track GPS"}
               </span>
-            ) : (
-              driveMode === "OUTDOOR_GPS" && (
-                <button
-                  onClick={() => setShowRulesModal(true)}
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold transition hover:text-[#00B140] ${
-                    darkMode
-                      ? "bg-slate-950/80 text-slate-300 ring-1 ring-slate-800"
-                      : "bg-slate-100 text-slate-600 ring-1 ring-slate-200"
-                  }`}
-                >
-                  <Sliders className="h-3.5 w-3.5" /> Auto-Rules
-                </button>
-              )
-            )}
+            ) : null}
           </div>
 
           <div className="relative my-8 flex flex-col items-center justify-center text-center">
@@ -2781,9 +2768,9 @@ export default function App() {
       },
       {
         id: "sync",
-        icon: Watch,
-        title: "Connected Apps & Account",
-        sub: "Garmin Connect, Apple Health, iPhone Setup",
+        icon: Settings,
+        title: "Settings & Account",
+        sub: "Profile, Privacy, Units, Night Mode, Apps & Lap Rules",
       },
     ];
 
@@ -2797,33 +2784,50 @@ export default function App() {
               : "border-slate-200/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.10),_rgba(255,255,255,0.99)_65%)]"
           }`}
         >
-          <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-lg font-black text-white ring-2 ring-[#00B140] shadow-lg shadow-[#00B140]/20">
-              {userAccount.name
-                .split(" ")
-                .map((w) => w[0])
-                .join("")
-                .slice(0, 2)
-                .toUpperCase() || "AR"}
-            </div>
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate text-lg font-black tracking-tight">{userAccount.name}</h1>
-              <p className="text-xs font-medium text-slate-500">Penticton, BC • @arivera_gt3</p>
-              <div className="mt-2 flex items-center gap-4 text-xs">
-                <span>
-                  <strong className="font-black">{ownStints.length}</strong>{" "}
-                  <span className="text-slate-500">Activities</span>
-                </span>
-                <span>
-                  <strong className="font-black text-amber-500">6 Wks</strong>{" "}
-                  <span className="text-slate-500">Streak</span>
-                </span>
-                <span>
-                  <strong className="font-black">148</strong>{" "}
-                  <span className="text-slate-500">Followers</span>
-                </span>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-lg font-black text-white ring-2 ring-[#00B140] shadow-lg shadow-[#00B140]/20">
+                {userAccount.name
+                  .split(" ")
+                  .map((w) => w[0])
+                  .join("")
+                  .slice(0, 2)
+                  .toUpperCase() || "AR"}
+              </div>
+              <div className="min-w-0 flex-1">
+                <h1 className="truncate text-lg font-black tracking-tight">{userAccount.name}</h1>
+                <p className="text-xs font-medium text-slate-500">Penticton, BC • @arivera_gt3</p>
+                <div className="mt-2 flex items-center gap-4 text-xs">
+                  <span>
+                    <strong className="font-black">{ownStints.length}</strong>{" "}
+                    <span className="text-slate-500">Activities</span>
+                  </span>
+                  <span>
+                    <strong className="font-black text-amber-500">6 Wks</strong>{" "}
+                    <span className="text-slate-500">Streak</span>
+                  </span>
+                  <span>
+                    <strong className="font-black">148</strong>{" "}
+                    <span className="text-slate-500">Followers</span>
+                  </span>
+                </div>
               </div>
             </div>
+
+            <button
+              onClick={() => {
+                setYouSubTab("more");
+                setYouMoreSection("sync");
+              }}
+              aria-label="Open Settings"
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
+                darkMode
+                  ? "border-slate-700 bg-slate-950 text-slate-200 hover:border-[#00B140] hover:text-[#00B140]"
+                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#00B140] hover:text-[#00B140]"
+              }`}
+            >
+              <Settings className="h-4.5 w-4.5" />
+            </button>
           </div>
 
           {/* Primary Edit & Share Profile Actions */}
@@ -3358,118 +3362,285 @@ export default function App() {
             )}
 
             {youMoreSection === "sync" && (
-              <div
-                className={`rounded-2xl border p-4 space-y-3 ${
-                  darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-                }`}
-              >
-                <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
-                  Appearance &amp; Settings
-                </h3>
-
-                <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                  <div>
-                    <p className="text-xs font-black">Night Mode</p>
-                    <p className="text-[10px] text-slate-500">
-                      {darkMode ? "Dark theme enabled" : "Light theme enabled"}
-                    </p>
+              <div className="space-y-3">
+                {/* 1. Account & Personal Details */}
+                <div
+                  className={`rounded-2xl border p-4 space-y-3 ${
+                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
+                      Account &amp; Profile
+                    </h3>
+                    <button
+                      onClick={() => setShowAccountModal(true)}
+                      className="text-xs font-black text-[#00B140] hover:underline"
+                    >
+                      Edit
+                    </button>
                   </div>
+
+                  <div className="divide-y divide-slate-500/10 text-xs">
+                    <div className="flex items-center justify-between py-2">
+                      <span className="text-slate-500">Driver Name</span>
+                      <span className="font-black">{userAccount.name}</span>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <span className="text-slate-500">Email</span>
+                      <span className="font-bold">{userAccount.email}</span>
+                    </div>
+                    <div className="flex items-center justify-between py-2">
+                      <span className="text-slate-500">Security</span>
+                      <span className="font-bold text-[#00B140]">{userAccount.authMethod}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Preferences & Display */}
+                <div
+                  className={`rounded-2xl border p-4 space-y-2.5 ${
+                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+                  }`}
+                >
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
+                    Preferences &amp; Display
+                  </h3>
+
+                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                    <div>
+                      <p className="text-xs font-black">Night Mode</p>
+                      <p className="text-[10px] text-slate-500">
+                        {darkMode ? "Dark theme enabled" : "Light theme enabled"}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setDarkMode((d) => !d)}
+                      className={`rounded-full px-3 py-1 text-[10px] font-black ${
+                        darkMode
+                          ? "bg-[#00B140] text-white"
+                          : "bg-slate-500/15 text-slate-600"
+                      }`}
+                    >
+                      {darkMode ? "ON" : "OFF"}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                    <div>
+                      <p className="text-xs font-black">Units of Measurement</p>
+                      <p className="text-[10px] text-slate-500">Speed &amp; track distance</p>
+                    </div>
+                    <div className="flex rounded-full bg-slate-500/15 p-0.5 text-[10px] font-black">
+                      <button
+                        onClick={() => {
+                          setSpeedUnit("KMH");
+                          showToast("Switched to Metric (km/h & km)");
+                        }}
+                        className={`rounded-full px-2.5 py-0.5 ${
+                          speedUnit === "KMH" ? "bg-[#00B140] text-white" : "text-slate-500"
+                        }`}
+                      >
+                        km/h
+                      </button>
+                      <button
+                        onClick={() => {
+                          setSpeedUnit("MPH");
+                          showToast("Switched to Imperial (mph & mi)");
+                        }}
+                        className={`rounded-full px-2.5 py-0.5 ${
+                          speedUnit === "MPH" ? "bg-[#00B140] text-white" : "text-slate-500"
+                        }`}
+                      >
+                        mph
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                    <div>
+                      <p className="text-xs font-black">Default Motorsport</p>
+                      <p className="text-[10px] text-slate-500">Pre-selected when saving</p>
+                    </div>
+                    <select
+                      value={defaultSportOnRecord}
+                      onChange={(e) => {
+                        setDefaultSportOnRecord(e.target.value);
+                        setSelectedDisciplineId(e.target.value);
+                        showToast("Updated default sport");
+                      }}
+                      className="rounded-lg border border-slate-500/20 bg-transparent px-2 py-1 text-[11px] font-black text-[#00B140] outline-none"
+                    >
+                      {MOTORSPORT_DISCIPLINES.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* 3. Privacy & Recording Controls */}
+                <div
+                  className={`rounded-2xl border p-4 space-y-2.5 ${
+                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+                  }`}
+                >
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
+                    Privacy &amp; Recording
+                  </h3>
+
+                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                    <div>
+                      <p className="text-xs font-black">Default Activity Privacy</p>
+                      <p className="text-[10px] text-slate-500">
+                        {savePrivacyLevel === "ONLY_YOU"
+                          ? "Only You (Private)"
+                          : savePrivacyLevel === "FOLLOWERS"
+                          ? "Followers"
+                          : "Everyone"}
+                      </p>
+                    </div>
+                    <select
+                      value={savePrivacyLevel}
+                      onChange={(e) => {
+                        setSavePrivacyLevel(e.target.value);
+                        showToast("Updated default post privacy");
+                      }}
+                      className="rounded-lg border border-slate-500/20 bg-transparent px-2 py-1 text-[11px] font-black text-[#00B140] outline-none"
+                    >
+                      <option value="EVERYONE">Everyone</option>
+                      <option value="FOLLOWERS">Followers</option>
+                      <option value="ONLY_YOU">Only You</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                    <div>
+                      <p className="text-xs font-black">Telemetry Sharing Preset</p>
+                      <p className="text-[10px] text-slate-500">
+                        {privacyPreset === "SOCIAL_PADDOCK"
+                          ? "Social Paddock"
+                          : privacyPreset === "STEALTH"
+                          ? "Stealth Mode"
+                          : "Open Book"}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setShowPrivacyModal(true)}
+                      className="rounded-full bg-slate-500/15 px-3 py-1 text-[10px] font-black text-[#00B140]"
+                    >
+                      Change
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                    <div>
+                      <p className="text-xs font-black">Smart Lap Timer Rules</p>
+                      <p className="text-[10px] text-slate-500">
+                        Auto-start at {timerRules.autoStartSpeedKmh} km/h • Auto-save {timerRules.idleAutoSaveMinutes}m
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setShowRulesModal(true)}
+                      className="rounded-full bg-slate-500/15 px-3 py-1 text-[10px] font-black text-[#00B140]"
+                    >
+                      Configure
+                    </button>
+                  </div>
+                </div>
+
+                {/* 4. Connected Apps & Wearables */}
+                <div
+                  className={`rounded-2xl border p-4 space-y-2.5 ${
+                    darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+                  }`}
+                >
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#00B140]">
+                    Connected Apps &amp; Wearables
+                  </h3>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                      <div>
+                        <p className="text-xs font-black">Garmin Connect</p>
+                        <p className="text-[10px] text-slate-500">HR, Calories &amp; .FIT</p>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setGarminConnectLinked((v) => !v);
+                          showToast(
+                            !garminConnectLinked
+                              ? "Garmin Connect connected"
+                              : "Garmin Connect disconnected"
+                          );
+                        }}
+                        className={`rounded-full px-3 py-1 text-[10px] font-black ${
+                          garminConnectLinked
+                            ? "bg-[#00B140] text-white"
+                            : "bg-slate-500/15 text-slate-500"
+                        }`}
+                      >
+                        {garminConnectLinked ? "CONNECTED" : "CONNECT"}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                      <div>
+                        <p className="text-xs font-black">Apple Health</p>
+                        <p className="text-[10px] text-slate-500">Calories &amp; Heart Rate</p>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setAppleHealthLinked((v) => !v);
+                          showToast(
+                            !appleHealthLinked
+                              ? "Apple Health connected"
+                              : "Apple Health disconnected"
+                          );
+                        }}
+                        className={`rounded-full px-3 py-1 text-[10px] font-black ${
+                          appleHealthLinked
+                            ? "bg-[#00B140] text-white"
+                            : "bg-slate-500/15 text-slate-500"
+                        }`}
+                      >
+                        {appleHealthLinked ? "CONNECTED" : "CONNECT"}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
+                      <div>
+                        <p className="text-xs font-black">WHOOP / Oura</p>
+                        <p className="text-[10px] text-slate-500">Strain &amp; Calories</p>
+                      </div>
+                      <button
+                        onClick={() => {
+                          setWhoopLinked((v) => !v);
+                          showToast(
+                            !whoopLinked
+                              ? "WHOOP / Oura connected"
+                              : "WHOOP / Oura disconnected"
+                          );
+                        }}
+                        className={`rounded-full px-3 py-1 text-[10px] font-black ${
+                          whoopLinked
+                            ? "bg-[#00B140] text-white"
+                            : "bg-slate-500/15 text-slate-500"
+                        }`}
+                      >
+                        {whoopLinked ? "CONNECTED" : "CONNECT"}
+                      </button>
+                    </div>
+                  </div>
+
                   <button
-                    onClick={() => setDarkMode((d) => !d)}
-                    className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                      darkMode
-                        ? "bg-[#00B140] text-white"
-                        : "bg-slate-500/15 text-slate-600"
-                    }`}
+                    onClick={() => setShowAccountModal(true)}
+                    className="w-full rounded-xl bg-[#00B140] py-2.5 text-xs font-black text-white"
                   >
-                    {darkMode ? "ON" : "OFF"}
+                    Edit Account &amp; iPhone Home Screen Setup
                   </button>
                 </div>
-
-                <h3 className="pt-1 text-xs font-black uppercase tracking-wider text-[#00B140]">
-                  Connected Apps &amp; Wearables
-                </h3>
-
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Garmin Connect</p>
-                      <p className="text-[10px] text-slate-500">HR, Calories &amp; .FIT</p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setGarminConnectLinked((v) => !v);
-                        showToast(
-                          !garminConnectLinked
-                            ? "Garmin Connect connected"
-                            : "Garmin Connect disconnected"
-                        );
-                      }}
-                      className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                        garminConnectLinked
-                          ? "bg-[#00B140] text-white"
-                          : "bg-slate-500/15 text-slate-500"
-                      }`}
-                    >
-                      {garminConnectLinked ? "CONNECTED" : "CONNECT"}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">Apple Health</p>
-                      <p className="text-[10px] text-slate-500">Calories &amp; Heart Rate</p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setAppleHealthLinked((v) => !v);
-                        showToast(
-                          !appleHealthLinked
-                            ? "Apple Health connected"
-                            : "Apple Health disconnected"
-                        );
-                      }}
-                      className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                        appleHealthLinked
-                          ? "bg-[#00B140] text-white"
-                          : "bg-slate-500/15 text-slate-500"
-                      }`}
-                    >
-                      {appleHealthLinked ? "CONNECTED" : "CONNECT"}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-slate-500/5 px-3 py-2.5">
-                    <div>
-                      <p className="text-xs font-black">WHOOP / Oura</p>
-                      <p className="text-[10px] text-slate-500">Strain &amp; Calories</p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setWhoopLinked((v) => !v);
-                        showToast(
-                          !whoopLinked
-                            ? "WHOOP / Oura connected"
-                            : "WHOOP / Oura disconnected"
-                        );
-                      }}
-                      className={`rounded-full px-3 py-1 text-[10px] font-black ${
-                        whoopLinked
-                          ? "bg-[#00B140] text-white"
-                          : "bg-slate-500/15 text-slate-500"
-                      }`}
-                    >
-                      {whoopLinked ? "CONNECTED" : "CONNECT"}
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setShowAccountModal(true)}
-                  className="w-full rounded-xl bg-[#00B140] py-2.5 text-xs font-black text-white"
-                >
-                  Account &amp; iPhone Setup
-                </button>
               </div>
             )}
           </div>
