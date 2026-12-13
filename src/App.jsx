@@ -181,7 +181,7 @@ const INITIAL_TRACKS = [
     lat: 49.1748,
     lon: -119.5351,
     category: "OUTDOOR_KARTING",
-    categoryLabel: "Outdoor Sprint Karting",
+    categoryLabel: "Kart Track",
     location: "Oliver, British Columbia",
     distanceAwayKm: 38,
     lengthKm: 1.21,
@@ -213,8 +213,8 @@ const INITIAL_TRACKS = [
     direction: "UP",
     lat: 49.9082,
     lon: -119.4895,
-    category: "HILLCLIMB",
-    categoryLabel: "Hillclimb",
+    category: "ASPHALT_HILLCLIMB",
+    categoryLabel: "Asphalt Hillclimb",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 64,
     lengthKm: 3.5,
@@ -248,7 +248,7 @@ const INITIAL_TRACKS = [
     lat: 49.5961,
     lon: -119.5892,
     category: "MOTOCROSS",
-    categoryLabel: "Motocross (MX)",
+    categoryLabel: "Motocross / Supercross",
     location: "Naramata, BC (Private Yard)",
     distanceAwayKm: 14,
     lengthKm: 1.45,
@@ -273,10 +273,10 @@ const INITIAL_TRACKS = [
   },
   {
     id: "kelowna-karting",
-    name: "Okanagan Outdoor Sprint Karting",
+    name: "Okanagan Kart Track",
     shortName: "Okanagan Karting",
     category: "OUTDOOR_KARTING",
-    categoryLabel: "Outdoor Sprint Karting",
+    categoryLabel: "Kart Track",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 61,
     lengthKm: 1.15,
@@ -329,7 +329,7 @@ const INITIAL_TRACKS = [
   },
   {
     id: "penticton-speedway-drift",
-    name: "Penticton Speedway Drift Course",
+    name: "Penticton Speedway Drift Track",
     shortName: "Penticton Drift",
     facilityName: "Penticton Speedway",
     layoutName: "Infield Figure-8 & Outer Bank",
@@ -337,7 +337,7 @@ const INITIAL_TRACKS = [
     lat: 49.4552,
     lon: -119.5638,
     category: "DRIFT",
-    categoryLabel: "Drift Course",
+    categoryLabel: "Drift Track",
     location: "Penticton, British Columbia",
     distanceAwayKm: 7,
     lengthKm: 0.4,
@@ -453,8 +453,8 @@ const INITIAL_TRACKS = [
     id: "kvr-rally-stage",
     name: "Chute Lake Forestry Stage",
     shortName: "Chute Lake Stage",
-    category: "STAGE",
-    categoryLabel: "Stage",
+    category: "OFFROAD_STAGE",
+    categoryLabel: "Off-Road Stage",
     location: "Naramata / Kelowna, BC",
     distanceAwayKm: 24,
     lengthKm: 11.4,
@@ -481,9 +481,9 @@ const INITIAL_TRACKS = [
   {
     id: "okanagan-lake-pwc",
     name: "Okanagan Lake Closed-Course Buoy Circuit",
-    shortName: "Okanagan PWC Circuit",
-    category: "PWC_BUOY",
-    categoryLabel: "PWC Buoy Course",
+    shortName: "Okanagan Closed Course",
+    category: "MARINE_CLOSED_COURSE",
+    categoryLabel: "Closed Course",
     location: "Penticton, British Columbia",
     distanceAwayKm: 4,
     lengthKm: 2.1,
@@ -511,7 +511,7 @@ const INITIAL_TRACKS = [
     name: "Apex Mountain Snocross Circuit",
     shortName: "Apex Snocross",
     category: "SNOCROSS",
-    categoryLabel: "Snocross",
+    categoryLabel: "Snow Track / Snocross",
     location: "Apex Mountain, British Columbia",
     distanceAwayKm: 33,
     lengthKm: 1.65,
@@ -539,7 +539,7 @@ const INITIAL_TRACKS = [
     name: "Grey Creek Cross-Country Sled Stage",
     shortName: "Grey Creek Sled XC",
     category: "SLED_CROSS_COUNTRY",
-    categoryLabel: "Snowmobile Cross-Country",
+    categoryLabel: "Snow Stage / Cross-Country",
     location: "Kootenay Pass, British Columbia",
     distanceAwayKm: 142,
     lengthKm: 28.4,
@@ -567,8 +567,8 @@ const INITIAL_TRACKS = [
     id: "utv-desert-stage",
     name: "Okanagan Alkali Flats Stage",
     shortName: "Alkali Flats Stage",
-    category: "STAGE",
-    categoryLabel: "Stage",
+    category: "OFFROAD_STAGE",
+    categoryLabel: "Off-Road Stage",
     location: "Osoyoos, British Columbia",
     distanceAwayKm: 56,
     lengthKm: 19.8,
@@ -600,44 +600,49 @@ const TRACK_CATEGORY_GROUPS = [
     items: [
       { id: "ROAD_COURSE", label: "Road Course" },
       { id: "ASPHALT_OVAL", label: "Asphalt Oval" },
-      { id: "DRIFT", label: "Drift Course" },
+      { id: "DRIFT", label: "Drift Track" },
       { id: "AUTOCROSS", label: "Autocross / Gymkhana" },
+      { id: "ASPHALT_STAGE", label: "Asphalt Stage" },
+      { id: "ASPHALT_HILLCLIMB", label: "Asphalt Hillclimb" },
     ],
   },
   {
-    groupName: "Dirt, MX & Off-Road",
+    groupName: "Off-Road",
     items: [
       { id: "DIRT_OVAL", label: "Dirt Oval" },
-      { id: "MOTOCROSS", label: "Motocross (MX)" },
-      { id: "SUPERCROSS", label: "Supercross (SX)" },
-      { id: "ENDURO", label: "Enduro / Hare Scramble" },
-      { id: "SHORT_COURSE_OFFROAD", label: "Short-Course Off-Road" },
-      { id: "RALLYCROSS", label: "Rallycross (RX)" },
+      { id: "MOTOCROSS", label: "Motocross / Supercross" },
+      { id: "OFFROAD_TRACK", label: "Off-Road Track" },
+      { id: "ENDURO", label: "Enduro / Trail Loop" },
+      { id: "OFFROAD_STAGE", label: "Off-Road Stage" },
+      { id: "OFFROAD_HILLCLIMB", label: "Off-Road Hillclimb" },
     ],
   },
   {
     groupName: "Karting",
     items: [
-      { id: "OUTDOOR_KARTING", label: "Outdoor Sprint Karting" },
+      { id: "OUTDOOR_KARTING", label: "Kart Track" },
       { id: "INDOOR_KARTING", label: "Indoor Karting" },
     ],
   },
   {
-    groupName: "Stages, Climbs & Straight-Line",
+    groupName: "Drag Racing",
     items: [
-      { id: "STAGE", label: "Stage" },
-      { id: "HILLCLIMB", label: "Hillclimb" },
       { id: "DRAG_STRIP", label: "Drag Strip" },
     ],
   },
   {
-    groupName: "Snow & Marine",
+    groupName: "Snow",
     items: [
-      { id: "SNOCROSS", label: "Snocross" },
-      { id: "SLED_CROSS_COUNTRY", label: "Snowmobile Cross-Country" },
-      { id: "SLED_HILLCLIMB", label: "Snowmobile Hillclimb" },
-      { id: "OFFSHORE_POWERBOAT", label: "Offshore Powerboat" },
-      { id: "PWC_BUOY", label: "PWC Buoy Course" },
+      { id: "SNOCROSS", label: "Snow Track / Snocross" },
+      { id: "SLED_CROSS_COUNTRY", label: "Snow Stage / Cross-Country" },
+      { id: "SLED_HILLCLIMB", label: "Snow Hillclimb" },
+    ],
+  },
+  {
+    groupName: "Marine",
+    items: [
+      { id: "MARINE_CLOSED_COURSE", label: "Closed Course" },
+      { id: "MARINE_OFFSHORE", label: "Offshore" },
     ],
   },
 ];
@@ -1641,7 +1646,10 @@ export default function App() {
       }
       if (activeDetectedTrack?.category === "OUTDOOR_KARTING") {
         setSelectedDisciplineId("KARTING");
-      } else if (activeDetectedTrack?.category === "HILLCLIMB") {
+      } else if (
+        activeDetectedTrack?.category === "ASPHALT_HILLCLIMB" ||
+        activeDetectedTrack?.category === "OFFROAD_HILLCLIMB"
+      ) {
         setSelectedDisciplineId("HILLCLIMB");
       }
     } else if (selectedDisciplineId === "SIM_RACING") {
