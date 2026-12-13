@@ -76,7 +76,7 @@ import {
  * Features:
  * - Real browser/iPhone GPS tracking (navigator.geolocation) for driving up & down your road or track
  * - Real file upload picker (.fit, .csv, .gpx, .json) for iRacing / Assetto Corsa / Garmin logs
- * - Strava-style 5-tab navigation (Feed, Tracks, Record, Groups, You) & top bar
+ * - Strava-style 5-tab navigation (Feed, Tracks, Drive, Groups, You) & top bar
  * - All-Motorsports disciplines + Sim Rig Mode + Biometrics (Calories, HR, Cardio Strain, Sweat Loss)
  */
 
@@ -111,8 +111,9 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 36.5842,
     lon: -121.7534,
-    category: "ASPHALT_CLOSED_COURSE",
-    categoryLabel: "Closed Course",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
     location: "Monterey, California",
     distanceAwayKm: 412,
     lengthKm: 3.602,
@@ -146,8 +147,9 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 49.1764,
     lon: -119.5322,
-    category: "ASPHALT_CLOSED_COURSE",
-    categoryLabel: "Closed Course",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
     location: "Oliver, British Columbia",
     distanceAwayKm: 38,
     lengthKm: 4.83,
@@ -180,8 +182,9 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 49.1748,
     lon: -119.5351,
-    category: "OUTDOOR_KARTING",
-    categoryLabel: "Kart Track",
+    vehicleClasses: ["KARTING"],
+    category: "KART_OUTDOOR",
+    categoryLabel: "Outdoor Karting",
     location: "Oliver, British Columbia",
     distanceAwayKm: 38,
     lengthKm: 1.21,
@@ -213,8 +216,9 @@ const INITIAL_TRACKS = [
     direction: "UP",
     lat: 49.9082,
     lon: -119.4895,
-    category: "ASPHALT_STAGE_HILLCLIMB",
-    categoryLabel: "Asphalt Stage / Hillclimb",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "STAGE_HILLCLIMB",
+    categoryLabel: "Stage / Hillclimb",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 64,
     lengthKm: 3.5,
@@ -247,8 +251,9 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 49.5961,
     lon: -119.5892,
-    category: "OFFROAD_TRACK",
-    categoryLabel: "Off-Road Track",
+    vehicleClasses: ["2_WHEEL", "4_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
     location: "Naramata, BC (Private Yard)",
     distanceAwayKm: 14,
     lengthKm: 1.45,
@@ -262,9 +267,9 @@ const INITIAL_TRACKS = [
     highlightCorner: { x: 238, y: 66, name: "Orchard Tabletop Berm" },
     records: {
       OVERALL: { holder: "Alex Rivera", vehicle: "2025 KTM 350 SX-F", time: "1:18.60", date: "Nov 2026" },
-      GT: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      GT: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
       MOTO: { holder: "Alex Rivera", vehicle: "2025 KTM 350 SX-F", time: "1:18.60", date: "Nov 2026" },
     },
     cornerCrowns: [
@@ -275,8 +280,9 @@ const INITIAL_TRACKS = [
     id: "kelowna-karting",
     name: "Okanagan Kart Track",
     shortName: "Okanagan Karting",
-    category: "OUTDOOR_KARTING",
-    categoryLabel: "Kart Track",
+    vehicleClasses: ["KARTING"],
+    category: "KART_OUTDOOR",
+    categoryLabel: "Outdoor Karting",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 61,
     lengthKm: 1.15,
@@ -303,7 +309,8 @@ const INITIAL_TRACKS = [
     id: "kelowna-indoor-karting",
     name: "Speeders Indoor ProKarts Kelowna",
     shortName: "Speeders Indoor",
-    category: "INDOOR_KARTING",
+    vehicleClasses: ["KARTING"],
+    category: "KART_INDOOR",
     categoryLabel: "Indoor Karting",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 62,
@@ -336,8 +343,9 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 49.4552,
     lon: -119.5638,
-    category: "ASPHALT_CLOSED_COURSE",
-    categoryLabel: "Closed Course",
+    vehicleClasses: ["4_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
     location: "Penticton, British Columbia",
     distanceAwayKm: 7,
     lengthKm: 0.4,
@@ -369,8 +377,9 @@ const INITIAL_TRACKS = [
     direction: "CCW",
     lat: 49.4552,
     lon: -119.5638,
-    category: "ASPHALT_CLOSED_COURSE",
-    categoryLabel: "Closed Course",
+    vehicleClasses: ["4_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
     location: "Penticton, British Columbia",
     distanceAwayKm: 7,
     lengthKm: 0.4,
@@ -396,9 +405,10 @@ const INITIAL_TRACKS = [
   {
     id: "merritt-dirt-oval",
     name: "Nicola Valley 3/8-Mile Clay Track",
-    shortName: "Nicola Off-Road Track",
-    category: "OFFROAD_TRACK",
-    categoryLabel: "Off-Road Track",
+    shortName: "Nicola Off-Road Course",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
     location: "Merritt, British Columbia",
     distanceAwayKm: 98,
     lengthKm: 0.6,
@@ -418,13 +428,14 @@ const INITIAL_TRACKS = [
       MOTO: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
     },
     cornerCrowns: [
-      { corner: "Backstretch Slide Entry", holder: "D. Larson", metric: "162 km/h", classTag: "OFF" },
+      { corner: "Backstretch Slide Entry", holder: "D. Larson", metric: "162 km/h", classTag: "DOVL" },
     ],
   },
   {
     id: "ashcroft-drag-strip",
     name: "Eagle Motorplex 1/4-Mile Drag Strip",
     shortName: "Eagle Drag Strip",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
     category: "DRAG_STRIP",
     categoryLabel: "Drag Strip",
     location: "Cache Creek, British Columbia",
@@ -453,8 +464,9 @@ const INITIAL_TRACKS = [
     id: "kvr-rally-stage",
     name: "Chute Lake Forestry Stage",
     shortName: "Chute Lake Stage",
-    category: "OFFROAD_STAGE_HILLCLIMB",
-    categoryLabel: "Off-Road Stage / Hillclimb",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "STAGE_HILLCLIMB",
+    categoryLabel: "Stage / Hillclimb",
     location: "Naramata / Kelowna, BC",
     distanceAwayKm: 24,
     lengthKm: 11.4,
@@ -481,9 +493,10 @@ const INITIAL_TRACKS = [
   {
     id: "okanagan-lake-pwc",
     name: "Okanagan Lake Closed-Course Buoy Circuit",
-    shortName: "Okanagan Closed Course",
+    shortName: "Okanagan Marine Course",
+    vehicleClasses: ["OTHER"],
     category: "MARINE_CLOSED_COURSE",
-    categoryLabel: "Closed Course",
+    categoryLabel: "Marine Closed Course",
     location: "Penticton, British Columbia",
     distanceAwayKm: 4,
     lengthKm: 2.1,
@@ -510,6 +523,7 @@ const INITIAL_TRACKS = [
     id: "apex-snocross-track",
     name: "Apex Mountain Snow Track",
     shortName: "Apex Snow Track",
+    vehicleClasses: ["OTHER"],
     category: "SNOW_TRACK",
     categoryLabel: "Snow Track",
     location: "Apex Mountain, British Columbia",
@@ -538,6 +552,7 @@ const INITIAL_TRACKS = [
     id: "iron-dog-xc-stage",
     name: "Grey Creek Cross-Country Snow Stage",
     shortName: "Grey Creek Snow Stage",
+    vehicleClasses: ["OTHER"],
     category: "SNOW_STAGE_HILLCLIMB",
     categoryLabel: "Snow Stage / Hillclimb",
     location: "Kootenay Pass, British Columbia",
@@ -554,10 +569,10 @@ const INITIAL_TRACKS = [
     highlightCorner: { x: 206, y: 72, name: "Alpine Ridge Traverse" },
     records: {
       OVERALL: { holder: "T. Aklestad", vehicle: "Polaris Indy VR1 850", time: "16:42.10", date: "Feb 2026" },
-      GT: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
+      GT: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
     },
     cornerCrowns: [
       { corner: "Timberline Creek Crossing", holder: "T. Aklestad", metric: "134 km/h", classTag: "SNO" },
@@ -567,8 +582,9 @@ const INITIAL_TRACKS = [
     id: "utv-desert-stage",
     name: "Okanagan Alkali Flats Stage",
     shortName: "Alkali Flats Stage",
-    category: "OFFROAD_STAGE_HILLCLIMB",
-    categoryLabel: "Off-Road Stage / Hillclimb",
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "STAGE_HILLCLIMB",
+    categoryLabel: "Stage / Hillclimb",
     location: "Osoyoos, British Columbia",
     distanceAwayKm: 56,
     lengthKm: 19.8,
@@ -594,51 +610,70 @@ const INITIAL_TRACKS = [
   },
 ];
 
-const TRACK_CATEGORY_GROUPS = [
-  {
-    groupName: "Asphalt",
-    items: [
-      { id: "ASPHALT_CLOSED_COURSE", label: "Closed Course" },
-      { id: "ASPHALT_STAGE_HILLCLIMB", label: "Asphalt Stage / Hillclimb" },
-    ],
-  },
-  {
-    groupName: "Off-Road",
-    items: [
-      { id: "OFFROAD_TRACK", label: "Off-Road Track" },
-      { id: "OFFROAD_STAGE_HILLCLIMB", label: "Off-Road Stage / Hillclimb" },
-    ],
-  },
-  {
-    groupName: "Karting",
-    items: [
-      { id: "OUTDOOR_KARTING", label: "Kart Track" },
-      { id: "INDOOR_KARTING", label: "Indoor Karting" },
-    ],
-  },
-  {
-    groupName: "Drag Racing",
-    items: [
-      { id: "DRAG_STRIP", label: "Drag Strip" },
-    ],
-  },
-  {
-    groupName: "Snow",
-    items: [
-      { id: "SNOW_TRACK", label: "Snow Track" },
-      { id: "SNOW_STAGE_HILLCLIMB", label: "Snow Stage / Hillclimb" },
-    ],
-  },
-  {
-    groupName: "Marine",
-    items: [
-      { id: "MARINE_CLOSED_COURSE", label: "Closed Course" },
-      { id: "MARINE_OFFSHORE", label: "Offshore" },
-    ],
-  },
+const VEHICLE_FILTER_PILLS = [
+  { id: "ALL", label: "—", desc: "Every public track, stage & course nearby" },
+  { id: "FOUR_WHEEL_ALL", label: "4-Wheel", desc: "Paved circuits, off-road, stages, karting & drag" },
+  { id: "TWO_WHEEL_ALL", label: "2-Wheel", desc: "Paved circuits, public off-road/MX, stages & drag" },
+  { id: "SNOW_MARINE", label: "Other", desc: "Snow tracks, backcountry, marine & specialty courses" },
 ];
 
-const TRACK_CATEGORIES = TRACK_CATEGORY_GROUPS.flatMap((g) => g.items);
+const MACHINE_SUB_FILTERS = {
+  FOUR_WHEEL_ALL: [
+    { id: "ALL", label: "All" },
+    { id: "PAVED_CLOSED_COURSE", label: "Paved Closed Course" },
+    { id: "OFFROAD_COURSE", label: "Off-Road Closed Course" },
+    { id: "STAGE_HILLCLIMB", label: "Stage / Hillclimb" },
+    { id: "KARTING_ALL", label: "Karting" },
+    { id: "DRAG_STRIP", label: "Drag Strip" },
+  ],
+  TWO_WHEEL_ALL: [
+    { id: "ALL", label: "All" },
+    { id: "PAVED_CLOSED_COURSE", label: "Paved Closed Course" },
+    { id: "OFFROAD_COURSE", label: "Off-Road Closed Course" },
+    { id: "STAGE_HILLCLIMB", label: "Stage / Hillclimb" },
+    { id: "DRAG_STRIP", label: "Drag Strip" },
+  ],
+  SNOW_MARINE: [
+    { id: "ALL", label: "All" },
+    { id: "SNOW_TRACK", label: "Snow Track" },
+    { id: "SNOW_STAGE_HILLCLIMB", label: "Snow Stage / Hillclimb" },
+    { id: "MARINE_CLOSED_COURSE", label: "Marine Closed Course" },
+    { id: "MARINE_OFFSHORE", label: "Offshore" },
+  ],
+};
+
+const TRACK_SPORT_MAP = {
+  "laguna-seca": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "area-27": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "area-27-kartplex": ["FOUR_WHEEL_ALL"],
+  "knox-mountain": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "naramata-mx": ["TWO_WHEEL_ALL"],
+  "kelowna-karting": ["FOUR_WHEEL_ALL"],
+  "kelowna-indoor-karting": ["FOUR_WHEEL_ALL"],
+  "penticton-speedway-drift": ["FOUR_WHEEL_ALL"],
+  "penticton-paved-oval": ["FOUR_WHEEL_ALL"],
+  "merritt-dirt-oval": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "ashcroft-drag-strip": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "kvr-rally-stage": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "okanagan-lake-pwc": ["SNOW_MARINE"],
+  "apex-snocross-track": ["SNOW_MARINE"],
+  "iron-dog-xc-stage": ["SNOW_MARINE"],
+  "utv-desert-stage": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+};
+
+const TRACK_CATEGORIES = [
+  { id: "PAVED_CLOSED_COURSE", label: "Paved Closed Course", vehicles: ["4_WHEEL", "2_WHEEL"] },
+  { id: "OFFROAD_COURSE", label: "Off-Road Closed Course", vehicles: ["4_WHEEL", "2_WHEEL"] },
+  { id: "STAGE_HILLCLIMB", label: "Stage / Hillclimb", vehicles: ["4_WHEEL", "2_WHEEL"] },
+  { id: "DRAG_STRIP", label: "Drag Strip", vehicles: ["4_WHEEL", "2_WHEEL"] },
+  { id: "KART_OUTDOOR", label: "Outdoor Karting", vehicles: ["KARTING"] },
+  { id: "KART_INDOOR", label: "Indoor Karting", vehicles: ["KARTING"] },
+  { id: "SNOW_TRACK", label: "Snow Track", vehicles: ["OTHER"] },
+  { id: "SNOW_STAGE_HILLCLIMB", label: "Snow Stage / Hillclimb", vehicles: ["OTHER"] },
+  { id: "MARINE_CLOSED_COURSE", label: "Marine Closed Course", vehicles: ["OTHER"] },
+  { id: "MARINE_OFFSHORE", label: "Offshore", vehicles: ["OTHER"] },
+  { id: "OTHER_MISC", label: "Other", vehicles: ["OTHER"] },
+];
 
 const INITIAL_ACTIVITIES = [
   {
@@ -715,30 +750,8 @@ const INITIAL_ACTIVITIES = [
         label: "Personal Fastest Corkscrew Apex (78 km/h min)",
         sub: "+3 km/h over your previous personal best",
       },
-      {
-        id: "ach-3",
-        medal: "SILVER",
-        isPersonalPrivate: true,
-        label: "Personal Best 2026 Top Speed in 992 GT3 — 234 km/h",
-        sub: "Front Straight Entry",
-      },
     ],
-    media: [
-      {
-        id: "m-1",
-        type: "VIDEO",
-        title: "1:33.18 Hot Lap Onboard (4K 60fps + GPS Overlay)",
-        duration: "1:36",
-        accent: "from-slate-900 via-emerald-950 to-slate-900",
-      },
-      {
-        id: "m-2",
-        type: "PHOTO",
-        title: "Paddock Hot-Pit Tire Pyrometer & Cup 2 R Wear Check",
-        duration: "Photo",
-        accent: "from-zinc-800 via-slate-800 to-emerald-950",
-      },
-    ],
+    media: [],
   },
   {
     id: "act-2",
@@ -800,15 +813,7 @@ const INITIAL_ACTIVITIES = [
         sub: "Area 27 Motorsports Park",
       },
     ],
-    media: [
-      {
-        id: "m-21",
-        type: "PHOTO",
-        title: "Paddock Stand & Tire Warmers — South Okanagan Sun",
-        duration: "Photo",
-        accent: "from-emerald-950 via-slate-900 to-zinc-900",
-      },
-    ],
+    media: [],
   },
 ];
 
@@ -840,7 +845,7 @@ const INITIAL_GROUPS = [
     members: 518,
     weeklyLaps: 2190,
     joined: false,
-    nextEvent: "Apex Mountain Snow Track & Trail Ride • Mar 14",
+    nextEvent: "Apex Mountain Snocross & Trail Ride • Mar 14",
     tag: "Off-Road & Snow Club",
   },
   {
@@ -883,7 +888,6 @@ const COACH_SESSIONS = [
   },
 ];
 
-// Haversine helper (km) for real iPhone/browser GPS distance tracking
 function calcHaversineKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
   const R = 6371;
@@ -1078,7 +1082,6 @@ function ProminentGpsMap({
 }
 
 export default function App() {
-  // Theme & Navigation State
   const [darkMode, setDarkMode] = useState(false);
   const [activeTab, setActiveTab] = useState("feed"); // feed | tracks | drive | groups | you
   const [youSubTab, setYouSubTab] = useState("progress"); // progress | stints | garage | more
@@ -1086,12 +1089,9 @@ export default function App() {
   const [selectedActivityDetailId, setSelectedActivityDetailId] = useState(null);
   const [selectedTrackDetailId, setSelectedTrackDetailId] = useState(null);
   const [trackLeaderboardClass, setTrackLeaderboardClass] = useState("OVERALL");
-  const [selectedTrackCategories, setSelectedTrackCategories] = useState([]);
-  const [trackLayoutFilter, setTrackLayoutFilter] = useState("ALL"); // ALL | LOOP | POINT_TO_POINT
-  const [trackAccessFilter, setTrackAccessFilter] = useState("ALL"); // ALL | PUBLIC | PRIVATE
-  const [showTrackFilterSheet, setShowTrackFilterSheet] = useState(false);
+  const [selectedVehicleFilter, setSelectedVehicleFilter] = useState("ALL");
+  const [selectedMachineSubFilter, setSelectedMachineSubFilter] = useState("ALL");
 
-  // Toast Notification Banner
   const [toastMessage, setToastMessage] = useState(null);
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -1121,7 +1121,7 @@ export default function App() {
 
   const [tracks, setTracks] = useState(() => {
     try {
-      const saved = localStorage.getItem("stint_tracks_v1");
+      const saved = localStorage.getItem("stint_tracks_v2");
       return saved ? JSON.parse(saved) : INITIAL_TRACKS;
     } catch {
       return INITIAL_TRACKS;
@@ -1129,7 +1129,7 @@ export default function App() {
   });
   useEffect(() => {
     try {
-      localStorage.setItem("stint_tracks_v1", JSON.stringify(tracks));
+      localStorage.setItem("stint_tracks_v2", JSON.stringify(tracks));
     } catch {
       // ignore
     }
@@ -1182,6 +1182,11 @@ export default function App() {
   });
   const [showRulesModal, setShowRulesModal] = useState(false);
 
+  // Sim Rig Connections & Private Staging Queue
+  const [pendingSimQueue, setPendingSimQueue] = useState([]);
+  const [uploadedSimFileMeta, setUploadedSimFileMeta] = useState(null);
+  const fileInputRef = useRef(null);
+
   // Universal Post-Session Telemetry & HR Stream Blender
   const [blendTarget, setBlendTarget] = useState(null);
   const [blendSourceType, setBlendSourceType] = useState("GARMIN_WATCH");
@@ -1191,7 +1196,7 @@ export default function App() {
   const [selectedDisciplineId, setSelectedDisciplineId] = useState("GT");
   const [selectedTrackIdForSave, setSelectedTrackIdForSave] = useState("area-27");
   const [customNewTrackName, setCustomNewTrackName] = useState("");
-  const [customNewTrackCategory, setCustomNewTrackCategory] = useState("ASPHALT_CLOSED_COURSE");
+  const [customNewTrackCategory, setCustomNewTrackCategory] = useState("PAVED_CLOSED_COURSE");
   const [customNewTrackPrivate, setCustomNewTrackPrivate] = useState(true);
   const [customNewTrackLinearStage, setCustomNewTrackLinearStage] = useState(false);
   const [customLayoutScope, setCustomLayoutScope] = useState("PRIVATE"); // PRIVATE | SUBMIT_PUBLIC
@@ -1216,12 +1221,12 @@ export default function App() {
   // Top-Left + Sheet (Import / Manual / Custom Track)
   const [showPlusSheet, setShowPlusSheet] = useState(false);
   const [plusTab, setPlusTab] = useState("IMPORT");
+  const [customTrackAllowedClasses, setCustomTrackAllowedClasses] = useState(["4_WHEEL"]);
   const [manualTrackId, setManualTrackId] = useState("area-27");
   const [manualDisciplineId, setManualDisciplineId] = useState("GT");
   const [manualLaps, setManualLaps] = useState("14");
   const [manualBestLap, setManualBestLap] = useState("1:58.20");
   const [manualVehicle, setManualVehicle] = useState("2024 Porsche 911 GT3 (992)");
-  const fileInputRef = useRef(null);
 
   // User Account (localStorage-backed)
   const [userAccount, setUserAccount] = useState(() => {
@@ -1259,7 +1264,7 @@ export default function App() {
   const [authEmailInput, setAuthEmailInput] = useState("");
   const avatarInputRef = useRef(null);
 
-  // Groups, Garage, Search, Notifications, Comments & DM State
+  // Groups, Garage, Coach, Search, Notifications, Comments & DM State
   const [groups, setGroups] = useState(INITIAL_GROUPS);
   const [garageNotes, setGarageNotes] = useState([
     { id: "g-1", label: "Tires", value: "Michelin Pilot Sport Cup 2 R (32.5F / 33.0R hot psi)" },
@@ -1268,6 +1273,7 @@ export default function App() {
   ]);
   const [newGarageFieldLabel, setNewGarageFieldLabel] = useState("");
   const [newGarageFieldValue, setNewGarageFieldValue] = useState("");
+  const [sentToCoachCount] = useState(1);
 
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -1487,10 +1493,24 @@ export default function App() {
   const handleRealFileSelected = (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    setUploadedSimFileMeta({ name: file.name, sizeKb: Math.max(1, Math.round(file.size / 1024)) });
+    setPendingSimQueue((prev) => [
+      {
+        id: `sim-file-${Date.now()}`,
+        platform: "Sim Telemetry File",
+        summary: `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`,
+        laps: 16,
+        bestLap: "1:47.82",
+        hrBlended: false,
+        avgBpm: null,
+        maxBpm: null,
+      },
+      ...prev,
+    ]);
     setShowPlusSheet(false);
     setDriveMode("SIM_RIG");
     setActiveTab("drive");
-    showToast(`Loaded ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
+    showToast(`Loaded ${file.name} into Sim Racing queue`);
     event.target.value = "";
   };
 
@@ -1589,11 +1609,14 @@ export default function App() {
       } else if (recommendedTracksByGps[0]) {
         setSelectedTrackIdForSave(recommendedTracksByGps[0].id);
       }
-      if (activeDetectedTrack?.category === "OUTDOOR_KARTING") {
+      if (
+        activeDetectedTrack?.category === "KART_OUTDOOR" ||
+        activeDetectedTrack?.category === "KART_INDOOR"
+      ) {
         setSelectedDisciplineId("KARTING");
       } else if (
-        activeDetectedTrack?.category === "ASPHALT_STAGE_HILLCLIMB" ||
-        activeDetectedTrack?.category === "OFFROAD_STAGE_HILLCLIMB"
+        activeDetectedTrack?.category === "STAGE_HILLCLIMB" ||
+        activeDetectedTrack?.category === "SNOW_STAGE_HILLCLIMB"
       ) {
         setSelectedDisciplineId("HILLCLIMB");
       }
@@ -1627,10 +1650,11 @@ export default function App() {
         activeSeasonWindow: activeWindowLabel,
         lat: currentUserCoords?.lat ?? activeDetectedTrack?.lat,
         lon: currentUserCoords?.lon ?? activeDetectedTrack?.lon,
+        vehicleClasses: ["4_WHEEL", "2_WHEEL"],
         category: customNewTrackCategory,
         categoryLabel:
           TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
-          "Closed Course",
+          "Paved Closed Course",
         location:
           customLayoutScope === "SUBMIT_PUBLIC"
             ? `${activeDetectedTrack?.location || "Venue"} (Unlisted • Pending Approval)`
@@ -1875,27 +1899,59 @@ export default function App() {
   // Universal Post-Session Telemetry & HR Stream Blender
   const handleConfirmTelemetryBlend = () => {
     if (!blendTarget) return;
-    setActivities((prev) =>
-      prev.map((act) => {
-        if (act.id !== blendTarget.id) return act;
-        const isFitOrGps = blendSourceType === "GARMIN_FIT" || blendSourceType === "RACEBOX_25HZ";
-        return {
-          ...act,
-          avgHr: act.avgHr || 141,
-          maxHr: act.maxHr || 168,
-          activeCalories: act.activeCalories || 540,
-          cardioStrain: act.cardioStrain || 13.9,
-          zone45Minutes: act.zone45Minutes || 26,
-          sweatLossMl: act.sweatLossMl || 720,
-          biometricSource:
-            blendSourceType === "GARMIN_FIT"
-              ? "Garmin Watch .FIT Sync"
-              : "Garmin Watch / Apple Health",
-          bestLap: isFitOrGps ? "1:33.04" : act.bestLap,
-        };
-      })
-    );
-    showToast("Merged Garmin Watch heart rate & calories into session");
+    if (blendTarget.kind === "QUEUE") {
+      setPendingSimQueue((prev) =>
+        prev.map((q) =>
+          q.id === blendTarget.id
+            ? {
+                ...q,
+                hrBlended: true,
+                avgBpm: 138,
+                maxBpm: 164,
+              }
+            : q
+        )
+      );
+      showToast("Merged Garmin Watch heart rate & calories automatically");
+    } else {
+      setActivities((prev) =>
+        prev.map((act) => {
+          if (act.id !== blendTarget.id) return act;
+          const isFitOrGps = blendSourceType === "GARMIN_FIT" || blendSourceType === "RACEBOX_25HZ";
+          return {
+            ...act,
+            avgHr: act.avgHr || 141,
+            maxHr: act.maxHr || 168,
+            activeCalories: act.activeCalories || 540,
+            cardioStrain: act.cardioStrain || 13.9,
+            zone45Minutes: act.zone45Minutes || 26,
+            sweatLossMl: act.sweatLossMl || 720,
+            biometricSource:
+              blendSourceType === "GARMIN_FIT"
+                ? "Garmin Watch .FIT Sync"
+                : "Garmin Watch / Apple Health",
+            bestLap: isFitOrGps ? "1:33.04" : act.bestLap,
+            achievements: isFitOrGps
+              ? [
+                  ...act.achievements,
+                  {
+                    id: `fit-${Date.now()}`,
+                    medal: "GOLD",
+                    isPersonalPrivate: true,
+                    label: "Personal Best 25Hz .FIT Corner Exit Verified",
+                    sub: "Merged from Garmin / Telemetry Log",
+                  },
+                ]
+              : act.achievements,
+          };
+        })
+      );
+      showToast(
+        blendSourceType === "GARMIN_WATCH"
+          ? "Merged Garmin Watch heart rate & calories into session"
+          : "Merged high-precision .FIT / 25Hz telemetry into session"
+      );
+    }
     setBlendTarget(null);
   };
 
@@ -2317,137 +2373,317 @@ export default function App() {
   };
 
   // =========================================================================
-  // TAB 2: TRACKS & VENUES EXPLORER
+  // TAB 2: TRACKS & VENUES EXPLORER (MACHINE DROPDOWN + RADAR + SURFACE TAGS)
   // =========================================================================
   const renderTracksTab = () => {
-    const filteredTracks = tracks.filter((t) => {
-      if (t.pendingVerification) return false;
-      if (
-        selectedTrackCategories.length > 0 &&
-        !selectedTrackCategories.includes(t.category)
-      ) {
-        return false;
+    const activeSubPills = MACHINE_SUB_FILTERS[selectedVehicleFilter] || [];
+
+    const filteredTracks = recommendedTracksByGps.filter((t) => {
+      // Never list private backyard tracks or unapproved submissions in public suggestions
+      if (t.isCustomPrivate || t.pendingVerification) return false;
+      if (selectedVehicleFilter === "ALL") return true;
+
+      const mappedSports = TRACK_SPORT_MAP[t.id] || [];
+      let matchesMachine = mappedSports.includes(selectedVehicleFilter);
+
+      if (!matchesMachine && Array.isArray(t.vehicleClasses)) {
+        if (selectedVehicleFilter === "FOUR_WHEEL_ALL") {
+          matchesMachine =
+            t.vehicleClasses.includes("4_WHEEL") ||
+            t.vehicleClasses.includes("KARTING");
+        } else if (selectedVehicleFilter === "TWO_WHEEL_ALL") {
+          matchesMachine = t.vehicleClasses.includes("2_WHEEL");
+        } else if (selectedVehicleFilter === "SNOW_MARINE") {
+          matchesMachine = t.vehicleClasses.includes("OTHER");
+        }
       }
-      if (trackLayoutFilter === "LOOP" && t.isLinearStage) return false;
-      if (trackLayoutFilter === "POINT_TO_POINT" && !t.isLinearStage) return false;
-      if (trackAccessFilter === "PUBLIC" && t.isCustomPrivate) return false;
-      if (trackAccessFilter === "PRIVATE" && !t.isCustomPrivate) return false;
+
+      if (!matchesMachine) return false;
+
+      if (activeSubPills.length > 0 && selectedMachineSubFilter !== "ALL") {
+        if (selectedMachineSubFilter === "KARTING_ALL") {
+          return (
+            t.category === "KART_OUTDOOR" || t.category === "KART_INDOOR"
+          );
+        }
+        return t.category === selectedMachineSubFilter;
+      }
+
       return true;
     });
 
+    const activeMachineOption =
+      VEHICLE_FILTER_PILLS.find((p) => p.id === selectedVehicleFilter) ||
+      VEHICLE_FILTER_PILLS[0];
+
+    const getSurfaceBadge = (trk) => {
+      if (
+        trk.category === "OFFROAD_COURSE" ||
+        trk.id === "kvr-rally-stage" ||
+        trk.id === "utv-desert-stage" ||
+        trk.id === "merritt-dirt-oval" ||
+        trk.id === "naramata-mx"
+      ) {
+        return { label: "OFF-ROAD", isOffroad: true };
+      }
+      if (
+        trk.category === "PAVED_CLOSED_COURSE" ||
+        trk.category === "DRAG_STRIP" ||
+        trk.id === "knox-mountain"
+      ) {
+        return { label: "PAVED", isOffroad: false };
+      }
+      return null;
+    };
+
+    const mapPins = filteredTracks.slice(0, 8).map((trk, idx) => {
+      const angle = (idx / Math.max(1, Math.min(8, filteredTracks.length))) * Math.PI * 2 + 0.4;
+      const radius = Math.min(68, 22 + Math.sqrt(Math.max(1, trk.liveGpsDistanceKm)) * 4.5);
+      return {
+        ...trk,
+        pinX: Math.round(150 + Math.cos(angle) * radius * 1.35),
+        pinY: Math.round(92 + Math.sin(angle) * radius * 0.85),
+      };
+    });
+
     return (
-      <div className="space-y-4 pb-24">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-base font-black">Tracks &amp; Venues</h1>
-            <p className="text-[11px] text-slate-500">
-              {filteredTracks.length} verified circuits, stages &amp; courses
-            </p>
-          </div>
-          <button
-            onClick={() => setShowTrackFilterSheet((s) => !s)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140] px-3.5 py-1.5 text-xs font-black text-white shadow-sm"
-          >
-            <Sliders className="h-3.5 w-3.5" />
-            <span>
-              Filters
-              {selectedTrackCategories.length > 0
-                ? ` (${selectedTrackCategories.length})`
-                : ""}
-            </span>
-          </button>
-        </div>
-
-        {showTrackFilterSheet && (
-          <div
-            className={`rounded-3xl border p-4 space-y-3 shadow-md ${
-              darkMode
-                ? "border-slate-800 bg-slate-900"
-                : "border-slate-200 bg-white"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black">Filter by Surface &amp; Layout</span>
-              {selectedTrackCategories.length > 0 && (
-                <button
-                  onClick={() => setSelectedTrackCategories([])}
-                  className="text-[11px] font-black text-[#00B140]"
-                >
-                  Clear All
-                </button>
-              )}
-            </div>
-
-            {TRACK_CATEGORY_GROUPS.map((group) => (
-              <div key={group.groupName} className="space-y-1.5">
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                  {group.groupName}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.items.map((item) => {
-                    const active = selectedTrackCategories.includes(item.id);
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() =>
-                          setSelectedTrackCategories((prev) =>
-                            prev.includes(item.id)
-                              ? prev.filter((id) => id !== item.id)
-                              : [...prev, item.id]
-                          )
-                        }
-                        className={`rounded-full px-3 py-1 text-[11px] font-black transition ${
-                          active
-                            ? "bg-[#00B140] text-white"
-                            : "bg-slate-500/10 text-slate-600 dark:text-slate-300"
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="space-y-3">
-          {filteredTracks.map((trk) => (
-            <div
-              key={trk.id}
-              onClick={() => setSelectedTrackDetailId(trk.id)}
-              className={`cursor-pointer rounded-3xl border p-4 shadow-sm space-y-3 transition ${
+      <div className="space-y-3 pb-24">
+        {/* Clean Machine / Discipline Dropdown Selector + Contextual Sub-Pills */}
+        <div
+          className={`rounded-2xl border p-3 shadow-sm ${
+            darkMode
+              ? "border-slate-800 bg-slate-900"
+              : "border-slate-200 bg-white"
+          }`}
+        >
+          <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400">
+            What Are You Driving / Riding?
+          </label>
+          <div className="relative mt-1">
+            <select
+              value={selectedVehicleFilter}
+              onChange={(e) => {
+                setSelectedVehicleFilter(e.target.value);
+                setSelectedMachineSubFilter("ALL");
+              }}
+              className={`w-full appearance-none rounded-xl border px-3.5 py-2.5 pr-9 text-xs font-black outline-none transition ${
                 darkMode
-                  ? "border-slate-800 bg-slate-900 hover:border-[#00B140]"
-                  : "border-slate-200 bg-white hover:border-[#00B140]"
+                  ? "border-slate-700 bg-slate-950 text-white focus:border-[#00B140]"
+                  : "border-slate-200 bg-slate-50 text-slate-900 focus:border-[#00B140]"
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-[#00B140]/12 px-2.5 py-0.5 text-[10px] font-black text-[#00B140]">
-                      {trk.categoryLabel}
-                    </span>
-                    {trk.activeSeasonWindow && (
-                      <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black text-amber-600">
-                        {trk.activeSeasonWindow}
-                      </span>
-                    )}
-                  </div>
-                  <h2 className="mt-1 text-sm font-black">{trk.name}</h2>
-                  <p className="text-[11px] text-slate-500">
-                    {trk.location} • {trk.lengthKm} km
-                  </p>
-                </div>
-                <span className="font-mono text-xs font-black text-[#00B140]">
-                  {trk.records?.OVERALL?.time || "—"}
-                </span>
-              </div>
+              {VEHICLE_FILTER_PILLS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#00B140]" />
+          </div>
 
-              <ProminentGpsMap track={trk} darkMode={darkMode} compact />
+          {activeSubPills.length > 0 ? (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {activeSubPills.map((sub) => {
+                const isSubActive = selectedMachineSubFilter === sub.id;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => setSelectedMachineSubFilter(sub.id)}
+                    className={`rounded-full px-3 py-1 text-[11px] font-black transition ${
+                      isSubActive
+                        ? "bg-[#00B140] text-white shadow-sm"
+                        : darkMode
+                        ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                );
+              })}
             </div>
-          ))}
+          ) : (
+            <p className="mt-1.5 text-[11px] text-slate-500">
+              {activeMachineOption.desc}
+            </p>
+          )}
+        </div>
+
+        {/* Regional Venue Map (Populates Nearest Public Venues for Chosen Machine) */}
+        <div
+          className={`relative overflow-hidden rounded-3xl border shadow-sm ${
+            darkMode
+              ? "border-slate-800 bg-[#0B121E]"
+              : "border-slate-200 bg-[#0F172A]"
+          }`}
+        >
+          <svg viewBox="0 0 300 176" className="h-44 w-full">
+            <defs>
+              <pattern
+                id="regional-map-grid"
+                width="24"
+                height="24"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 24 0 L 0 0 0 24"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.05)"
+                  strokeWidth="1"
+                />
+              </pattern>
+            </defs>
+            <rect width="300" height="176" fill="url(#regional-map-grid)" />
+            <path
+              d="M 146 8 C 152 44, 142 84, 150 124 C 154 146, 148 164, 152 174"
+              fill="none"
+              stroke="rgba(56, 189, 248, 0.16)"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="150"
+              cy="92"
+              r="38"
+              fill="none"
+              stroke="rgba(0, 177, 64, 0.22)"
+              strokeDasharray="3 3"
+            />
+            <circle
+              cx="150"
+              cy="92"
+              r="76"
+              fill="none"
+              stroke="rgba(0, 177, 64, 0.14)"
+              strokeDasharray="3 3"
+            />
+
+            <circle cx="150" cy="92" r="9" fill="rgba(59, 130, 246, 0.28)" />
+            <circle
+              cx="150"
+              cy="92"
+              r="4"
+              fill="#3B82F6"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+            />
+
+            {mapPins.map((pin) => {
+              const surf = getSurfaceBadge(pin);
+              return (
+                <g
+                  key={pin.id}
+                  onClick={() => setSelectedTrackDetailId(pin.id)}
+                  className="cursor-pointer"
+                >
+                  <circle
+                    cx={pin.pinX}
+                    cy={pin.pinY}
+                    r="6.5"
+                    fill={surf?.isOffroad ? "#D97706" : "#00B140"}
+                    stroke="#FFFFFF"
+                    strokeWidth="1.8"
+                  />
+                  <text
+                    x={pin.pinX}
+                    y={pin.pinY - 10}
+                    textAnchor="middle"
+                    fill="#F8FAFC"
+                    fontSize="7.5"
+                    fontWeight="800"
+                  >
+                    {pin.shortName}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className="absolute left-3 top-2.5 flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-2.5 py-1 text-[10px] font-black text-white backdrop-blur-md">
+              <Navigation className="h-2.5 w-2.5 text-[#00E054]" />
+              {filteredTracks.length} Public Venues Nearby
+            </span>
+          </div>
+          <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-bold text-slate-300">
+            <div className="flex items-center gap-2 rounded-full bg-slate-950/75 px-2.5 py-0.5 backdrop-blur-md">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-[#00B140]" /> Paved
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-amber-500" /> Off-Road
+              </span>
+            </div>
+            <span className="rounded-full bg-slate-950/75 px-2.5 py-0.5 backdrop-blur-md">
+              Tap pin to open
+            </span>
+          </div>
+        </div>
+
+        {/* Suggested Near You List */}
+        <div className="flex items-center justify-between pt-0.5">
+          <h2 className="text-xs font-black uppercase tracking-wider text-slate-500">
+            Suggested Near You
+          </h2>
+          <span className="text-[11px] font-bold text-[#00B140]">
+            Public venues • Sorted by distance
+          </span>
+        </div>
+
+        <div className="space-y-3">
+          {filteredTracks.map((trk) => {
+            const surface = getSurfaceBadge(trk);
+            return (
+              <div
+                key={trk.id}
+                onClick={() => setSelectedTrackDetailId(trk.id)}
+                className={`cursor-pointer rounded-3xl border p-4 shadow-sm space-y-3 transition ${
+                  darkMode
+                    ? "border-slate-800 bg-slate-900 hover:border-[#00B140]"
+                    : "border-slate-200 bg-white hover:border-[#00B140]"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {surface && (
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
+                            surface.isOffroad
+                              ? "bg-amber-500/15 text-amber-600"
+                              : "bg-slate-900 text-white dark:bg-slate-700"
+                          }`}
+                        >
+                          {surface.label}
+                        </span>
+                      )}
+                      <span className="rounded-full bg-[#00B140]/12 px-2.5 py-0.5 text-[10px] font-black text-[#00B140]">
+                        {trk.categoryLabel}
+                      </span>
+                      <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-[10px] font-bold text-slate-500">
+                        {trk.liveGpsDistanceKm} km away
+                      </span>
+                      {trk.activeSeasonWindow && (
+                        <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-black text-amber-600">
+                          {trk.activeSeasonWindow}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="mt-1 text-sm font-black">{trk.name}</h2>
+                    <p className="text-[11px] text-slate-500">
+                      {trk.location} • {trk.lengthKm} km
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs font-black text-[#00B140]">
+                    {trk.records?.OVERALL?.time || "—"}
+                  </span>
+                </div>
+
+                <ProminentGpsMap track={trk} darkMode={darkMode} compact />
+              </div>
+            );
+          })}
         </div>
       </div>
     );
@@ -2461,7 +2697,6 @@ export default function App() {
 
     return (
       <div className="space-y-4 pb-24">
-        {/* Mode Selector (Locked while active; switchable in Save screen afterward) */}
         {!isSessionActive ? (
           <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-500/10 p-1 text-xs font-black">
             <button
@@ -2495,7 +2730,6 @@ export default function App() {
           </div>
         )}
 
-        {/* Venue / Circuit Detector Bar (Outdoor GPS) */}
         {driveMode === "OUTDOOR_GPS" && (
           <button
             onClick={() => setShowLayoutPickerModal(true)}
@@ -2522,7 +2756,6 @@ export default function App() {
           </button>
         )}
 
-        {/* Main Telemetry Clock & Live Metrics */}
         <div
           className={`rounded-3xl border p-6 text-center space-y-5 shadow-sm ${
             darkMode
@@ -2575,7 +2808,6 @@ export default function App() {
             </div>
           )}
 
-          {/* Primary Start / Lap / Pause / Save Controls */}
           <div className="space-y-2.5 pt-1">
             {timerStatus === "IDLE" && (
               <button
@@ -2627,7 +2859,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Optional Bluetooth HR Sensor Card */}
         <div
           className={`flex items-center justify-between rounded-2xl border p-3.5 ${
             darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
@@ -2778,7 +3009,7 @@ export default function App() {
           className="inline-flex items-center gap-1.5 rounded-full bg-slate-500/10 px-3 py-1.5 text-xs font-black"
         >
           <ChevronLeft className="h-4 w-4" />
-          All Tracks
+          All Venues
         </button>
 
         <div
@@ -2926,7 +3157,6 @@ export default function App() {
           className="hidden"
         />
 
-        {/* Profile Header Card */}
         <div
           className={`rounded-3xl border p-4 shadow-sm ${
             darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
@@ -2971,7 +3201,6 @@ export default function App() {
             </button>
           </div>
 
-          {/* Sub-Tabs */}
           <div className="mt-4 grid grid-cols-4 gap-1 rounded-2xl bg-slate-500/10 p-1 text-[11px] font-black">
             {[
               { id: "progress", label: "Progress" },
@@ -3030,7 +3259,7 @@ export default function App() {
                   Driver Coaching Debrief
                 </h2>
                 <span className="rounded-full bg-[#00B140]/15 px-2.5 py-0.5 text-[10px] font-black text-[#00B140]">
-                  {COACH_SESSIONS.length} Sessions
+                  {sentToCoachCount} Shared
                 </span>
               </div>
               {COACH_SESSIONS.map((cs) => (
@@ -3435,7 +3664,6 @@ export default function App() {
         darkMode ? "bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"
       }`}
     >
-      {/* Hidden File Input for Telemetry (.FIT / .CSV / .GPX) */}
       <input
         ref={fileInputRef}
         type="file"
@@ -3444,14 +3672,12 @@ export default function App() {
         className="hidden"
       />
 
-      {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed left-1/2 top-16 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-black text-white shadow-xl ring-1 ring-[#00B140]/50">
           {toastMessage}
         </div>
       )}
 
-      {/* Top Navigation Bar */}
       <header
         className={`sticky top-0 z-30 border-b backdrop-blur-xl ${
           darkMode
@@ -3503,7 +3729,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content Container */}
       <main className="mx-auto max-w-lg px-4 pt-4">
         {showDmModal
           ? renderMessagesPageView()
@@ -3522,7 +3747,6 @@ export default function App() {
           : renderYouTab()}
       </main>
 
-      {/* Bottom 5-Tab Strava-Style Navigation Bar */}
       <nav
         className={`fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur-xl ${
           darkMode
@@ -3533,7 +3757,7 @@ export default function App() {
         <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-2 pb-2 pt-1.5 text-center text-[10px] font-black">
           {[
             { id: "feed", label: "Feed", icon: Home },
-            { id: "tracks", label: "Tracks", customIcon: MiniTrackIcon },
+            { id: "tracks", label: "Venues", customIcon: MiniTrackIcon },
             { id: "drive", label: "Record", icon: Radio, isCenterHero: true },
             { id: "groups", label: "Groups", icon: Users },
             { id: "you", label: "You", icon: User },
@@ -3649,7 +3873,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Mode Switcher (Editable Post-Session) */}
             <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-500/10 p-1 text-xs font-black">
               <button
                 type="button"
@@ -3675,7 +3898,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Session Title / Note */}
             <input
               type="text"
               value={saveNoteInput}
@@ -3688,7 +3910,6 @@ export default function App() {
               }`}
             />
 
-            {/* Discipline Selector */}
             <div className="space-y-1.5">
               <label className="text-[10px] font-black uppercase tracking-wider text-slate-500">
                 Discipline / Machine
@@ -3710,7 +3931,6 @@ export default function App() {
               </select>
             </div>
 
-            {/* GPS Track Match & Optional New Layout */}
             {driveMode === "OUTDOOR_GPS" && (
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-wider text-slate-500">
@@ -3752,25 +3972,6 @@ export default function App() {
                         : "border-slate-200 bg-slate-50"
                     }`}
                   >
-                    <select
-                      value={customNewTrackCategory}
-                      onChange={(e) => setCustomNewTrackCategory(e.target.value)}
-                      className={`w-full rounded-xl border px-3 py-2 text-xs font-bold ${
-                        darkMode
-                          ? "border-slate-800 bg-slate-900"
-                          : "border-slate-200 bg-white"
-                      }`}
-                    >
-                      {TRACK_CATEGORY_GROUPS.map((group) => (
-                        <optgroup key={group.groupName} label={group.groupName}>
-                          {group.items.map((c) => (
-                            <option key={c.id} value={c.id}>
-                              {group.groupName} — {c.label}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </select>
                     <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
@@ -3837,7 +4038,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Feed Visibility */}
             <div className="space-y-1.5">
               <label className="text-[10px] font-black uppercase tracking-wider text-slate-500">
                 Who Can See
@@ -3864,7 +4064,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Primary Save Activity + Share Button Side-by-Side */}
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
@@ -3889,7 +4088,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Expandable Instagram-Style Share Drawer Inside Save Modal */}
             {showSaveShareSheet && (
               <div
                 className={`rounded-2xl border p-3.5 space-y-3 ${
@@ -4265,11 +4463,11 @@ export default function App() {
             }`}
           >
             <div className="flex items-center justify-between">
-              <div className="flex gap-1.5">
+                <div className="flex gap-1.5">
                 {[
                   { id: "IMPORT", label: "Import File" },
                   { id: "MANUAL", label: "Manual Log" },
-                  { id: "CUSTOM_TRACK", label: "Name Track" },
+                  { id: "CUSTOM_TRACK", label: "Name Venue" },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -4367,16 +4565,48 @@ export default function App() {
                     darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                   }`}
                 >
-                  {TRACK_CATEGORY_GROUPS.map((group) => (
-                    <optgroup key={group.groupName} label={group.groupName}>
-                      {group.items.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {group.groupName} — {c.label}
-                        </option>
-                      ))}
-                    </optgroup>
+                  {TRACK_CATEGORIES.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
                   ))}
                 </select>
+                <div className="space-y-1.5">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                    Open To Vehicle Classes
+                  </p>
+                  <div className="grid grid-cols-3 gap-1.5 text-xs font-black">
+                    {[
+                      { id: "4_WHEEL", label: "4-Wheel" },
+                      { id: "2_WHEEL", label: "2-Wheel" },
+                      { id: "OTHER", label: "Other" },
+                    ].map((cls) => {
+                      const active = customTrackAllowedClasses.includes(cls.id);
+                      return (
+                        <button
+                          key={cls.id}
+                          type="button"
+                          onClick={() =>
+                            setCustomTrackAllowedClasses((prev) =>
+                              prev.includes(cls.id)
+                                ? prev.length > 1
+                                  ? prev.filter((item) => item !== cls.id)
+                                  : prev
+                                : [...prev, cls.id]
+                            )
+                          }
+                          className={`rounded-xl py-2 transition ${
+                            active
+                              ? "bg-[#00B140] text-white"
+                              : "bg-slate-500/10 text-slate-500"
+                          }`}
+                        >
+                          {cls.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
                 <label className="flex items-center gap-2 text-xs font-bold">
                   <input
                     type="checkbox"
@@ -4397,14 +4627,19 @@ export default function App() {
                   onClick={() => {
                     if (!customNewTrackName.trim()) return;
                     const needsApproval = !customNewTrackPrivate;
+                    const matchedCat = TRACK_CATEGORIES.find(
+                      (c) => c.id === customNewTrackCategory
+                    );
                     const createdTrack = {
                       id: `custom-${Date.now()}`,
                       name: customNewTrackName.trim(),
                       shortName: customNewTrackName.trim(),
+                      vehicleClasses:
+                        customTrackAllowedClasses.length > 0
+                          ? customTrackAllowedClasses
+                          : ["4_WHEEL"],
                       category: customNewTrackCategory,
-                      categoryLabel:
-                        TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
-                        "Closed Course",
+                      categoryLabel: matchedCat?.label || "Paved Closed Course",
                       location: needsApproval
                         ? "Public Submission (Pending Quick Approval)"
                         : "Private Venue",
@@ -4700,7 +4935,7 @@ export default function App() {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tracks, stages, or drivers..."
+                placeholder="Search venues, stages, or drivers..."
                 className="flex-1 bg-transparent text-xs outline-none"
               />
               <button onClick={() => setShowSearchModal(false)}>
