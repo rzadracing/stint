@@ -1501,11 +1501,11 @@ export default function App() {
     if (nearestEstablished) {
       setSaveVenueChoiceMode("MATCH");
       setMatchedVenueId(nearestEstablished.id);
-      setSaveTitle("Run");
+      setSaveTitle("Stint");
     } else {
       setSaveVenueChoiceMode("CREATE_NEW");
       setMatchedVenueId(recommendedTracksByGps[0]?.id || "");
-      setSaveTitle("Run");
+      setSaveTitle("Stint");
     }
     setCustomStartFinishProgress(0);
     setCustomEndProgress(100);
@@ -1586,7 +1586,7 @@ export default function App() {
       location: targetVenue?.city || "Penticton, BC",
       trackId: targetVenue?.id || "area-27-gp",
       trackName: targetVenue?.name || "Outdoor GPS",
-      title: saveTitle.trim() || "Run",
+      title: saveTitle.trim() || "Stint",
       vehicle: saveVehicle,
       mode: driveMode === "SIM_RIG" ? "Sim Racing" : "Outdoor GPS",
       bestLap: bestLapValue,
