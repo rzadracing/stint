@@ -87,7 +87,7 @@ const MOTORSPORT_DISCIPLINES = [
   { id: "MOTO_ROAD", label: "Motorcycle / Road Race", group: "Primary", badge: "MOTO" },
   { id: "MOTOCROSS", label: "Motocross / Dirt Track", group: "Primary", badge: "MX" },
   { id: "HILLCLIMB", label: "Hill Climb / Road Run", group: "Primary", badge: "HC" },
-  { id: "SIM_RACING", label: "Simulator", group: "Primary", badge: "SIM" },
+  { id: "SIM_RACING", label: "Sim Racing", group: "Primary", badge: "SIM" },
   { id: "KARTING", label: "Karting", group: "More", badge: "KART" },
   { id: "SUPERMOTO", label: "Supermoto", group: "More", badge: "SM" },
   { id: "SIDECAR", label: "Sidecar Racing", group: "More", badge: "SC" },
@@ -699,7 +699,7 @@ export default function App() {
   const [peakLiveSpeedKmh, setPeakLiveSpeedKmh] = useState(0);
   const [realGpsDistanceKm, setRealGpsDistanceKm] = useState(0);
   const [realGpsPoints, setRealGpsPoints] = useState([]);
-  const [gpsStatusLabel, setGpsStatusLabel] = useState("Ready (iPhone GPS + Demo)");
+  const [gpsStatusLabel, setGpsStatusLabel] = useState("Ready");
   const geoWatchIdRef = useRef(null);
   const lastGeoCoordRef = useRef(null);
 
@@ -875,14 +875,15 @@ export default function App() {
     }
 
     if (typeof navigator !== "undefined" && "geolocation" in navigator) {
-      setGpsStatusLabel("Live iPhone GPS Active");
+      setGpsStatusLabel("No movement detected");
       geoWatchIdRef.current = navigator.geolocation.watchPosition(
         (pos) => {
           const { latitude, longitude, speed } = pos.coords;
-          if (typeof speed === "number" && !Number.isNaN(speed)) {
-            const kmh = Math.round(speed * 3.6);
-            setLiveSpeedKmh(kmh);
+          const kmh = typeof speed === "number" && !Number.isNaN(speed) && speed > 0.5 ? Math.round(speed * 3.6) : 0;
+          setLiveSpeedKmh(kmh);
+          if (kmh > 0) {
             setPeakLiveSpeedKmh((p) => Math.max(p, kmh));
+            setGpsStatusLabel("GPS Moving");
           }
           if (lastGeoCoordRef.current) {
             const deltaKm = calcHaversineKm(
@@ -891,18 +892,22 @@ export default function App() {
               latitude,
               longitude
             );
-            if (deltaKm > 0.002 && deltaKm < 1.5) {
+            if (deltaKm > 0.005 && deltaKm < 1.5) {
               setRealGpsDistanceKm((d) => Number((d + deltaKm).toFixed(3)));
+              setGpsStatusLabel("GPS Moving");
             }
           }
           lastGeoCoordRef.current = { lat: latitude, lon: longitude };
           setRealGpsPoints((pts) => [...pts.slice(-200), { lat: latitude, lon: longitude }]);
         },
         () => {
-          setGpsStatusLabel("GPS Permission Blocked — Using Simulated Speed");
+          setGpsStatusLabel("GPS Unavailable — No movement detected");
+          setLiveSpeedKmh(0);
         },
         { enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 }
       );
+    } else {
+      setGpsStatusLabel("No movement detected");
     }
 
     return () => {
@@ -913,7 +918,7 @@ export default function App() {
     };
   }, [timerStatus, driveMode]);
 
-  // Live Timer Tick Effect
+  // Live Timer Tick Effect (Pure real-time clock — never invents fake GPS speed or distance)
   useEffect(() => {
     if (timerStatus !== "RECORDING") return;
     const interval = setInterval(() => {
@@ -922,20 +927,9 @@ export default function App() {
       if (hrmConnected) {
         setLiveCalories((prev) => Number((prev + 0.19).toFixed(1)));
       }
-      if (driveMode === "OUTDOOR_GPS" && realGpsPoints.length === 0) {
-        setLiveSpeedKmh((prev) => {
-          const next = prev + (Math.floor(Math.random() * 14) - 6);
-          const clamped = Math.min(98, Math.max(32, next));
-          setPeakLiveSpeedKmh((p) => Math.max(p, clamped));
-          return clamped;
-        });
-        setRealGpsDistanceKm((d) => Number((d + 0.016).toFixed(3)));
-      } else if (driveMode === "SIM_RIG") {
-        setLiveSpeedKmh(0);
-      }
     }, 1000);
     return () => clearInterval(interval);
-  }, [timerStatus, driveMode, hrmConnected, realGpsPoints.length]);
+  }, [timerStatus, hrmConnected]);
 
   const formatTimerClock = (totalSeconds) => {
     const mins = Math.floor(totalSeconds / 60);
@@ -1017,15 +1011,12 @@ export default function App() {
   const handleStartOrResumeTimer = () => {
     lastGeoCoordRef.current = null;
     setTimerStatus("RECORDING");
-    if (driveMode === "OUTDOOR_GPS" && liveSpeedKmh < 30) {
-      setLiveSpeedKmh(34);
-    }
+    setLiveSpeedKmh(0);
+    setGpsStatusLabel(driveMode === "SIM_RIG" ? "Sim Racing" : "No movement detected");
     showToast(
       driveMode === "SIM_RIG"
-        ? hrmConnected && connectedHrSource
-          ? `Simulator Time & live HR started (${connectedHrSource.name})`
-          : "Simulator Time recording started"
-        : "Track GPS Timer started — recording laps & telemetry"
+        ? "Sim Racing timer started"
+        : "GPS timer started"
     );
   };
 
@@ -1088,11 +1079,8 @@ export default function App() {
     setTimerStatus("PAUSED");
     if (driveMode === "SIM_RIG") {
       setSelectedDisciplineId("SIM_RACING");
-    } else if (realGpsPoints.length > 0) {
+    } else if (realGpsDistanceKm > 0.05) {
       setSelectedDisciplineId("HILLCLIMB");
-      if (!customNewTrackName) {
-        setCustomNewTrackName("My Road Test Run");
-      }
     } else if (selectedDisciplineId === "SIM_RACING") {
       setSelectedDisciplineId("GT");
     }
@@ -1106,7 +1094,7 @@ export default function App() {
     let targetTrack = tracks.find((t) => t.id === selectedTrackIdForSave) || tracks[0];
 
     if (customNewTrackName.trim()) {
-      const measuredLengthKm = Math.max(0.2, Number(realGpsDistanceKm.toFixed(2)) || 1.8);
+      const measuredLengthKm = Number(realGpsDistanceKm.toFixed(2));
       const newTrack = {
         id: `custom-${Date.now()}`,
         name: customNewTrackName.trim(),
@@ -1128,7 +1116,7 @@ export default function App() {
           OVERALL: {
             holder: userAccount.name,
             vehicle: selectedDiscipline.label,
-            time: bestLiveLapSec ? formatLapSeconds(bestLiveLapSec) : formatTimerClock(Math.max(12, elapsedSec)),
+            time: bestLiveLapSec ? formatLapSeconds(bestLiveLapSec) : formatTimerClock(Math.max(1, elapsedSec)),
             date: "Dec 2026",
           },
           GT: { holder: "—", vehicle: "—", time: "—", date: "—" },
@@ -1136,37 +1124,30 @@ export default function App() {
           PROTOTYPE: { holder: "—", vehicle: "—", time: "—", date: "—" },
           MOTO: { holder: "—", vehicle: "—", time: "—", date: "—" },
         },
-        cornerCrowns: [
-          {
-            corner: "Top Speed on Route",
-            holder: userAccount.name,
-            metric: `${Math.max(peakLiveSpeedKmh, liveSpeedKmh, 64)} km/h`,
-            classTag: selectedDiscipline.badge,
-          },
-        ],
+        cornerCrowns:
+          peakLiveSpeedKmh > 0
+            ? [
+                {
+                  corner: "Top Speed on Route",
+                  holder: userAccount.name,
+                  metric: `${peakLiveSpeedKmh} km/h`,
+                  classTag: selectedDiscipline.badge,
+                },
+              ]
+            : [],
       };
       setTracks((prev) => [newTrack, ...prev]);
       targetTrack = newTrack;
     }
 
-    const totalSessionLaps =
-      driveMode === "SIM_RIG"
-        ? 0
-        : Math.max(1, liveLaps.length || 1);
+    const hasRealMovement = driveMode === "OUTDOOR_GPS" && (realGpsDistanceKm >= 0.02 || liveLaps.length > 0);
+    const totalSessionLaps = hasRealMovement ? liveLaps.length : 0;
+    const recordedDist = hasRealMovement ? Number(realGpsDistanceKm.toFixed(2)) : 0;
 
     const bestLapFormatted =
-      driveMode === "SIM_RIG"
-        ? "—"
-        : bestLiveLapSec
+      totalSessionLaps > 0 && bestLiveLapSec
         ? formatLapSeconds(bestLiveLapSec)
-        : formatTimerClock(Math.max(1, elapsedSec));
-
-    const recordedDist =
-      driveMode === "SIM_RIG"
-        ? 0
-        : realGpsDistanceKm > 0.05
-        ? Number(realGpsDistanceKm.toFixed(2))
-        : Number((totalSessionLaps * (targetTrack.lengthKm || 2.4)).toFixed(1));
+        : "—";
 
     const newActivity = {
       id: `act-${Date.now()}`,
@@ -1181,32 +1162,34 @@ export default function App() {
         .toUpperCase() || "AR",
       dateLabel: `Just now • ${
         driveMode === "SIM_RIG"
-          ? "Simulator"
-          : realGpsPoints.length > 0
-          ? `Live iPhone GPS (${realGpsPoints.length} pts)`
-          : "Recorded on Stint"
+          ? "Sim Racing"
+          : hasRealMovement
+          ? "Outdoor GPS"
+          : "No movement detected"
       }`,
       title:
         saveNoteInput.trim() ||
         (driveMode === "SIM_RIG"
-          ? "Simulator Stint"
-          : `${targetTrack.shortName} — ${selectedDiscipline.label} Run`),
+          ? "Sim Racing Session"
+          : hasRealMovement
+          ? `${targetTrack.shortName} — ${selectedDiscipline.label}`
+          : "Stationary Session (No Movement)"),
       trackId: targetTrack.id,
-      trackName: driveMode === "SIM_RIG" ? "Simulator" : targetTrack.name,
-      trackLocation: driveMode === "SIM_RIG" ? "Simulator" : targetTrack.location,
+      trackName: driveMode === "SIM_RIG" ? "Sim Racing" : hasRealMovement ? targetTrack.name : "No movement detected",
+      trackLocation: driveMode === "SIM_RIG" ? "Sim Racing" : targetTrack.location,
       discipline: selectedDiscipline.id,
       disciplineLabel: selectedDiscipline.label,
       vehicle:
         driveMode === "SIM_RIG"
-          ? "Simulator"
-          : "Personal Street / Track Vehicle",
-      isSim: driveMode === "SIM_RIG",
+          ? "Sim Racing"
+          : "Personal Vehicle",
+      isSim: driveMode === "SIM_RIG" || !hasRealMovement,
       totalLaps: totalSessionLaps,
       bestLap: bestLapFormatted,
       theoreticalBest: bestLapFormatted,
       distanceKm: recordedDist,
       seatTime: elapsedSec < 60 ? `${elapsedSec}s` : `${Math.round(elapsedSec / 60)}m`,
-      topSpeedKmh: driveMode === "SIM_RIG" ? 0 : Math.max(peakLiveSpeedKmh, liveSpeedKmh, 72),
+      topSpeedKmh: hasRealMovement ? peakLiveSpeedKmh : 0,
       avgHr: hrmConnected ? liveBpm : null,
       maxHr: hrmConnected ? Math.min(195, liveBpm + 12) : null,
       activeCalories: hrmConnected ? Math.max(1, Math.round(liveCalories)) : null,
@@ -1217,33 +1200,10 @@ export default function App() {
       kudosCount: 1,
       hasKudosed: true,
       comments: [],
-      stintsBreakdown:
-        driveMode === "SIM_RIG"
-          ? []
-          : [
-              {
-                name: "Recorded GPS Run",
-                laps: totalSessionLaps,
-                best: bestLapFormatted,
-                avgHr: hrmConnected ? liveBpm : null,
-              },
-            ],
+      stintsBreakdown: [],
       setupNotes: saveSetupInput.trim(),
       visibility: { ...defaultVisibility },
-      achievements:
-        totalSessionLaps > 0
-          ? [
-              {
-                id: `ach-${Date.now()}`,
-                medal: "GOLD",
-                isPersonalPrivate: true,
-                label: `Personal Benchmark on ${
-                  driveMode === "SIM_RIG" ? "Simulator" : targetTrack.shortName
-                } (${bestLapFormatted})`,
-                sub: `${recordedDist} km recorded`,
-              },
-            ]
-          : [],
+      achievements: [],
       media: [],
     };
 
@@ -1256,12 +1216,14 @@ export default function App() {
     setRealGpsDistanceKm(0);
     setRealGpsPoints([]);
     setPeakLiveSpeedKmh(0);
+    setLiveSpeedKmh(0);
     setLiveCalories(0);
+    setGpsStatusLabel("Ready");
     setCustomNewTrackName("");
     setSaveNoteInput("");
     setSaveSetupInput("");
     setActiveTab("feed");
-    showToast("Saved to your Stint logbook & stored on device!");
+    showToast("Saved to your Stint logbook!");
   };
 
   // Split & Trim Stationary Idle Tool
@@ -2249,7 +2211,7 @@ export default function App() {
                   : "text-slate-500"
               }`}
             >
-              <Cpu className="h-4 w-4" /> Switch to Sim
+              <Cpu className="h-4 w-4" /> Sim Racing
             </button>
           </div>
         )}
@@ -2282,7 +2244,7 @@ export default function App() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140]/15 px-3 py-1.5 text-xs font-black text-[#00B140]">
                 {driveMode === "SIM_RIG" ? (
                   <>
-                    <Cpu className="h-3.5 w-3.5" /> Simulator Time
+                    <Cpu className="h-3.5 w-3.5" /> Sim Racing
                   </>
                 ) : (
                   <>
@@ -2304,7 +2266,7 @@ export default function App() {
 
           <div className="my-6 text-center">
             <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">
-              {driveMode === "SIM_RIG" ? "Simulator Time" : gpsStatusLabel}
+              {driveMode === "SIM_RIG" ? "Sim Racing" : gpsStatusLabel}
             </p>
             <p className="mt-1 font-mono text-5xl font-black tracking-tight">
               {formatTimerClock(elapsedSec)}
@@ -2933,26 +2895,26 @@ export default function App() {
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-3">
-                {allMedia.map((m) => (
+                {allMedia.map((item) => (
                   <div
-                    key={m.id}
-                    onClick={() => setSelectedActivityDetailId(m.activityId)}
-                    className={`cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-br ${m.accent} p-4 text-white shadow-sm`}
+                    key={item.id}
+                    onClick={() => setSelectedActivityDetailId(item.activityId)}
+                    className={`cursor-pointer rounded-2xl bg-gradient-to-br ${item.accent} p-4 text-white shadow-sm`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-1 rounded-full bg-black/40 px-2.5 py-0.5 text-[10px] font-black">
-                        {m.type === "VIDEO" ? (
-                          <Video className="h-3 w-3 text-[#00B140]" />
+                        {item.type === "VIDEO" ? (
+                          <Play className="h-3 w-3 text-[#00B140]" />
                         ) : (
                           <ImageIcon className="h-3 w-3 text-[#00B140]" />
                         )}
-                        {m.duration}
+                        {item.duration}
                       </span>
                       <span className="text-[11px] font-bold text-slate-300">
-                        {m.trackName}
+                        {item.trackName}
                       </span>
                     </div>
-                    <p className="mt-6 text-sm font-black">{m.title}</p>
+                    <p className="mt-6 text-xs font-black">{item.title}</p>
                   </div>
                 ))}
               </div>
