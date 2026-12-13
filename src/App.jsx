@@ -76,7 +76,7 @@ import {
  * Features:
  * - Real browser/iPhone GPS tracking (navigator.geolocation) for driving up & down your road or track
  * - Real file upload picker (.fit, .csv, .gpx, .json) for iRacing / Assetto Corsa / Garmin logs
- * - Strava-style 5-tab navigation (Feed, Tracks, Drive, Groups, You) & top bar
+ * - Strava-style 5-tab navigation (Feed, Tracks, Record, Groups, You) & top bar
  * - All-Motorsports disciplines + Sim Rig Mode + Biometrics (Calories, HR, Cardio Strain, Sweat Loss)
  */
 
@@ -111,8 +111,8 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 36.5842,
     lon: -121.7534,
-    category: "ROAD_COURSE",
-    categoryLabel: "Road Course",
+    category: "ASPHALT_CLOSED_COURSE",
+    categoryLabel: "Closed Course",
     location: "Monterey, California",
     distanceAwayKm: 412,
     lengthKm: 3.602,
@@ -146,8 +146,8 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 49.1764,
     lon: -119.5322,
-    category: "ROAD_COURSE",
-    categoryLabel: "Road Course",
+    category: "ASPHALT_CLOSED_COURSE",
+    categoryLabel: "Closed Course",
     location: "Oliver, British Columbia",
     distanceAwayKm: 38,
     lengthKm: 4.83,
@@ -213,8 +213,8 @@ const INITIAL_TRACKS = [
     direction: "UP",
     lat: 49.9082,
     lon: -119.4895,
-    category: "ASPHALT_HILLCLIMB",
-    categoryLabel: "Asphalt Hillclimb",
+    category: "ASPHALT_STAGE_HILLCLIMB",
+    categoryLabel: "Asphalt Stage / Hillclimb",
     location: "Kelowna, British Columbia",
     distanceAwayKm: 64,
     lengthKm: 3.5,
@@ -240,15 +240,15 @@ const INITIAL_TRACKS = [
   },
   {
     id: "naramata-mx",
-    name: "Naramata Orchard MX Track",
-    shortName: "Naramata MX",
+    name: "Naramata Off-Road Track",
+    shortName: "Naramata Off-Road",
     facilityName: "Naramata Private Facility",
-    layoutName: "Main MX Loop",
+    layoutName: "Main Off-Road Loop",
     direction: "CW",
     lat: 49.5961,
     lon: -119.5892,
-    category: "MOTOCROSS",
-    categoryLabel: "Motocross / Supercross",
+    category: "OFFROAD_TRACK",
+    categoryLabel: "Off-Road Track",
     location: "Naramata, BC (Private Yard)",
     distanceAwayKm: 14,
     lengthKm: 1.45,
@@ -336,8 +336,8 @@ const INITIAL_TRACKS = [
     direction: "CW",
     lat: 49.4552,
     lon: -119.5638,
-    category: "DRIFT",
-    categoryLabel: "Drift Track",
+    category: "ASPHALT_CLOSED_COURSE",
+    categoryLabel: "Closed Course",
     location: "Penticton, British Columbia",
     distanceAwayKm: 7,
     lengthKm: 0.4,
@@ -369,8 +369,8 @@ const INITIAL_TRACKS = [
     direction: "CCW",
     lat: 49.4552,
     lon: -119.5638,
-    category: "ASPHALT_OVAL",
-    categoryLabel: "Asphalt Oval",
+    category: "ASPHALT_CLOSED_COURSE",
+    categoryLabel: "Closed Course",
     location: "Penticton, British Columbia",
     distanceAwayKm: 7,
     lengthKm: 0.4,
@@ -395,10 +395,10 @@ const INITIAL_TRACKS = [
   },
   {
     id: "merritt-dirt-oval",
-    name: "Nicola Valley 3/8-Mile Clay Dirt Oval",
-    shortName: "Nicola Dirt Oval",
-    category: "DIRT_OVAL",
-    categoryLabel: "Dirt Oval",
+    name: "Nicola Valley 3/8-Mile Clay Track",
+    shortName: "Nicola Off-Road Track",
+    category: "OFFROAD_TRACK",
+    categoryLabel: "Off-Road Track",
     location: "Merritt, British Columbia",
     distanceAwayKm: 98,
     lengthKm: 0.6,
@@ -412,13 +412,13 @@ const INITIAL_TRACKS = [
     highlightCorner: { x: 252, y: 105, name: "Turn 4 Clay Cushion" },
     records: {
       OVERALL: { holder: "D. Larson", vehicle: "410 Winged Sprint Car", time: "0:13.84", date: "Aug 2026" },
-      GT: { holder: "—", vehicle: "Dirt Oval Only", time: "—", date: "—" },
+      GT: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
       OPEN_WHEEL: { holder: "D. Larson", vehicle: "410 Winged Sprint Car", time: "0:13.84", date: "Aug 2026" },
-      PROTOTYPE: { holder: "—", vehicle: "Dirt Oval Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Dirt Oval Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
     },
     cornerCrowns: [
-      { corner: "Backstretch Slide Entry", holder: "D. Larson", metric: "162 km/h", classTag: "DOVL" },
+      { corner: "Backstretch Slide Entry", holder: "D. Larson", metric: "162 km/h", classTag: "OFF" },
     ],
   },
   {
@@ -453,8 +453,8 @@ const INITIAL_TRACKS = [
     id: "kvr-rally-stage",
     name: "Chute Lake Forestry Stage",
     shortName: "Chute Lake Stage",
-    category: "OFFROAD_STAGE",
-    categoryLabel: "Off-Road Stage",
+    category: "OFFROAD_STAGE_HILLCLIMB",
+    categoryLabel: "Off-Road Stage / Hillclimb",
     location: "Naramata / Kelowna, BC",
     distanceAwayKm: 24,
     lengthKm: 11.4,
@@ -508,10 +508,10 @@ const INITIAL_TRACKS = [
   },
   {
     id: "apex-snocross-track",
-    name: "Apex Mountain Snocross Circuit",
-    shortName: "Apex Snocross",
-    category: "SNOCROSS",
-    categoryLabel: "Snow Track / Snocross",
+    name: "Apex Mountain Snow Track",
+    shortName: "Apex Snow Track",
+    category: "SNOW_TRACK",
+    categoryLabel: "Snow Track",
     location: "Apex Mountain, British Columbia",
     distanceAwayKm: 33,
     lengthKm: 1.65,
@@ -536,10 +536,10 @@ const INITIAL_TRACKS = [
   },
   {
     id: "iron-dog-xc-stage",
-    name: "Grey Creek Cross-Country Sled Stage",
-    shortName: "Grey Creek Sled XC",
-    category: "SLED_CROSS_COUNTRY",
-    categoryLabel: "Snow Stage / Cross-Country",
+    name: "Grey Creek Cross-Country Snow Stage",
+    shortName: "Grey Creek Snow Stage",
+    category: "SNOW_STAGE_HILLCLIMB",
+    categoryLabel: "Snow Stage / Hillclimb",
     location: "Kootenay Pass, British Columbia",
     distanceAwayKm: 142,
     lengthKm: 28.4,
@@ -554,10 +554,10 @@ const INITIAL_TRACKS = [
     highlightCorner: { x: 206, y: 72, name: "Alpine Ridge Traverse" },
     records: {
       OVERALL: { holder: "T. Aklestad", vehicle: "Polaris Indy VR1 850", time: "16:42.10", date: "Feb 2026" },
-      GT: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      GT: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Snow Stage", time: "—", date: "—" },
     },
     cornerCrowns: [
       { corner: "Timberline Creek Crossing", holder: "T. Aklestad", metric: "134 km/h", classTag: "SNO" },
@@ -567,8 +567,8 @@ const INITIAL_TRACKS = [
     id: "utv-desert-stage",
     name: "Okanagan Alkali Flats Stage",
     shortName: "Alkali Flats Stage",
-    category: "OFFROAD_STAGE",
-    categoryLabel: "Off-Road Stage",
+    category: "OFFROAD_STAGE_HILLCLIMB",
+    categoryLabel: "Off-Road Stage / Hillclimb",
     location: "Osoyoos, British Columbia",
     distanceAwayKm: 56,
     lengthKm: 19.8,
@@ -596,25 +596,17 @@ const INITIAL_TRACKS = [
 
 const TRACK_CATEGORY_GROUPS = [
   {
-    groupName: "Asphalt & Circuit",
+    groupName: "Asphalt",
     items: [
-      { id: "ROAD_COURSE", label: "Road Course" },
-      { id: "ASPHALT_OVAL", label: "Asphalt Oval" },
-      { id: "DRIFT", label: "Drift Track" },
-      { id: "AUTOCROSS", label: "Autocross / Gymkhana" },
-      { id: "ASPHALT_STAGE", label: "Asphalt Stage" },
-      { id: "ASPHALT_HILLCLIMB", label: "Asphalt Hillclimb" },
+      { id: "ASPHALT_CLOSED_COURSE", label: "Closed Course" },
+      { id: "ASPHALT_STAGE_HILLCLIMB", label: "Asphalt Stage / Hillclimb" },
     ],
   },
   {
     groupName: "Off-Road",
     items: [
-      { id: "DIRT_OVAL", label: "Dirt Oval" },
-      { id: "MOTOCROSS", label: "Motocross / Supercross" },
       { id: "OFFROAD_TRACK", label: "Off-Road Track" },
-      { id: "ENDURO", label: "Enduro / Trail Loop" },
-      { id: "OFFROAD_STAGE", label: "Off-Road Stage" },
-      { id: "OFFROAD_HILLCLIMB", label: "Off-Road Hillclimb" },
+      { id: "OFFROAD_STAGE_HILLCLIMB", label: "Off-Road Stage / Hillclimb" },
     ],
   },
   {
@@ -633,9 +625,8 @@ const TRACK_CATEGORY_GROUPS = [
   {
     groupName: "Snow",
     items: [
-      { id: "SNOCROSS", label: "Snow Track / Snocross" },
-      { id: "SLED_CROSS_COUNTRY", label: "Snow Stage / Cross-Country" },
-      { id: "SLED_HILLCLIMB", label: "Snow Hillclimb" },
+      { id: "SNOW_TRACK", label: "Snow Track" },
+      { id: "SNOW_STAGE_HILLCLIMB", label: "Snow Stage / Hillclimb" },
     ],
   },
   {
@@ -849,7 +840,7 @@ const INITIAL_GROUPS = [
     members: 518,
     weeklyLaps: 2190,
     joined: false,
-    nextEvent: "Apex Mountain Snocross & Trail Ride • Mar 14",
+    nextEvent: "Apex Mountain Snow Track & Trail Ride • Mar 14",
     tag: "Off-Road & Snow Club",
   },
   {
@@ -1090,8 +1081,7 @@ export default function App() {
   // Theme & Navigation State
   const [darkMode, setDarkMode] = useState(false);
   const [activeTab, setActiveTab] = useState("feed"); // feed | tracks | drive | groups | you
-  const [youSubTab, setYouSubTab] = useState("progress"); // progress | stints | gallery | more
-  const [youMoreSection, setYouMoreSection] = useState(null); // null | garage | stats | tracks_visited | segments | trophies | coach | sync
+  const [youSubTab, setYouSubTab] = useState("progress"); // progress | stints | garage | more
   const [snapshotPeriod, setSnapshotPeriod] = useState("MONTH"); // MONTH | YEAR
   const [selectedActivityDetailId, setSelectedActivityDetailId] = useState(null);
   const [selectedTrackDetailId, setSelectedTrackDetailId] = useState(null);
@@ -1100,6 +1090,7 @@ export default function App() {
   const [trackLayoutFilter, setTrackLayoutFilter] = useState("ALL"); // ALL | LOOP | POINT_TO_POINT
   const [trackAccessFilter, setTrackAccessFilter] = useState("ALL"); // ALL | PUBLIC | PRIVATE
   const [showTrackFilterSheet, setShowTrackFilterSheet] = useState(false);
+
   // Toast Notification Banner
   const [toastMessage, setToastMessage] = useState(null);
   const showToast = (msg) => {
@@ -1147,9 +1138,7 @@ export default function App() {
   // Privacy Profile & Learned Defaults
   const [privacyPreset, setPrivacyPreset] = useState("SOCIAL_PADDOCK");
   const [speedUnit, setSpeedUnit] = useState("KMH"); // KMH | MPH
-  const [defaultSportOnRecord, setDefaultSportOnRecord] = useState("GT");
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
-  const [previewAsFollower, setPreviewAsFollower] = useState(false);
   const [defaultVisibility, setDefaultVisibility] = useState({
     lapTimes: true,
     gpsMap: true,
@@ -1180,10 +1169,6 @@ export default function App() {
   const [showHrSensorModal, setShowHrSensorModal] = useState(false);
   const [isScanningBle, setIsScanningBle] = useState(false);
   const [bleStatusNotice, setBleStatusNotice] = useState(null);
-  const [garminConnectLinked, setGarminConnectLinked] = useState(true);
-  const [appleHealthLinked, setAppleHealthLinked] = useState(true);
-  const [whoopLinked, setWhoopLinked] = useState(false);
-  const [extGpsConnected, setExtGpsConnected] = useState(true);
   const [liveBpm, setLiveBpm] = useState(118);
   const [liveCalories, setLiveCalories] = useState(0);
 
@@ -1197,33 +1182,6 @@ export default function App() {
   });
   const [showRulesModal, setShowRulesModal] = useState(false);
 
-  // Today's Consolidated Track Day Tray
-  const [todayStints, setTodayStints] = useState([
-    {
-      id: "stint-pre-1",
-      name: "Morning Warmup Stint",
-      laps: 7,
-      bestLapSec: 94.82,
-      avgBpm: 136,
-      durationSec: 720,
-    },
-  ]);
-
-  // Split & Trim Idle Modal State
-  const [splitTargetStint, setSplitTargetStint] = useState(null);
-  const [splitAfterLap, setSplitAfterLap] = useState(3);
-  const [trimIdleMinutes, setTrimIdleMinutes] = useState(6);
-
-  // Sim Rig Connections & Private Staging Queue
-  const [simConnections, setSimConnections] = useState({
-    iracing: true,
-    assettoCorsa: false,
-    leMansUltimate: false,
-  });
-  const [pendingSimQueue, setPendingSimQueue] = useState([]);
-  const [uploadedSimFileMeta, setUploadedSimFileMeta] = useState(null);
-  const fileInputRef = useRef(null);
-
   // Universal Post-Session Telemetry & HR Stream Blender
   const [blendTarget, setBlendTarget] = useState(null);
   const [blendSourceType, setBlendSourceType] = useState("GARMIN_WATCH");
@@ -1233,21 +1191,19 @@ export default function App() {
   const [selectedDisciplineId, setSelectedDisciplineId] = useState("GT");
   const [selectedTrackIdForSave, setSelectedTrackIdForSave] = useState("area-27");
   const [customNewTrackName, setCustomNewTrackName] = useState("");
-  const [customNewTrackCategory, setCustomNewTrackCategory] = useState("ROAD_COURSE");
+  const [customNewTrackCategory, setCustomNewTrackCategory] = useState("ASPHALT_CLOSED_COURSE");
   const [customNewTrackPrivate, setCustomNewTrackPrivate] = useState(true);
   const [customNewTrackLinearStage, setCustomNewTrackLinearStage] = useState(false);
   const [customLayoutScope, setCustomLayoutScope] = useState("PRIVATE"); // PRIVATE | SUBMIT_PUBLIC
   const [customLayoutLifespan, setCustomLayoutLifespan] = useState("PERMANENT"); // PERMANENT | SEASONAL
   const [customSeasonWindow, setCustomSeasonWindow] = useState("May 2026 – Oct 2026");
   const [saveNoteInput, setSaveNoteInput] = useState("");
-  const [showOptionalSetupOnSave, setShowOptionalSetupOnSave] = useState(false);
   const [saveSetupInput, setSaveSetupInput] = useState("");
   const [savePrivacyLevel, setSavePrivacyLevel] = useState("EVERYONE");
   const [saveShareDmRecipients, setSaveShareDmRecipients] = useState([]);
   const [saveShareDmMessage, setSaveShareDmMessage] = useState("");
   const [showSaveShareSheet, setShowSaveShareSheet] = useState(false);
   const [saveShareSearchQuery, setSaveShareSearchQuery] = useState("");
-  const [exportToStravaOnSave, setExportToStravaOnSave] = useState(true);
 
   // Activity Delete & Share Modals
   const [activityToDelete, setActivityToDelete] = useState(null);
@@ -1265,6 +1221,7 @@ export default function App() {
   const [manualLaps, setManualLaps] = useState("14");
   const [manualBestLap, setManualBestLap] = useState("1:58.20");
   const [manualVehicle, setManualVehicle] = useState("2024 Porsche 911 GT3 (992)");
+  const fileInputRef = useRef(null);
 
   // User Account (localStorage-backed)
   const [userAccount, setUserAccount] = useState(() => {
@@ -1302,7 +1259,7 @@ export default function App() {
   const [authEmailInput, setAuthEmailInput] = useState("");
   const avatarInputRef = useRef(null);
 
-  // Groups, Garage, Coach, Search, Notifications, Comments & DM State
+  // Groups, Garage, Search, Notifications, Comments & DM State
   const [groups, setGroups] = useState(INITIAL_GROUPS);
   const [garageNotes, setGarageNotes] = useState([
     { id: "g-1", label: "Tires", value: "Michelin Pilot Sport Cup 2 R (32.5F / 33.0R hot psi)" },
@@ -1311,8 +1268,6 @@ export default function App() {
   ]);
   const [newGarageFieldLabel, setNewGarageFieldLabel] = useState("");
   const [newGarageFieldValue, setNewGarageFieldValue] = useState("");
-  const [coachReplyText, setCoachReplyText] = useState("");
-  const [sentToCoachCount, setSentToCoachCount] = useState(1);
 
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -1407,7 +1362,7 @@ export default function App() {
     [recommendedTracksByGps, detectedTrackId, tracks]
   );
 
-  // Sibling layouts at the exact same motorsport complex (e.g., Main Circuit vs Karting vs Reverse)
+  // Sibling layouts at the exact same motorsport complex
   const siblingFacilityLayouts = useMemo(() => {
     if (!activeDetectedTrack) return [];
     const targetFacility = activeDetectedTrack.facilityName || activeDetectedTrack.name;
@@ -1450,9 +1405,7 @@ export default function App() {
           setSelectedTrackIdForSave(nearest.id);
         }
       },
-      () => {
-        // Ignore silent permission denial until user starts recording
-      },
+      () => {},
       { enableHighAccuracy: true, timeout: 6000, maximumAge: 15000 }
     );
   }, [activeTab, driveMode, timerRules.autoDetectCircuitGeofence, tracks]);
@@ -1534,24 +1487,10 @@ export default function App() {
   const handleRealFileSelected = (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    setUploadedSimFileMeta({ name: file.name, sizeKb: Math.max(1, Math.round(file.size / 1024)) });
-    setPendingSimQueue((prev) => [
-      {
-        id: `sim-file-${Date.now()}`,
-        platform: "Sim Telemetry File",
-        summary: `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`,
-        laps: 16,
-        bestLap: "1:47.82",
-        hrBlended: false,
-        avgBpm: null,
-        maxBpm: null,
-      },
-      ...prev,
-    ]);
     setShowPlusSheet(false);
     setDriveMode("SIM_RIG");
     setActiveTab("drive");
-    showToast(`Loaded ${file.name} into Sim Racing queue`);
+    showToast(`Loaded ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`);
     event.target.value = "";
   };
 
@@ -1653,8 +1592,8 @@ export default function App() {
       if (activeDetectedTrack?.category === "OUTDOOR_KARTING") {
         setSelectedDisciplineId("KARTING");
       } else if (
-        activeDetectedTrack?.category === "ASPHALT_HILLCLIMB" ||
-        activeDetectedTrack?.category === "OFFROAD_HILLCLIMB"
+        activeDetectedTrack?.category === "ASPHALT_STAGE_HILLCLIMB" ||
+        activeDetectedTrack?.category === "OFFROAD_STAGE_HILLCLIMB"
       ) {
         setSelectedDisciplineId("HILLCLIMB");
       }
@@ -1691,7 +1630,7 @@ export default function App() {
         category: customNewTrackCategory,
         categoryLabel:
           TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
-          "Road Course",
+          "Closed Course",
         location:
           customLayoutScope === "SUBMIT_PUBLIC"
             ? `${activeDetectedTrack?.location || "Venue"} (Unlisted • Pending Approval)`
@@ -1936,101 +1875,28 @@ export default function App() {
   // Universal Post-Session Telemetry & HR Stream Blender
   const handleConfirmTelemetryBlend = () => {
     if (!blendTarget) return;
-    if (blendTarget.kind === "QUEUE") {
-      setPendingSimQueue((prev) =>
-        prev.map((q) =>
-          q.id === blendTarget.id
-            ? {
-                ...q,
-                hrBlended: true,
-                avgBpm: 138,
-                maxBpm: 164,
-              }
-            : q
-        )
-      );
-      showToast("Merged Garmin Watch heart rate & calories automatically");
-    } else {
-      setActivities((prev) =>
-        prev.map((act) => {
-          if (act.id !== blendTarget.id) return act;
-          const isFitOrGps = blendSourceType === "GARMIN_FIT" || blendSourceType === "RACEBOX_25HZ";
-          return {
-            ...act,
-            avgHr: act.avgHr || 141,
-            maxHr: act.maxHr || 168,
-            activeCalories: act.activeCalories || 540,
-            cardioStrain: act.cardioStrain || 13.9,
-            zone45Minutes: act.zone45Minutes || 26,
-            sweatLossMl: act.sweatLossMl || 720,
-            biometricSource:
-              blendSourceType === "GARMIN_FIT"
-                ? "Garmin Watch .FIT Sync"
-                : "Garmin Watch / Apple Health",
-            bestLap: isFitOrGps ? "1:33.04" : act.bestLap,
-            achievements: isFitOrGps
-              ? [
-                  ...act.achievements,
-                  {
-                    id: `fit-${Date.now()}`,
-                    medal: "GOLD",
-                    isPersonalPrivate: true,
-                    label: "Personal Best 25Hz .FIT Corner Exit Verified",
-                    sub: "Merged from Garmin / Telemetry Log",
-                  },
-                ]
-              : act.achievements,
-          };
-        })
-      );
-      showToast(
-        blendSourceType === "GARMIN_WATCH"
-          ? "Merged Garmin Watch heart rate & calories into session"
-          : "Merged high-precision .FIT / 25Hz telemetry into session"
-      );
-    }
+    setActivities((prev) =>
+      prev.map((act) => {
+        if (act.id !== blendTarget.id) return act;
+        const isFitOrGps = blendSourceType === "GARMIN_FIT" || blendSourceType === "RACEBOX_25HZ";
+        return {
+          ...act,
+          avgHr: act.avgHr || 141,
+          maxHr: act.maxHr || 168,
+          activeCalories: act.activeCalories || 540,
+          cardioStrain: act.cardioStrain || 13.9,
+          zone45Minutes: act.zone45Minutes || 26,
+          sweatLossMl: act.sweatLossMl || 720,
+          biometricSource:
+            blendSourceType === "GARMIN_FIT"
+              ? "Garmin Watch .FIT Sync"
+              : "Garmin Watch / Apple Health",
+          bestLap: isFitOrGps ? "1:33.04" : act.bestLap,
+        };
+      })
+    );
+    showToast("Merged Garmin Watch heart rate & calories into session");
     setBlendTarget(null);
-  };
-
-  const handlePublishSimQueueItem = (item, isPublic) => {
-    const created = {
-      id: `sim-pub-${Date.now()}`,
-      isOwnPost: true,
-      driverName: userAccount.name,
-      driverHandle: "@arivera_gt3",
-      avatarInitials: "AR",
-      dateLabel: `Just now • ${item.platform}`,
-      title: item.summary,
-      trackId: "laguna-seca",
-      trackName: "WeatherTech Raceway Laguna Seca",
-      trackLocation: "Sim Racing",
-      discipline: "SIM_RACING",
-      disciplineLabel: "Sim Racing",
-      vehicle: item.platform,
-      isSim: true,
-      totalLaps: item.laps,
-      bestLap: item.bestLap,
-      theoreticalBest: item.bestLap,
-      distanceKm: Number((item.laps * 3.6).toFixed(1)),
-      seatTime: "32m",
-      topSpeedKmh: 242,
-      avgHr: item.avgBpm || null,
-      maxHr: item.maxBpm || null,
-      kudosCount: 1,
-      hasKudosed: true,
-      comments: [],
-      stintsBreakdown: [],
-      setupNotes: "",
-      privacyLevel: isPublic ? "EVERYONE" : "ONLY_YOU",
-      isPrivate: !isPublic,
-      visibility: { ...defaultVisibility },
-      achievements: [],
-      media: [],
-    };
-    setActivities((prev) => [created, ...prev]);
-    setPendingSimQueue((prev) => prev.filter((q) => q.id !== item.id));
-    setActiveTab("feed");
-    showToast(isPublic ? "Sim session posted to feed!" : "Saved private sim session");
   };
 
   // Manual Activity / Logger Import Handler
@@ -2117,38 +1983,6 @@ export default function App() {
     showToast("Saved smart privacy defaults for future posts");
   };
 
-  const handleTogglePostVisibilityField = (activityId, fieldKey) => {
-    setActivities((prev) =>
-      prev.map((act) => {
-        if (act.id !== activityId) return act;
-        const updatedVis = {
-          ...act.visibility,
-          [fieldKey]: !act.visibility[fieldKey],
-        };
-        setDefaultVisibility(updatedVis);
-        return { ...act, visibility: updatedVis };
-      })
-    );
-    showToast("Updated visibility & remembered preference for future posts");
-  };
-
-  const handleToggleAchievementPrivacy = (activityId, achievementId) => {
-    setActivities((prev) =>
-      prev.map((act) => {
-        if (act.id !== activityId) return act;
-        return {
-          ...act,
-          achievements: act.achievements.map((ach) =>
-            ach.id === achievementId
-              ? { ...ach, isPersonalPrivate: !ach.isPersonalPrivate }
-              : ach
-          ),
-        };
-      })
-    );
-    showToast("Updated achievement visibility");
-  };
-
   const handleToggleKudos = (activityId) => {
     setActivities((prev) =>
       prev.map((act) => {
@@ -2194,27 +2028,6 @@ export default function App() {
     }
     setActivityToDelete(null);
     showToast("Activity deleted");
-  };
-
-  const handleUpdateActivityPrivacy = (activityId, nextLevel) => {
-    setActivities((prev) =>
-      prev.map((a) =>
-        a.id === activityId
-          ? {
-              ...a,
-              privacyLevel: nextLevel,
-              isPrivate: nextLevel === "ONLY_YOU",
-            }
-          : a
-      )
-    );
-    showToast(
-      nextLevel === "ONLY_YOU"
-        ? "Privacy set to Only You"
-        : nextLevel === "FOLLOWERS"
-        ? "Privacy set to Followers"
-        : "Privacy set to Everyone"
-    );
   };
 
   const handleSendActivityViaDm = () => {
@@ -2554,7 +2367,7 @@ export default function App() {
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black">Filter by Discipline &amp; Format</span>
+              <span className="text-xs font-black">Filter by Surface &amp; Layout</span>
               {selectedTrackCategories.length > 0 && (
                 <button
                   onClick={() => setSelectedTrackCategories([])}
@@ -3217,7 +3030,7 @@ export default function App() {
                   Driver Coaching Debrief
                 </h2>
                 <span className="rounded-full bg-[#00B140]/15 px-2.5 py-0.5 text-[10px] font-black text-[#00B140]">
-                  {sentToCoachCount} Shared
+                  {COACH_SESSIONS.length} Sessions
                 </span>
               </div>
               {COACH_SESSIONS.map((cs) => (
@@ -3328,7 +3141,6 @@ export default function App() {
 
         {youSubTab === "more" && (
           <div className="space-y-3">
-            {/* Quick Approval Queue for New Public Tracks & Seasonal Layouts */}
             {pendingApprovalTracks.length > 0 && (
               <div
                 className={`rounded-3xl border p-4 space-y-2.5 ${
@@ -3940,6 +3752,25 @@ export default function App() {
                         : "border-slate-200 bg-slate-50"
                     }`}
                   >
+                    <select
+                      value={customNewTrackCategory}
+                      onChange={(e) => setCustomNewTrackCategory(e.target.value)}
+                      className={`w-full rounded-xl border px-3 py-2 text-xs font-bold ${
+                        darkMode
+                          ? "border-slate-800 bg-slate-900"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    >
+                      {TRACK_CATEGORY_GROUPS.map((group) => (
+                        <optgroup key={group.groupName} label={group.groupName}>
+                          {group.items.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {group.groupName} — {c.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
                     <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
@@ -4256,7 +4087,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Search or Type Any Friend's Name */}
             <div
               className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 ${
                 darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-100"
@@ -4282,7 +4112,6 @@ export default function App() {
               )}
             </div>
 
-            {/* Multi-Select Popular Friends Grid + Custom Typed Friend */}
             {(() => {
               const popularFriends = [
                 { name: "Elena Vance", handle: "@elena_gt4", initials: "EV" },
@@ -4538,10 +4367,14 @@ export default function App() {
                     darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-slate-50"
                   }`}
                 >
-                  {TRACK_CATEGORIES.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.label}
-                    </option>
+                  {TRACK_CATEGORY_GROUPS.map((group) => (
+                    <optgroup key={group.groupName} label={group.groupName}>
+                      {group.items.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {group.groupName} — {c.label}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
                 <label className="flex items-center gap-2 text-xs font-bold">
@@ -4571,7 +4404,7 @@ export default function App() {
                       category: customNewTrackCategory,
                       categoryLabel:
                         TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
-                        "Road Course",
+                        "Closed Course",
                       location: needsApproval
                         ? "Public Submission (Pending Quick Approval)"
                         : "Private Venue",
@@ -4941,8 +4774,6 @@ export default function App() {
         </div>
       )}
 
-      {/* =================================================================== */}
-      {/* MODAL 9: GPS VENUE, CIRCUIT & DIRECTION SWITCHER                    */}
       {/* =================================================================== */}
       {/* MODAL 9: SIMPLE CIRCUIT & VENUE SWITCHER (VERIFIED LAYOUTS ONLY)    */}
       {/* =================================================================== */}
