@@ -2170,12 +2170,11 @@ export default function App() {
     );
   }, [recommendedTracksByGps, activeDetectedTrack]);
 
-  // Passive GPS Geofence check when entering the Record tab
+  // Passive GPS Geofence check when entering the Record tab (captures coordinates silently for post-run matching)
   useEffect(() => {
     if (
       activeTab !== "drive" ||
       driveMode !== "OUTDOOR_GPS" ||
-      !timerRules.autoDetectCircuitGeofence ||
       typeof navigator === "undefined" ||
       !navigator.geolocation
     ) {
@@ -2186,26 +2185,11 @@ export default function App() {
       (pos) => {
         const { latitude, longitude } = pos.coords;
         setCurrentUserCoords({ lat: latitude, lon: longitude });
-        let nearest = null;
-        let minKm = Infinity;
-        tracks.forEach((trk) => {
-          if (typeof trk.lat === "number" && typeof trk.lon === "number") {
-            const d = calcHaversineKm(latitude, longitude, trk.lat, trk.lon);
-            if (d < minKm) {
-              minKm = d;
-              nearest = trk;
-            }
-          }
-        });
-        if (nearest && minKm <= 3.0) {
-          setDetectedTrackId(nearest.id);
-          setSelectedTrackIdForSave(nearest.id);
-        }
       },
       () => {},
       { enableHighAccuracy: true, timeout: 6000, maximumAge: 15000 }
     );
-  }, [activeTab, driveMode, timerRules.autoDetectCircuitGeofence, tracks]);
+  }, [activeTab, driveMode]);
 
   const seasonStats = useMemo(() => {
     const own = activities.filter((a) => a.isOwnPost);
@@ -2394,25 +2378,35 @@ export default function App() {
     setTimerStatus("PAUSED");
     if (driveMode === "SIM_RIG") {
       setSelectedDisciplineId("SIM_RACING");
-    } else if (realGpsDistanceKm > 0.05) {
-      if (detectedTrackId) {
-        setSelectedTrackIdForSave(detectedTrackId);
-      } else if (recommendedTracksByGps[0]) {
-        setSelectedTrackIdForSave(recommendedTracksByGps[0].id);
+    } else {
+      const closestVenue = recommendedTracksByGps.find((t) => !t.isCustomPrivate);
+      const isAtEstablishedVenue =
+        timerRules.autoDetectCircuitGeofence &&
+        closestVenue &&
+        closestVenue.liveGpsDistanceKm <= 3.0;
+
+      if (isAtEstablishedVenue) {
+        setDetectedTrackId(closestVenue.id);
+        setSelectedTrackIdForSave(closestVenue.id);
+        if (
+          closestVenue.category === "KART_OUTDOOR" ||
+          closestVenue.category === "KART_INDOOR"
+        ) {
+          setSelectedDisciplineId("KARTING");
+        } else if (
+          closestVenue.category === "STAGE_HILLCLIMB" ||
+          closestVenue.category === "SNOW_STAGE_HILLCLIMB"
+        ) {
+          setSelectedDisciplineId("HILLCLIMB");
+        } else if (selectedDisciplineId === "SIM_RACING") {
+          setSelectedDisciplineId("GT");
+        }
+      } else {
+        setSelectedTrackIdForSave("__CREATE_NEW__");
+        if (selectedDisciplineId === "SIM_RACING") {
+          setSelectedDisciplineId("GT");
+        }
       }
-      if (
-        activeDetectedTrack?.category === "KART_OUTDOOR" ||
-        activeDetectedTrack?.category === "KART_INDOOR"
-      ) {
-        setSelectedDisciplineId("KARTING");
-      } else if (
-        activeDetectedTrack?.category === "STAGE_HILLCLIMB" ||
-        activeDetectedTrack?.category === "SNOW_STAGE_HILLCLIMB"
-      ) {
-        setSelectedDisciplineId("HILLCLIMB");
-      }
-    } else if (selectedDisciplineId === "SIM_RACING") {
-      setSelectedDisciplineId("GT");
     }
     setShowSaveStintModal(true);
   };
@@ -2424,39 +2418,54 @@ export default function App() {
     const selectedDiscipline =
       MOTORSPORT_DISCIPLINES.find((d) => d.id === selectedDisciplineId) || MOTORSPORT_DISCIPLINES[0];
 
-    let targetTrack = tracks.find((t) => t.id === selectedTrackIdForSave) || tracks[0];
+    const isCreatingNewVenue =
+      driveMode === "OUTDOOR_GPS" &&
+      (selectedTrackIdForSave === "__CREATE_NEW__" || Boolean(customNewTrackName.trim()));
 
-    if (customNewTrackName.trim()) {
+    let targetTrack =
+      tracks.find((t) => t.id === selectedTrackIdForSave) ||
+      recommendedTracksByGps[0] ||
+      tracks[0];
+
+    if (isCreatingNewVenue) {
+      const resolvedNewName =
+        customNewTrackName.trim() ||
+        `${selectedDiscipline.label} ${customNewTrackLinearStage ? "Stage" : "Course"} (${new Date().toLocaleDateString("en-CA", { month: "short", day: "numeric" })})`;
       const measuredLengthKm = Number(realGpsDistanceKm.toFixed(2));
       const activeWindowLabel =
         customLayoutLifespan === "SEASONAL" && customSeasonWindow.trim()
           ? customSeasonWindow.trim()
           : null;
+      const isPublicSubmission = customLayoutScope === "SUBMIT_PUBLIC";
       const newTrack = {
         id: `custom-${Date.now()}`,
-        name: customNewTrackName.trim(),
-        shortName: customNewTrackName.trim(),
-        facilityName: activeDetectedTrack?.facilityName || customNewTrackName.trim(),
-        layoutName: customNewTrackName.trim(),
+        name: resolvedNewName,
+        shortName: resolvedNewName,
+        facilityName: resolvedNewName,
+        layoutName: resolvedNewName,
         activeSeasonWindow: activeWindowLabel,
-        lat: currentUserCoords?.lat ?? activeDetectedTrack?.lat,
-        lon: currentUserCoords?.lon ?? activeDetectedTrack?.lon,
-        vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+        lat: currentUserCoords?.lat,
+        lon: currentUserCoords?.lon,
+        vehicleClasses:
+          selectedDiscipline.group === "Moto"
+            ? ["2_WHEEL"]
+            : selectedDiscipline.group === "Snow & Marine"
+            ? ["OTHER"]
+            : ["4_WHEEL"],
         category: customNewTrackCategory,
         categoryLabel:
           TRACK_CATEGORIES.find((c) => c.id === customNewTrackCategory)?.label ||
           "Paved Closed Course",
-        location:
-          customLayoutScope === "SUBMIT_PUBLIC"
-            ? `${activeDetectedTrack?.location || "Venue"} (Unlisted • Pending Approval)`
-            : "Personal / Club Layout (Unlisted)",
+        location: isPublicSubmission
+          ? "New Public Venue (Pending Approval)"
+          : "Private Course / Stage",
         distanceAwayKm: 0,
         lengthKm: measuredLengthKm,
-        turns: 6,
+        turns: customNewTrackLinearStage ? 0 : 6,
         elevationGainM: customNewTrackLinearStage ? 65 : 15,
         isLinearStage: customNewTrackLinearStage,
         isCustomPrivate: true,
-        pendingVerification: customLayoutScope === "SUBMIT_PUBLIC",
+        pendingVerification: isPublicSubmission,
         svgPath: customNewTrackLinearStage
           ? "M 28 164 C 66 146, 88 112, 134 106 C 176 100, 194 64, 266 32"
           : "M 54 136 C 34 104, 52 56, 98 52 C 144 48, 162 84, 198 78 C 234 72, 256 108, 232 142 C 204 172, 82 168, 54 136 Z",
@@ -2481,7 +2490,7 @@ export default function App() {
                 {
                   corner: "Top Speed on Route",
                   holder: userAccount.name,
-                  metric: `${peakLiveSpeedKmh} km/h`,
+                  metric: formatSpeed(peakLiveSpeedKmh),
                   classTag: selectedDiscipline.badge,
                 },
               ]
@@ -3516,32 +3525,6 @@ export default function App() {
           </div>
         )}
 
-        {driveMode === "OUTDOOR_GPS" && (
-          <button
-            onClick={() => setShowLayoutPickerModal(true)}
-            className={`flex w-full items-center justify-between rounded-2xl border p-3.5 text-left transition ${
-              darkMode
-                ? "border-slate-800 bg-slate-900 hover:border-[#00B140]"
-                : "border-slate-200 bg-white hover:border-[#00B140]"
-            }`}
-          >
-            <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
-              <MapPin className="h-4 w-4 shrink-0 text-[#00B140]" />
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                  Detected Venue
-                </p>
-                <p className="truncate text-xs font-black">
-                  {activeDetectedTrack?.name || "Select Track / Venue"}
-                </p>
-              </div>
-            </div>
-            <span className="shrink-0 rounded-full bg-slate-500/10 px-2.5 py-1 text-[10px] font-black text-[#00B140]">
-              Switch
-            </span>
-          </button>
-        )}
-
         <div
           className={`rounded-3xl border p-6 text-center space-y-5 shadow-sm ${
             darkMode
@@ -3551,7 +3534,7 @@ export default function App() {
         >
           <div>
             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
-              Session Elapsed
+              Elapsed
             </p>
             <p className="mt-1 font-mono text-5xl font-black tracking-tight">
               {formatTimerClock(elapsedSec)}
@@ -3560,7 +3543,7 @@ export default function App() {
 
           <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-500/10 p-3">
             <div>
-              <p className="text-[10px] font-bold text-slate-500">Live Speed</p>
+              <p className="text-[10px] font-bold text-slate-500">Speed</p>
               <p className="mt-0.5 text-sm font-black">
                 {formatSpeed(liveSpeedKmh)}
               </p>
@@ -3578,19 +3561,11 @@ export default function App() {
           </div>
 
           {driveMode === "OUTDOOR_GPS" && (
-            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-500/10 p-3">
-              <div>
-                <p className="text-[10px] font-bold text-slate-500">Live Speed</p>
-                <p className="mt-0.5 text-sm font-black">
-                  {liveSpeedKmh} {speedUnit === "KMH" ? "km/h" : "mph"}
-                </p>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold text-slate-500">GPS Distance</p>
-                <p className="mt-0.5 text-sm font-black">
-                  {realGpsDistanceKm.toFixed(2)} km
-                </p>
-              </div>
+            <div className="rounded-2xl bg-slate-500/10 p-2.5">
+              <p className="text-[10px] font-bold text-slate-500">Distance</p>
+              <p className="mt-0.5 text-sm font-black">
+                {realGpsDistanceKm.toFixed(2)} km
+              </p>
             </div>
           )}
 
@@ -4718,46 +4693,124 @@ export default function App() {
             </div>
 
             {driveMode === "OUTDOOR_GPS" && (
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                  Venue / Circuit Match
-                </label>
-                <select
-                  value={selectedTrackIdForSave}
-                  onChange={(e) => setSelectedTrackIdForSave(e.target.value)}
-                  className={`w-full rounded-2xl border px-3.5 py-2.5 text-xs font-bold outline-none ${
-                    darkMode
-                      ? "border-slate-800 bg-slate-950"
-                      : "border-slate-200 bg-slate-50"
-                  }`}
-                >
-                  {recommendedTracksByGps.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name} ({t.liveGpsDistanceKm} km)
-                    </option>
-                  ))}
-                </select>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    Venue / Stage Assignment
+                  </label>
+                  {selectedTrackIdForSave !== "__CREATE_NEW__" && (
+                    <span className="rounded-full bg-[#00B140]/12 px-2 py-0.5 text-[10px] font-black text-[#00B140]">
+                      Matched Circuit
+                    </span>
+                  )}
+                </div>
 
-                <input
-                  type="text"
-                  value={customNewTrackName}
-                  onChange={(e) => setCustomNewTrackName(e.target.value)}
-                  placeholder="Optional: Name a new layout / rental config..."
-                  className={`w-full rounded-2xl border px-3.5 py-2 text-xs outline-none ${
-                    darkMode
-                      ? "border-slate-800 bg-slate-950"
-                      : "border-slate-200 bg-slate-50"
-                  }`}
-                />
+                <div className="grid grid-cols-2 gap-1.5 text-xs font-black">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nearest =
+                        recommendedTracksByGps.find((t) => !t.isCustomPrivate) ||
+                        tracks[0];
+                      if (nearest) setSelectedTrackIdForSave(nearest.id);
+                    }}
+                    className={`rounded-xl py-2 transition ${
+                      selectedTrackIdForSave !== "__CREATE_NEW__"
+                        ? "bg-[#00B140] text-white"
+                        : "bg-slate-500/10 text-slate-500"
+                    }`}
+                  >
+                    Match Existing Venue
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTrackIdForSave("__CREATE_NEW__")}
+                    className={`rounded-xl py-2 transition ${
+                      selectedTrackIdForSave === "__CREATE_NEW__"
+                        ? "bg-[#00B140] text-white"
+                        : "bg-slate-500/10 text-slate-500"
+                    }`}
+                  >
+                    + Create New Course/Stage
+                  </button>
+                </div>
 
-                {customNewTrackName.trim() && (
-                  <div
-                    className={`rounded-2xl border p-3 space-y-2 text-xs ${
+                {selectedTrackIdForSave !== "__CREATE_NEW__" ? (
+                  <select
+                    value={selectedTrackIdForSave}
+                    onChange={(e) => setSelectedTrackIdForSave(e.target.value)}
+                    className={`w-full rounded-2xl border px-3.5 py-2.5 text-xs font-bold outline-none ${
                       darkMode
                         ? "border-slate-800 bg-slate-950"
                         : "border-slate-200 bg-slate-50"
                     }`}
                   >
+                    {recommendedTracksByGps
+                      .filter((t) => !t.isCustomPrivate)
+                      .map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.name} ({t.liveGpsDistanceKm} km)
+                        </option>
+                      ))}
+                  </select>
+                ) : (
+                  <div
+                    className={`rounded-2xl border p-3 space-y-2.5 text-xs ${
+                      darkMode
+                        ? "border-slate-800 bg-slate-950"
+                        : "border-slate-200 bg-slate-50"
+                    }`}
+                  >
+                    <input
+                      type="text"
+                      value={customNewTrackName}
+                      onChange={(e) => setCustomNewTrackName(e.target.value)}
+                      placeholder="Name your new stage, trail, or course..."
+                      className={`w-full rounded-xl border px-3 py-2 text-xs outline-none ${
+                        darkMode
+                          ? "border-slate-800 bg-slate-900"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    />
+                    <select
+                      value={customNewTrackCategory}
+                      onChange={(e) => setCustomNewTrackCategory(e.target.value)}
+                      className={`w-full rounded-xl border px-3 py-2 text-xs font-bold outline-none ${
+                        darkMode
+                          ? "border-slate-800 bg-slate-900"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    >
+                      {TRACK_CATEGORIES.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.label}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setCustomNewTrackLinearStage(false)}
+                        className={`rounded-xl py-1.5 text-[11px] font-black ${
+                          !customNewTrackLinearStage
+                            ? "bg-slate-900 text-white dark:bg-slate-700"
+                            : "bg-slate-500/10 text-slate-500"
+                        }`}
+                      >
+                        Closed Loop / Circuit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCustomNewTrackLinearStage(true)}
+                        className={`rounded-xl py-1.5 text-[11px] font-black ${
+                          customNewTrackLinearStage
+                            ? "bg-slate-900 text-white dark:bg-slate-700"
+                            : "bg-slate-500/10 text-slate-500"
+                        }`}
+                      >
+                        Point-to-Point Stage
+                      </button>
+                    </div>
                     <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
@@ -4768,7 +4821,7 @@ export default function App() {
                             : "bg-slate-500/10 text-slate-500"
                         }`}
                       >
-                        Personal / Club Only
+                        Private (Personal/Club)
                       </button>
                       <button
                         type="button"
@@ -4779,7 +4832,7 @@ export default function App() {
                             : "bg-slate-500/10 text-slate-500"
                         }`}
                       >
-                        Submit to Public
+                        Public (Submit Venue)
                       </button>
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -4792,7 +4845,7 @@ export default function App() {
                             : "bg-slate-500/10 text-slate-500"
                         }`}
                       >
-                        Permanent Layout
+                        Permanent
                       </button>
                       <button
                         type="button"
@@ -4803,7 +4856,7 @@ export default function App() {
                             : "bg-slate-500/10 text-slate-500"
                         }`}
                       >
-                        Seasonal / Rental
+                        Seasonal / Event
                       </button>
                     </div>
                     {customLayoutLifespan === "SEASONAL" && (
