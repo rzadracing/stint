@@ -115,16 +115,17 @@ const INITIAL_TRACKS = [
     category: "PAVED_CLOSED_COURSE",
     categoryLabel: "Paved Closed Course",
     location: "Monterey, California",
-    distanceAwayKm: 412,
+    distanceAwayKm: 1380,
     lengthKm: 3.602,
     turns: 11,
     elevationGainM: 55,
     isLinearStage: false,
     isCustomPrivate: false,
+    // True Laguna Seca: Andretti Hairpin (left), Rahal Straight (top), Corkscrew kink (right-mid), Rainey Curve & Turn 11 hairpin (bottom-left)
     svgPath:
-      "M 34 118 C 24 96, 36 62, 68 56 L 138 42 C 166 36, 198 32, 224 44 C 248 54, 244 82, 218 88 L 166 94 C 148 96, 146 114, 166 122 L 228 134 C 254 140, 260 162, 232 168 L 122 162 C 88 160, 46 144, 34 118 Z",
-    startCoord: { x: 118, y: 46 },
-    highlightCorner: { x: 158, y: 108, name: "Turn 8 / The Corkscrew" },
+      "M 46 138 C 30 128, 36 104, 56 102 L 106 96 L 134 52 C 142 40, 162 42, 174 52 L 234 72 C 254 78, 256 100, 236 104 L 212 108 L 222 124 L 246 132 C 262 138, 258 158, 238 158 L 132 156 L 96 164 C 76 168, 62 148, 46 138 Z",
+    startCoord: { x: 82, y: 100 },
+    highlightCorner: { x: 215, y: 112, name: "Turn 8 / The Corkscrew" },
     records: {
       OVERALL: { holder: "M. Bortolotti", vehicle: "Acura ARX-06 LMDh", time: "1:15.42", date: "Sep 2026" },
       GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "1:33.18", date: "Dec 2026" },
@@ -134,366 +135,17 @@ const INITIAL_TRACKS = [
     },
     cornerCrowns: [
       { corner: "Turn 8 — The Corkscrew (Min Speed)", holder: "Alex Rivera", metric: "78 km/h min", classTag: "GT" },
-      { corner: "Front Straight Trap Speed", holder: "Elena Vance", metric: "249 km/h", classTag: "GT" },
-      { corner: "Turn 2 — Andretti Hairpin Entry", holder: "Marcus Chen", metric: "1.42g Peak Brake", classTag: "GT" },
-    ],
-  },
-  {
-    id: "area-27",
-    name: "Area 27 — Full Grand Prix Circuit",
-    shortName: "Area 27 Full GP",
-    facilityName: "Area 27 Motorsports Park",
-    layoutName: "Full GP Circuit (Clockwise)",
-    direction: "CW",
-    lat: 49.1764,
-    lon: -119.5322,
-    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
-    category: "PAVED_CLOSED_COURSE",
-    categoryLabel: "Paved Closed Course",
-    location: "Oliver, British Columbia",
-    distanceAwayKm: 38,
-    lengthKm: 4.83,
-    turns: 16,
-    elevationGainM: 42,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 32 132 L 154 132 C 188 132, 204 114, 184 96 L 146 72 C 134 62, 148 44, 174 44 L 242 44 C 266 44, 270 72, 248 88 L 222 112 C 210 124, 224 148, 248 152 L 266 156 C 276 168, 256 176, 224 176 L 52 174 C 24 172, 18 144, 32 132 Z",
-    startCoord: { x: 96, y: 132 },
-    highlightCorner: { x: 162, y: 52, name: "Turn 7 — Villeneuve Carousel" },
-    records: {
-      OVERALL: { holder: "K. Marcelli", vehicle: "Ligier JS P320", time: "1:46.12", date: "Oct 2026" },
-      GT: { holder: "Devon Brooks", vehicle: "BMW M4 GT4", time: "1:58.44", date: "Nov 2026" },
-      OPEN_WHEEL: { holder: "L. Foster", vehicle: "USF Pro 2000", time: "1:49.05", date: "Aug 2026" },
-      PROTOTYPE: { holder: "K. Marcelli", vehicle: "Ligier JS P320", time: "1:46.12", date: "Oct 2026" },
-      MOTO: { holder: "Devon Brooks", vehicle: "Ducati Panigale V4S", time: "1:56.90", date: "Dec 2026" },
-    },
-    cornerCrowns: [
-      { corner: "Turn 7 — Carousel Apex", holder: "Devon Brooks", metric: "114 km/h min", classTag: "MOTO" },
-      { corner: "Back Straight Speed Trap", holder: "Alex Rivera", metric: "256 km/h", classTag: "GT" },
-    ],
-  },
-  {
-    id: "area-27-kartplex",
-    name: "Area 27 — Kartplex Championship Circuit",
-    shortName: "Area 27 Kartplex",
-    facilityName: "Area 27 Motorsports Park",
-    layoutName: "Main Karting Circuit (1.2 km)",
-    direction: "CW",
-    lat: 49.1748,
-    lon: -119.5351,
-    vehicleClasses: ["KARTING"],
-    category: "KART_OUTDOOR",
-    categoryLabel: "Outdoor Karting",
-    location: "Oliver, British Columbia",
-    distanceAwayKm: 38,
-    lengthKm: 1.21,
-    turns: 15,
-    elevationGainM: 12,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 44 130 L 128 130 C 148 130, 152 104, 132 98 L 96 88 C 76 82, 84 54, 112 54 L 222 54 C 248 54, 254 84, 232 96 L 194 114 C 178 122, 186 144, 212 146 L 244 148 C 262 150, 258 172, 232 172 L 56 172 C 34 172, 28 144, 44 130 Z",
-    startCoord: { x: 86, y: 130 },
-    highlightCorner: { x: 112, y: 54, name: "Kartplex Switchback" },
-    records: {
-      OVERALL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:49.12", date: "Oct 2026" },
-      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:49.12", date: "Oct 2026" },
-      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
-    },
-    cornerCrowns: [
-      { corner: "Kartplex Final Chicane", holder: "L. Moreau", metric: "88 km/h", classTag: "KART" },
-    ],
-  },
-  {
-    id: "knox-mountain",
-    name: "Knox Mountain Hillclimb",
-    shortName: "Knox Mountain",
-    facilityName: "Knox Mountain Park",
-    layoutName: "Summit Hillclimb (Up)",
-    direction: "UP",
-    lat: 49.9082,
-    lon: -119.4895,
-    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
-    category: "STAGE_HILLCLIMB",
-    categoryLabel: "Stage / Hillclimb",
-    location: "Kelowna, British Columbia",
-    distanceAwayKm: 64,
-    lengthKm: 3.5,
-    turns: 10,
-    elevationGainM: 245,
-    isLinearStage: true,
-    isCustomPrivate: false,
-    svgPath:
-      "M 28 164 C 58 156, 74 134, 62 118 C 50 102, 92 92, 128 98 C 164 104, 152 72, 184 64 C 216 56, 224 38, 266 28",
-    startCoord: { x: 28, y: 164 },
-    endCoord: { x: 266, y: 28 },
-    highlightCorner: { x: 168, y: 74, name: "The Gorge Hairpin (+190m)" },
-    records: {
-      OVERALL: { holder: "J. Yeung", vehicle: "Norma M20FC", time: "1:37.04", date: "May 2026" },
-      GT: { holder: "T. Kowalski", vehicle: "Porsche 991 GT3 Cup", time: "1:48.92", date: "May 2026" },
-      OPEN_WHEEL: { holder: "J. Yeung", vehicle: "Norma M20FC", time: "1:37.04", date: "May 2026" },
-      PROTOTYPE: { holder: "R. Miller", vehicle: "Radical SR8", time: "1:41.30", date: "May 2026" },
-      MOTO: { holder: "S. Vance", vehicle: "KTM 890 Duke R", time: "1:52.18", date: "May 2026" },
-    },
-    cornerCrowns: [
-      { corner: "The Gorge Hairpin Exit", holder: "T. Kowalski", metric: "1.18g Launch", classTag: "GT" },
-    ],
-  },
-  {
-    id: "naramata-mx",
-    name: "Naramata Off-Road Track",
-    shortName: "Naramata Off-Road",
-    facilityName: "Naramata Private Facility",
-    layoutName: "Main Off-Road Loop",
-    direction: "CW",
-    lat: 49.5961,
-    lon: -119.5892,
-    vehicleClasses: ["2_WHEEL", "4_WHEEL"],
-    category: "OFFROAD_COURSE",
-    categoryLabel: "Off-Road Closed Course",
-    location: "Naramata, BC (Private Yard)",
-    distanceAwayKm: 14,
-    lengthKm: 1.45,
-    turns: 9,
-    elevationGainM: 18,
-    isLinearStage: false,
-    isCustomPrivate: true,
-    svgPath:
-      "M 56 138 C 36 112, 48 68, 86 58 C 122 48, 134 86, 166 82 C 198 78, 212 44, 244 64 C 268 80, 256 136, 214 148 C 164 162, 82 168, 56 138 Z",
-    startCoord: { x: 92, y: 58 },
-    highlightCorner: { x: 238, y: 66, name: "Orchard Tabletop Berm" },
-    records: {
-      OVERALL: { holder: "Alex Rivera", vehicle: "2025 KTM 350 SX-F", time: "1:18.60", date: "Nov 2026" },
-      GT: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
-      MOTO: { holder: "Alex Rivera", vehicle: "2025 KTM 350 SX-F", time: "1:18.60", date: "Nov 2026" },
-    },
-    cornerCrowns: [
-      { corner: "Orchard Tabletop Berm", holder: "Alex Rivera", metric: "54 km/h apex", classTag: "MOTO" },
-    ],
-  },
-  {
-    id: "kelowna-karting",
-    name: "Okanagan Kart Track",
-    shortName: "Okanagan Karting",
-    vehicleClasses: ["KARTING"],
-    category: "KART_OUTDOOR",
-    categoryLabel: "Outdoor Karting",
-    location: "Kelowna, British Columbia",
-    distanceAwayKm: 61,
-    lengthKm: 1.15,
-    turns: 14,
-    elevationGainM: 8,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 44 130 L 128 130 C 148 130, 152 104, 132 98 L 96 88 C 76 82, 84 54, 112 54 L 222 54 C 248 54, 254 84, 232 96 L 194 114 C 178 122, 186 144, 212 146 L 244 148 C 262 150, 258 172, 232 172 L 56 172 C 34 172, 28 144, 44 130 Z",
-    startCoord: { x: 86, y: 130 },
-    highlightCorner: { x: 112, y: 54, name: "Turn 4 Hairpin" },
-    records: {
-      OVERALL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:46.18", date: "Oct 2026" },
-      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:46.18", date: "Oct 2026" },
-      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
-    },
-    cornerCrowns: [
-      { corner: "Turn 4 Hairpin Exit", holder: "Alex Rivera", metric: "84 km/h", classTag: "KART" },
-    ],
-  },
-  {
-    id: "kelowna-indoor-karting",
-    name: "Speeders Indoor ProKarts Kelowna",
-    shortName: "Speeders Indoor",
-    vehicleClasses: ["KARTING"],
-    category: "KART_INDOOR",
-    categoryLabel: "Indoor Karting",
-    location: "Kelowna, British Columbia",
-    distanceAwayKm: 62,
-    lengthKm: 0.48,
-    turns: 11,
-    elevationGainM: 0,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 52 134 L 138 134 C 154 134, 154 112, 138 112 L 94 112 C 74 112, 74 84, 94 84 L 214 84 C 234 84, 234 112, 214 112 L 184 112 C 168 112, 168 156, 192 156 L 238 156 C 254 156, 254 174, 234 174 L 58 174 C 38 174, 38 134, 52 134 Z",
-    startCoord: { x: 96, y: 134 },
-    highlightCorner: { x: 94, y: 84, name: "Inner Hairpin Chicane" },
-    records: {
-      OVERALL: { holder: "Alex Rivera", vehicle: "Sodikart RSX Electric", time: "0:28.44", date: "Dec 2026" },
-      GT: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
-    },
-    cornerCrowns: [
-      { corner: "Inner Hairpin Exit", holder: "Alex Rivera", metric: "56 km/h", classTag: "IKART" },
-    ],
-  },
-  {
-    id: "penticton-speedway-drift",
-    name: "Penticton Speedway Drift Track",
-    shortName: "Penticton Drift",
-    facilityName: "Penticton Speedway",
-    layoutName: "Infield Figure-8 & Outer Bank",
-    direction: "CW",
-    lat: 49.4552,
-    lon: -119.5638,
-    vehicleClasses: ["4_WHEEL"],
-    category: "PAVED_CLOSED_COURSE",
-    categoryLabel: "Paved Closed Course",
-    location: "Penticton, British Columbia",
-    distanceAwayKm: 7,
-    lengthKm: 0.4,
-    turns: 4,
-    elevationGainM: 3,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 76 62 L 224 62 C 262 62, 262 148, 224 148 L 76 148 C 38 148, 38 62, 76 62 Z",
-    startCoord: { x: 150, y: 62 },
-    highlightCorner: { x: 248, y: 105, name: "Banked Outer Clipping Zone" },
-    records: {
-      OVERALL: { holder: "J. Kellar", vehicle: "Nissan S14 2JZ Drift", time: "94 pts", date: "Sep 2026" },
-      GT: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
-    },
-    cornerCrowns: [
-      { corner: "Outer Wall Clipping Zone", holder: "J. Kellar", metric: "112 km/h entry", classTag: "DFT" },
-    ],
-  },
-  {
-    id: "penticton-paved-oval",
-    name: "Penticton Speedway 1/4-Mile Paved Oval",
-    shortName: "Penticton Paved Oval",
-    facilityName: "Penticton Speedway",
-    layoutName: "1/4-Mile High-Banked Oval",
-    direction: "CCW",
-    lat: 49.4552,
-    lon: -119.5638,
-    vehicleClasses: ["4_WHEEL"],
-    category: "PAVED_CLOSED_COURSE",
-    categoryLabel: "Paved Closed Course",
-    location: "Penticton, British Columbia",
-    distanceAwayKm: 7,
-    lengthKm: 0.4,
-    turns: 4,
-    elevationGainM: 4,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 76 62 L 224 62 C 262 62, 262 148, 224 148 L 76 148 C 38 148, 38 62, 76 62 Z",
-    startCoord: { x: 150, y: 62 },
-    highlightCorner: { x: 248, y: 105, name: "Turn 3-4 High Bank" },
-    records: {
-      OVERALL: { holder: "R. Haslam", vehicle: "Late Model Stock Car", time: "0:14.28", date: "Sep 2026" },
-      GT: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
-    },
-    cornerCrowns: [
-      { corner: "Turn 3 Entry Speed", holder: "R. Haslam", metric: "148 km/h", classTag: "OVL" },
-    ],
-  },
-  {
-    id: "merritt-dirt-oval",
-    name: "Nicola Valley 3/8-Mile Clay Track",
-    shortName: "Nicola Off-Road Course",
-    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
-    category: "OFFROAD_COURSE",
-    categoryLabel: "Off-Road Closed Course",
-    location: "Merritt, British Columbia",
-    distanceAwayKm: 98,
-    lengthKm: 0.6,
-    turns: 4,
-    elevationGainM: 2,
-    isLinearStage: false,
-    isCustomPrivate: false,
-    svgPath:
-      "M 74 58 L 226 58 C 268 58, 268 152, 226 152 L 74 152 C 32 152, 32 58, 74 58 Z",
-    startCoord: { x: 150, y: 58 },
-    highlightCorner: { x: 252, y: 105, name: "Turn 4 Clay Cushion" },
-    records: {
-      OVERALL: { holder: "D. Larson", vehicle: "410 Winged Sprint Car", time: "0:13.84", date: "Aug 2026" },
-      GT: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "D. Larson", vehicle: "410 Winged Sprint Car", time: "0:13.84", date: "Aug 2026" },
-      PROTOTYPE: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
-    },
-    cornerCrowns: [
-      { corner: "Backstretch Slide Entry", holder: "D. Larson", metric: "162 km/h", classTag: "DOVL" },
-    ],
-  },
-  {
-    id: "ashcroft-drag-strip",
-    name: "Eagle Motorplex 1/4-Mile Drag Strip",
-    shortName: "Eagle Drag Strip",
-    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
-    category: "DRAG_STRIP",
-    categoryLabel: "Drag Strip",
-    location: "Cache Creek, British Columbia",
-    distanceAwayKm: 185,
-    lengthKm: 0.402,
-    turns: 0,
-    elevationGainM: 1,
-    isLinearStage: true,
-    isCustomPrivate: false,
-    svgPath: "M 36 105 L 264 105",
-    startCoord: { x: 36, y: 105 },
-    endCoord: { x: 264, y: 105 },
-    highlightCorner: { x: 230, y: 105, name: "1320ft Speed Trap" },
-    records: {
-      OVERALL: { holder: "M. Kosty", vehicle: "Twin-Turbo Pro Mod", time: "0:06.12", date: "Jul 2026" },
-      GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "0:11.18", date: "Aug 2026" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
-      MOTO: { holder: "K. Friesen", vehicle: "Turbo Hayabusa", time: "0:07.89", date: "Jul 2026" },
-    },
-    cornerCrowns: [
-      { corner: "60ft Launch Time", holder: "Alex Rivera", metric: "1.64s 60ft", classTag: "DRG" },
-    ],
-  },
-  {
-    id: "kvr-rally-stage",
-    name: "Chute Lake Forestry Stage",
-    shortName: "Chute Lake Stage",
-    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
-    category: "STAGE_HILLCLIMB",
-    categoryLabel: "Stage / Hillclimb",
-    location: "Naramata / Kelowna, BC",
-    distanceAwayKm: 24,
-    lengthKm: 11.4,
-    turns: 38,
-    elevationGainM: 310,
-    isLinearStage: true,
-    isCustomPrivate: false,
-    svgPath:
-      "M 26 160 C 52 132, 84 148, 96 118 C 108 88, 72 78, 114 62 C 156 46, 172 96, 204 82 C 236 68, 228 34, 272 26",
-    startCoord: { x: 26, y: 160 },
-    endCoord: { x: 272, y: 26 },
-    highlightCorner: { x: 114, y: 62, name: "Granite Switchback Crest" },
-    records: {
-      OVERALL: { holder: "B. Semenuk", vehicle: "Subaru WRX ARA25L", time: "6:14.80", date: "Oct 2026" },
-      GT: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
-      MOTO: { holder: "C. Birch", vehicle: "KTM 500 EXC-F", time: "6:48.15", date: "Sep 2026" },
-    },
-    cornerCrowns: [
-      { corner: "Switchback Gravel Hairpin", holder: "B. Semenuk", metric: "96 km/h", classTag: "RLY" },
     ],
   },
   {
     id: "okanagan-lake-pwc",
     name: "Okanagan Lake Closed-Course Buoy Circuit",
-    shortName: "Okanagan Marine Course",
+    shortName: "Okanagan Marine",
+    facilityName: "Okanagan Lake South Marina",
+    layoutName: "South Buoy Circuit (CW)",
+    direction: "CW",
+    lat: 49.5038,
+    lon: -119.5882,
     vehicleClasses: ["OTHER"],
     category: "MARINE_CLOSED_COURSE",
     categoryLabel: "Marine Closed Course",
@@ -505,9 +157,9 @@ const INITIAL_TRACKS = [
     isLinearStage: false,
     isCustomPrivate: false,
     svgPath:
-      "M 48 122 C 36 92, 66 56, 114 64 L 184 78 C 228 86, 264 64, 256 108 C 248 152, 186 156, 134 148 C 86 140, 58 148, 48 122 Z",
-    startCoord: { x: 114, y: 64 },
-    highlightCorner: { x: 252, y: 104, name: "Split Buoy Chicane" },
+      "M 46 126 C 34 96, 62 56, 108 62 L 178 74 C 218 82, 260 62, 256 106 C 252 148, 192 154, 146 144 C 118 138, 108 118, 86 128 C 66 138, 54 144, 46 126 Z",
+    startCoord: { x: 108, y: 62 },
+    highlightCorner: { x: 254, y: 102, name: "Split Buoy Chicane" },
     records: {
       OVERALL: { holder: "T. Mercer", vehicle: "Sea-Doo RXP-X 325", time: "1:12.40", date: "Aug 2026" },
       GT: { holder: "—", vehicle: "Marine Only", time: "—", date: "—" },
@@ -520,9 +172,82 @@ const INITIAL_TRACKS = [
     ],
   },
   {
+    id: "penticton-paved-oval",
+    name: "Penticton Speedway — 1/4-Mile Paved Oval",
+    shortName: "Penticton Oval",
+    facilityName: "Penticton Speedway",
+    layoutName: "1/4-Mile High-Banked Oval",
+    direction: "CCW",
+    lat: 49.483333,
+    lon: -119.527778,
+    vehicleClasses: ["4_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Penticton, British Columbia",
+    distanceAwayKm: 7,
+    lengthKm: 0.4,
+    turns: 4,
+    elevationGainM: 4,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 84 62 L 216 62 C 258 62, 258 148, 216 148 L 84 148 C 42 148, 42 62, 84 62 Z",
+    startCoord: { x: 150, y: 148 },
+    highlightCorner: { x: 246, y: 105, name: "Turn 3-4 High Bank" },
+    records: {
+      OVERALL: { holder: "R. Haslam", vehicle: "Late Model Stock Car", time: "0:14.28", date: "Sep 2026" },
+      GT: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 3 Entry Speed", holder: "R. Haslam", metric: "148 km/h", classTag: "OVL" },
+    ],
+  },
+  {
+    id: "penticton-speedway-drift",
+    name: "Penticton Speedway — Drift & Figure-8 Layout",
+    shortName: "Penticton Drift",
+    facilityName: "Penticton Speedway",
+    layoutName: "Infield Figure-8 & Outer Bank",
+    direction: "CW",
+    lat: 49.483333,
+    lon: -119.527778,
+    vehicleClasses: ["4_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Penticton, British Columbia",
+    distanceAwayKm: 7,
+    lengthKm: 0.55,
+    turns: 6,
+    elevationGainM: 3,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 82 60 L 218 60 C 258 60, 258 146, 218 146 L 182 146 L 118 64 L 82 64 C 42 64, 42 146, 82 146 L 118 146 L 182 60",
+    startCoord: { x: 150, y: 105 },
+    highlightCorner: { x: 248, y: 104, name: "Banked Outer Clipping Zone" },
+    records: {
+      OVERALL: { holder: "J. Kellar", vehicle: "Nissan S14 2JZ Drift", time: "94 pts", date: "Sep 2026" },
+      GT: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Drift Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Outer Wall Clipping Zone", holder: "J. Kellar", metric: "112 km/h entry", classTag: "DFT" },
+    ],
+  },
+  {
     id: "apex-snocross-track",
-    name: "Apex Mountain Snow Track",
+    name: "Apex Mountain Snowmobile & Sled Track",
     shortName: "Apex Snow Track",
+    facilityName: "Apex Mountain Resort",
+    layoutName: "Nickel Plate Sled Loop",
+    direction: "CW",
+    lat: 49.3911,
+    lon: -119.9038,
     vehicleClasses: ["OTHER"],
     category: "SNOW_TRACK",
     categoryLabel: "Snow Track",
@@ -549,63 +274,1107 @@ const INITIAL_TRACKS = [
     ],
   },
   {
-    id: "iron-dog-xc-stage",
-    name: "Grey Creek Cross-Country Snow Stage",
-    shortName: "Grey Creek Snow Stage",
+    id: "area-27",
+    name: "Area 27 — Full Grand Prix Circuit",
+    shortName: "Area 27 GP",
+    facilityName: "Area 27 Motorsports Park",
+    layoutName: "Full GP Circuit (4.83 km)",
+    direction: "CW",
+    lat: 49.1642,
+    lon: -119.5154,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Oliver, British Columbia",
+    distanceAwayKm: 38,
+    lengthKm: 4.83,
+    turns: 16,
+    elevationGainM: 42,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Area 27 overhead satellite GPS: long straight on West (left), wide northern sweepers T1-T4, long back straight to NE hairpin, southern infield hairpin & final corner onto main straight
+    svgPath:
+      "M 76 164 L 76 54 C 76 38, 98 34, 114 44 L 146 64 C 160 72, 178 62, 188 48 C 198 34, 224 34, 236 48 L 248 64 C 258 78, 244 96, 226 94 L 194 90 C 176 88, 170 106, 186 116 L 234 142 C 250 150, 244 170, 224 168 L 166 158 C 150 156, 146 136, 130 138 L 114 140 L 106 164 C 102 174, 76 174, 76 164 Z",
+    startCoord: { x: 76, y: 112 },
+    highlightCorner: { x: 244, y: 64, name: "Turn 7 — Villeneuve Carousel" },
+    records: {
+      OVERALL: { holder: "K. Marcelli", vehicle: "Ligier JS P320", time: "1:46.12", date: "Oct 2026" },
+      GT: { holder: "Devon Brooks", vehicle: "BMW M4 GT4", time: "1:58.44", date: "Nov 2026" },
+      OPEN_WHEEL: { holder: "L. Foster", vehicle: "USF Pro 2000", time: "1:49.05", date: "Aug 2026" },
+      PROTOTYPE: { holder: "K. Marcelli", vehicle: "Ligier JS P320", time: "1:46.12", date: "Oct 2026" },
+      MOTO: { holder: "Devon Brooks", vehicle: "Ducati Panigale V4S", time: "1:56.90", date: "Dec 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 7 — Carousel Apex", holder: "Devon Brooks", metric: "114 km/h min", classTag: "MOTO" },
+      { corner: "Front Straight Speed Trap", holder: "Alex Rivera", metric: "256 km/h", classTag: "GT" },
+    ],
+  },
+  {
+    id: "area-27-kartplex",
+    name: "Kartplex at Area 27",
+    shortName: "Area 27 Kartplex",
+    facilityName: "Area 27 Motorsports Park",
+    layoutName: "Jacques Villeneuve 1.21 km Kart Circuit",
+    direction: "CW",
+    lat: 49.1658,
+    lon: -119.5182,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_OUTDOOR",
+    categoryLabel: "Outdoor Karting",
+    location: "Oliver, British Columbia",
+    distanceAwayKm: 38,
+    lengthKm: 1.21,
+    turns: 15,
+    elevationGainM: 12,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Kartplex at Area 27 overhead silhouette: western straight, northern double-hairpin switchbacks, eastern diagonal straight, southern chicanes
+    svgPath:
+      "M 62 154 L 62 56 C 62 44, 82 42, 92 52 L 118 82 C 128 92, 144 82, 142 68 L 138 52 C 136 40, 154 38, 166 46 L 238 92 C 252 100, 248 122, 232 124 L 178 126 C 162 128, 162 144, 178 148 L 214 156 C 228 160, 224 172, 206 172 L 76 170 C 66 170, 62 162, 62 154 Z",
+    startCoord: { x: 62, y: 108 },
+    highlightCorner: { x: 128, y: 86, name: "Kartplex Switchback" },
+    records: {
+      OVERALL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:49.12", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "L. Moreau", vehicle: "Rotax DD2 Shifter", time: "0:49.12", date: "Oct 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Kartplex Final Chicane", holder: "L. Moreau", metric: "88 km/h", classTag: "KART" },
+    ],
+  },
+  {
+    id: "bear-creek-mx",
+    name: "Bear Creek Motocross Park (Kelowna Dirt Bike Club)",
+    shortName: "Bear Creek MX",
+    facilityName: "Bear Creek OHV Park",
+    layoutName: "Main Loam & Sand MX Circuit",
+    direction: "CW",
+    lat: 49.9324,
+    lon: -119.5542,
+    vehicleClasses: ["2_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
+    location: "West Kelowna, British Columbia",
+    distanceAwayKm: 58,
+    lengthKm: 1.75,
+    turns: 14,
+    elevationGainM: 38,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 46 136 C 32 106, 52 64, 92 58 C 128 52, 138 88, 172 82 C 206 76, 218 46, 248 66 C 272 82, 258 138, 216 150 C 166 164, 76 168, 46 136 Z",
+    startCoord: { x: 92, y: 58 },
+    highlightCorner: { x: 242, y: 68, name: "Upper Sand Table-Top" },
+    records: {
+      OVERALL: { holder: "C. Pettis", vehicle: "KTM 450 SX-F", time: "1:44.20", date: "Sep 2026" },
+      GT: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      MOTO: { holder: "C. Pettis", vehicle: "KTM 450 SX-F", time: "1:44.20", date: "Sep 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Canyon Bowl Berm", holder: "C. Pettis", metric: "64 km/h", classTag: "MX" },
+    ],
+  },
+  {
+    id: "kelowna-indoor-karting",
+    name: "Kelowna Karting (Indoor Electric Circuit)",
+    shortName: "Kelowna Karting",
+    facilityName: "Kelowna Karting Entertainment Centre",
+    layoutName: "265m Scott Hargrove Designed Circuit",
+    direction: "CW",
+    lat: 49.9035,
+    lon: -119.4238,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_INDOOR",
+    categoryLabel: "Indoor Karting",
+    location: "Kelowna, British Columbia",
+    distanceAwayKm: 62,
+    lengthKm: 0.27,
+    turns: 11,
+    elevationGainM: 0,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 52 134 L 138 134 C 154 134, 154 112, 138 112 L 94 112 C 74 112, 74 84, 94 84 L 214 84 C 234 84, 234 112, 214 112 L 184 112 C 168 112, 168 156, 192 156 L 238 156 C 254 156, 254 174, 234 174 L 58 174 C 38 174, 38 134, 52 134 Z",
+    startCoord: { x: 96, y: 134 },
+    highlightCorner: { x: 94, y: 84, name: "Inner Hairpin Chicane" },
+    records: {
+      OVERALL: { holder: "Alex Rivera", vehicle: "Sodikart RSX Lithium", time: "0:24.82", date: "Dec 2026" },
+      GT: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Inner Hairpin Exit", holder: "Alex Rivera", metric: "54 km/h", classTag: "IKART" },
+    ],
+  },
+  {
+    id: "knox-mountain",
+    name: "Knox Mountain Hill Climb",
+    shortName: "Knox Mountain",
+    facilityName: "Knox Mountain Park",
+    layoutName: "3.5 km Paved Summit Climb",
+    direction: "UP",
+    lat: 49.9082,
+    lon: -119.4895,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "STAGE_HILLCLIMB",
+    categoryLabel: "Stage / Hillclimb",
+    location: "Kelowna, British Columbia",
+    distanceAwayKm: 64,
+    lengthKm: 3.5,
+    turns: 10,
+    elevationGainM: 245,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    // True Knox Mountain Hillclimb: starts at Knox Mtn Park base (SW), climbs north with tight switchback hairpins (The Gorge / Lookout) to Crown Lookout summit (NE)
+    svgPath:
+      "M 36 166 L 78 148 C 94 140, 88 124, 70 120 C 54 116, 60 98, 82 96 L 146 92 C 166 90, 168 72, 150 66 C 134 60, 142 44, 164 44 L 222 42 L 264 28",
+    startCoord: { x: 36, y: 166 },
+    endCoord: { x: 264, y: 28 },
+    highlightCorner: { x: 162, y: 80, name: "The Gorge Hairpin (+190m)" },
+    records: {
+      OVERALL: { holder: "A. Cook", vehicle: "Formula Libre Open Wheel", time: "1:36.88", date: "May 2026" },
+      GT: { holder: "T. Kowalski", vehicle: "Porsche 991 GT3 Cup", time: "1:48.92", date: "May 2026" },
+      OPEN_WHEEL: { holder: "A. Cook", vehicle: "Formula Libre Open Wheel", time: "1:36.88", date: "May 2026" },
+      PROTOTYPE: { holder: "R. Miller", vehicle: "Radical SR8", time: "1:41.30", date: "May 2026" },
+      MOTO: { holder: "S. Vance", vehicle: "KTM 890 Duke R", time: "1:52.18", date: "May 2026" },
+    },
+    cornerCrowns: [
+      { corner: "The Gorge Hairpin Exit", holder: "T. Kowalski", metric: "1.18g Launch", classTag: "GT" },
+    ],
+  },
+  {
+    id: "thunder-mountain-kelowna",
+    name: "Thunder Mountain Raceway (1/8-Mile Drag Strip)",
+    shortName: "Thunder Mtn Drag",
+    facilityName: "Thunder Mountain Raceway",
+    layoutName: "1/8-Mile Paved Strip",
+    direction: "STRAIGHT",
+    lat: 49.8412,
+    lon: -119.3425,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Kelowna, British Columbia",
+    distanceAwayKm: 66,
+    lengthKm: 0.201,
+    turns: 0,
+    elevationGainM: 2,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 54 105 L 246 105",
+    startCoord: { x: 54, y: 105 },
+    endCoord: { x: 246, y: 105 },
+    highlightCorner: { x: 222, y: 105, name: "660ft Finish Trap" },
+    records: {
+      OVERALL: { holder: "D. Wiebe", vehicle: "Super Comp Dragster", time: "0:04.88", date: "Aug 2026" },
+      GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "0:07.14", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "K. Friesen", vehicle: "Suzuki Hayabusa", time: "0:05.42", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "60ft Reaction & Launch", holder: "D. Wiebe", metric: "1.12s 60ft", classTag: "DRG" },
+    ],
+  },
+  {
+    id: "greystokes-sled-stage",
+    name: "Greystokes Alpine Snowmobile Trail Network",
+    shortName: "Greystokes Sled",
+    facilityName: "Kelowna Snowmobile Club — Greystokes",
+    layoutName: "Three Chalets Alpine Loop",
+    direction: "UP",
+    lat: 49.9465,
+    lon: -118.9214,
     vehicleClasses: ["OTHER"],
     category: "SNOW_STAGE_HILLCLIMB",
     categoryLabel: "Snow Stage / Hillclimb",
-    location: "Kootenay Pass, British Columbia",
-    distanceAwayKm: 142,
-    lengthKm: 28.4,
-    turns: 44,
-    elevationGainM: 520,
+    location: "Kelowna / Monashee, British Columbia",
+    distanceAwayKm: 78,
+    lengthKm: 24.5,
+    turns: 36,
+    elevationGainM: 490,
     isLinearStage: true,
     isCustomPrivate: false,
     svgPath:
       "M 24 156 C 62 150, 82 122, 118 118 C 154 114, 168 76, 206 72 C 238 68, 250 40, 276 28",
     startCoord: { x: 24, y: 156 },
     endCoord: { x: 276, y: 28 },
-    highlightCorner: { x: 206, y: 72, name: "Alpine Ridge Traverse" },
+    highlightCorner: { x: 206, y: 72, name: "Loch Katrine Chalet Climb" },
     records: {
-      OVERALL: { holder: "T. Aklestad", vehicle: "Polaris Indy VR1 850", time: "16:42.10", date: "Feb 2026" },
-      GT: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Snow XC", time: "—", date: "—" },
+      OVERALL: { holder: "T. Aklestad", vehicle: "Ski-Doo Summit X 850", time: "18:14.20", date: "Feb 2026" },
+      GT: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Snow Only", time: "—", date: "—" },
     },
     cornerCrowns: [
-      { corner: "Timberline Creek Crossing", holder: "T. Aklestad", metric: "134 km/h", classTag: "SNO" },
+      { corner: "High Meadows Climb", holder: "T. Aklestad", metric: "126 km/h", classTag: "SNO" },
     ],
   },
   {
-    id: "utv-desert-stage",
-    name: "Okanagan Alkali Flats Stage",
-    shortName: "Alkali Flats Stage",
+    id: "pacific-forest-rally",
+    name: "Pacific Forest Rally — Helmer / Spike Stage",
+    shortName: "Pacific Forest Stage",
+    facilityName: "Merritt / Nicola Valley Forestry Stages",
+    layoutName: "CRC Championship Gravel Stage",
+    direction: "POINT_TO_POINT",
+    lat: 50.1112,
+    lon: -120.7864,
     vehicleClasses: ["4_WHEEL", "2_WHEEL"],
     category: "STAGE_HILLCLIMB",
     categoryLabel: "Stage / Hillclimb",
-    location: "Osoyoos, British Columbia",
-    distanceAwayKm: 56,
-    lengthKm: 19.8,
-    turns: 27,
-    elevationGainM: 185,
+    location: "Merritt, British Columbia",
+    distanceAwayKm: 96,
+    lengthKm: 16.4,
+    turns: 48,
+    elevationGainM: 340,
     isLinearStage: true,
     isCustomPrivate: false,
     svgPath:
-      "M 28 148 C 68 164, 98 118, 138 124 C 178 130, 194 74, 232 68 C 254 64, 266 44, 276 34",
-    startCoord: { x: 28, y: 148 },
-    endCoord: { x: 276, y: 34 },
-    highlightCorner: { x: 194, y: 74, name: "Sagebrush Whoops Section" },
+      "M 26 160 C 52 132, 84 148, 96 118 C 108 88, 72 78, 114 62 C 156 46, 172 96, 204 82 C 236 68, 228 34, 272 26",
+    startCoord: { x: 26, y: 160 },
+    endCoord: { x: 272, y: 26 },
+    highlightCorner: { x: 114, y: 62, name: "Helmer Lake Fast Crest" },
     records: {
-      OVERALL: { holder: "C. Guthrie", vehicle: "Polaris RZR Pro R Factory", time: "12:08.55", date: "Oct 2026" },
-      GT: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
-      OPEN_WHEEL: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
-      PROTOTYPE: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
-      MOTO: { holder: "—", vehicle: "Off-Road / UTV", time: "—", date: "—" },
+      OVERALL: { holder: "B. Semenuk", vehicle: "Subaru WRX ARA25L", time: "8:42.15", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Rally Stage", time: "—", date: "—" },
+      MOTO: { holder: "C. Birch", vehicle: "KTM 500 EXC-F", time: "9:18.40", date: "Sep 2026" },
     },
     cornerCrowns: [
-      { corner: "Dry Wash Flat-Out Run", holder: "C. Guthrie", metric: "152 km/h", classTag: "UTV" },
+      { corner: "Spike Lake Hairpin", holder: "B. Semenuk", metric: "108 km/h", classTag: "RLY" },
+    ],
+  },
+  {
+    id: "whispering-pines-mx",
+    name: "Whispering Pines Motorsports Compound (GKMA)",
+    shortName: "Whispering Pines MX",
+    facilityName: "Greater Kamloops Motorcycle Association",
+    layoutName: "National Sand & Supercross Track",
+    direction: "CW",
+    lat: 50.9248,
+    lon: -120.2814,
+    vehicleClasses: ["2_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
+    location: "Kamloops, British Columbia",
+    distanceAwayKm: 178,
+    lengthKm: 1.9,
+    turns: 16,
+    elevationGainM: 28,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 42 138 C 28 104, 54 62, 98 58 L 166 52 C 204 48, 224 78, 198 96 L 162 114 C 144 124, 158 148, 188 148 L 236 148 C 262 148, 260 174, 226 174 L 68 172 C 46 172, 48 152, 42 138 Z",
+    startCoord: { x: 98, y: 58 },
+    highlightCorner: { x: 198, y: 96, name: "Big Kahuna Sand Whoops" },
+    records: {
+      OVERALL: { holder: "D. Wright", vehicle: "Honda CRF450R", time: "1:51.34", date: "Jul 2026" },
+      GT: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      MOTO: { holder: "D. Wright", vehicle: "Honda CRF450R", time: "1:51.34", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Finish Line Triple", holder: "D. Wright", metric: "72 km/h", classTag: "MX" },
+    ],
+  },
+  {
+    id: "ashcroft-drag-strip",
+    name: "Nl'akapxm Eagle Motorplex (1/4-Mile Drag Strip)",
+    shortName: "Eagle Motorplex",
+    facilityName: "Nl'akapxm Eagle Motorplex",
+    layoutName: "1/4-Mile NHRA Drag Strip",
+    direction: "STRAIGHT",
+    lat: 50.7285,
+    lon: -121.3182,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Cache Creek / Ashcroft, British Columbia",
+    distanceAwayKm: 185,
+    lengthKm: 0.402,
+    turns: 0,
+    elevationGainM: 1,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 36 105 L 264 105",
+    startCoord: { x: 36, y: 105 },
+    endCoord: { x: 264, y: 105 },
+    highlightCorner: { x: 230, y: 105, name: "1320ft Speed Trap" },
+    records: {
+      OVERALL: { holder: "M. Kosty", vehicle: "Twin-Turbo Pro Mod", time: "0:06.12", date: "Jul 2026" },
+      GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "0:11.18", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "K. Friesen", vehicle: "Turbo Hayabusa", time: "0:07.89", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "60ft Launch Time", holder: "Alex Rivera", metric: "1.64s 60ft", classTag: "DRG" },
+    ],
+  },
+  {
+    id: "popkum-motor-park",
+    name: "Popkum Motor Park (MX & Endurocross)",
+    shortName: "Popkum Motor Park",
+    facilityName: "Popkum Motor Park",
+    layoutName: "Main MX & Endurocross Complex",
+    direction: "CW",
+    lat: 49.1842,
+    lon: -121.7685,
+    vehicleClasses: ["2_WHEEL", "4_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
+    location: "Rosedale / Chilliwack, British Columbia",
+    distanceAwayKm: 225,
+    lengthKm: 1.85,
+    turns: 15,
+    elevationGainM: 22,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 56 138 C 36 112, 48 68, 86 58 C 122 48, 134 86, 166 82 C 198 78, 212 44, 244 64 C 268 80, 256 136, 214 148 C 164 162, 82 168, 56 138 Z",
+    startCoord: { x: 92, y: 58 },
+    highlightCorner: { x: 238, y: 66, name: "Endurocross Rock Garden" },
+    records: {
+      OVERALL: { holder: "T. Hart", vehicle: "KTM 300 XC-W", time: "1:46.50", date: "Oct 2026" },
+      GT: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      MOTO: { holder: "T. Hart", vehicle: "KTM 300 XC-W", time: "1:46.50", date: "Oct 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Split-Lane Tabletop", holder: "T. Hart", metric: "66 km/h", classTag: "MX" },
+    ],
+  },
+  {
+    id: "greg-moore-raceway",
+    name: "Greg Moore Raceway (West Coast Kart Club)",
+    shortName: "Greg Moore Karting",
+    facilityName: "Greg Moore Raceway",
+    layoutName: "CIK-FIA 1.22 km Championship Circuit",
+    direction: "CW",
+    lat: 49.1725,
+    lon: -121.9781,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_OUTDOOR",
+    categoryLabel: "Outdoor Karting",
+    location: "Chilliwack, British Columbia",
+    distanceAwayKm: 242,
+    lengthKm: 1.224,
+    turns: 12,
+    elevationGainM: 4,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Greg Moore Raceway satellite GPS: long straight on South, sweeping wide Turn 1-2 hairpin on West, technical infield double-apex on East
+    svgPath:
+      "M 46 150 L 246 150 C 264 150, 266 124, 248 116 L 204 98 C 188 92, 196 72, 214 66 C 232 60, 224 42, 200 44 L 84 52 C 48 54, 34 86, 38 126 C 40 142, 42 150, 46 150 Z",
+    startCoord: { x: 144, y: 150 },
+    highlightCorner: { x: 204, y: 98, name: "Turn 5 Double-Apex" },
+    records: {
+      OVERALL: { holder: "B. Arthur", vehicle: "KZ2 Shifter Kart", time: "0:47.65", date: "Sep 2026" },
+      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "B. Arthur", vehicle: "KZ2 Shifter Kart", time: "0:47.65", date: "Sep 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Back Straight Chicane", holder: "B. Arthur", metric: "116 km/h", classTag: "KART" },
+    ],
+  },
+  {
+    id: "agassiz-speedway",
+    name: "Agassiz Speedway (1/4-Mile Paved Oval)",
+    shortName: "Agassiz Speedway",
+    facilityName: "Agassiz Speedway",
+    layoutName: "1/4-Mile Paved Oval",
+    direction: "CCW",
+    lat: 49.2368,
+    lon: -121.7892,
+    vehicleClasses: ["4_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Agassiz, British Columbia",
+    distanceAwayKm: 246,
+    lengthKm: 0.4,
+    turns: 4,
+    elevationGainM: 2,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 84 62 L 216 62 C 258 62, 258 148, 216 148 L 84 148 C 42 148, 42 62, 84 62 Z",
+    startCoord: { x: 150, y: 148 },
+    highlightCorner: { x: 246, y: 105, name: "Turn 1-2 Sweeper" },
+    records: {
+      OVERALL: { holder: "T. Berrow", vehicle: "Late Model", time: "0:13.95", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Front Straight Entry", holder: "T. Berrow", metric: "144 km/h", classTag: "OVL" },
+    ],
+  },
+  {
+    id: "mission-raceway-road",
+    name: "Mission Raceway Park — 1.2-Mile Road Course",
+    shortName: "Mission Road Course",
+    facilityName: "Mission Raceway Park",
+    layoutName: "9-Turn River's Edge Road Course",
+    direction: "CCW",
+    lat: 49.1264,
+    lon: -122.3218,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Mission, British Columbia",
+    distanceAwayKm: 274,
+    lengthKm: 1.93,
+    turns: 9,
+    elevationGainM: 8,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Mission Raceway Park satellite GPS: long straight along North (drag strip), Turn 1 hairpin on West, technical infield twists along Fraser River dike on South
+    svgPath:
+      "M 42 58 L 248 58 C 264 58, 266 78, 250 86 L 194 108 C 176 114, 182 136, 202 140 L 224 146 C 236 150, 230 166, 212 166 L 122 162 C 104 160, 108 140, 124 134 L 140 126 C 152 120, 146 102, 128 104 L 54 112 C 36 114, 28 58, 42 58 Z",
+    startCoord: { x: 146, y: 58 },
+    highlightCorner: { x: 194, y: 108, name: "Turn 3 River Hairpin" },
+    records: {
+      OVERALL: { holder: "G. Klutt", vehicle: "Radical SR3 XX", time: "1:06.84", date: "Sep 2026" },
+      GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "1:10.42", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "M. Benham", vehicle: "Formula Continental", time: "1:07.12", date: "Jul 2026" },
+      PROTOTYPE: { holder: "G. Klutt", vehicle: "Radical SR3 XX", time: "1:06.84", date: "Sep 2026" },
+      MOTO: { holder: "J. Szoke", vehicle: "Kawasaki ZX-10RR", time: "1:08.95", date: "Aug 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 1 Braking Zone", holder: "G. Klutt", metric: "212 km/h", classTag: "PR" },
+    ],
+  },
+  {
+    id: "mission-raceway-drag",
+    name: "Mission Raceway Park — 1/4-Mile NHRA Drag Strip",
+    shortName: "Mission Drag Strip",
+    facilityName: "Mission Raceway Park",
+    layoutName: "1/4-Mile Sea-Level NHRA Strip",
+    direction: "STRAIGHT",
+    lat: 49.1268,
+    lon: -122.3235,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Mission, British Columbia",
+    distanceAwayKm: 274,
+    lengthKm: 0.402,
+    turns: 0,
+    elevationGainM: 0,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 36 105 L 264 105",
+    startCoord: { x: 36, y: 105 },
+    endCoord: { x: 264, y: 105 },
+    highlightCorner: { x: 230, y: 105, name: "1320ft Sea-Level Trap" },
+    records: {
+      OVERALL: { holder: "S. Cowie", vehicle: "Top Alcohol Dragster", time: "0:05.18", date: "Jul 2026" },
+      GT: { holder: "Alex Rivera", vehicle: "2024 Porsche 992 GT3", time: "0:10.94", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "J. Turner", vehicle: "Top Fuel Harley", time: "0:06.34", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Top Speed Trap", holder: "S. Cowie", metric: "448 km/h", classTag: "DRG" },
+    ],
+  },
+  {
+    id: "speeders-richmond",
+    name: "SPEEDERS Indoor ProKarts Richmond",
+    shortName: "SPEEDERS Richmond",
+    facilityName: "SPEEDERS Richmond",
+    layoutName: "Multi-Class Indoor Electric Circuit",
+    direction: "CW",
+    lat: 49.1904,
+    lon: -123.0748,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_INDOOR",
+    categoryLabel: "Indoor Karting",
+    location: "Richmond, British Columbia",
+    distanceAwayKm: 326,
+    lengthKm: 0.38,
+    turns: 12,
+    elevationGainM: 0,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 52 134 L 138 134 C 154 134, 154 112, 138 112 L 94 112 C 74 112, 74 84, 94 84 L 214 84 C 234 84, 234 112, 214 112 L 184 112 C 168 112, 168 156, 192 156 L 238 156 C 254 156, 254 174, 234 174 L 58 174 C 38 174, 38 134, 52 134 Z",
+    startCoord: { x: 96, y: 134 },
+    highlightCorner: { x: 94, y: 84, name: "South Switchback" },
+    records: {
+      OVERALL: { holder: "K. Tanaka", vehicle: "Pro Electric Kart", time: "0:26.40", date: "Nov 2026" },
+      GT: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Main Straight Apex", holder: "K. Tanaka", metric: "62 km/h", classTag: "IKART" },
+    ],
+  },
+  {
+    id: "vancouver-island-circuit",
+    name: "Vancouver Island Motorsport Circuit (VIMC)",
+    shortName: "VIMC Cowichan",
+    facilityName: "Vancouver Island Motorsport Circuit",
+    layoutName: "2.3 km Full 19-Turn Technical Circuit",
+    direction: "CCW",
+    lat: 48.7988,
+    lon: -123.7734,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Cowichan Valley, British Columbia",
+    distanceAwayKm: 392,
+    lengthKm: 2.3,
+    turns: 19,
+    elevationGainM: 46,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True VIMC satellite GPS: diagonal NW-to-SE hillside kidney with twin switchback loops & southern hairpin bowl
+    svgPath:
+      "M 46 134 C 32 106, 48 64, 80 60 L 154 50 C 174 48, 178 74, 160 82 L 128 94 C 114 100, 120 118, 138 114 L 214 94 C 238 88, 258 110, 248 134 C 238 158, 198 164, 172 152 L 146 140 C 132 134, 118 146, 102 156 C 78 170, 56 154, 46 134 Z",
+    startCoord: { x: 114, y: 56 },
+    highlightCorner: { x: 248, y: 134, name: "Turn 11 Elevation Drop" },
+    records: {
+      OVERALL: { holder: "S. Hargrove", vehicle: "Porsche 911 GT3 R", time: "1:08.12", date: "Sep 2026" },
+      GT: { holder: "S. Hargrove", vehicle: "Porsche 911 GT3 R", time: "1:08.12", date: "Sep 2026" },
+      OPEN_WHEEL: { holder: "R. Wickens", vehicle: "Formula 3", time: "1:06.45", date: "Jul 2026" },
+      PROTOTYPE: { holder: "C. Bell", vehicle: "Radical SR10", time: "1:07.88", date: "Aug 2026" },
+      MOTO: { holder: "D. Brooks", vehicle: "Ducati Panigale V4S", time: "1:12.40", date: "Aug 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 11 Elevation Crest", holder: "S. Hargrove", metric: "1.45g Lateral", classTag: "GT" },
+    ],
+  },
+  {
+    id: "wastelands-mx-nanaimo",
+    name: "Wastelands Motocross Park",
+    shortName: "Wastelands MX",
+    facilityName: "Nanaimo Motocross Association",
+    layoutName: "Vancouver Island National MX Track",
+    direction: "CW",
+    lat: 49.1462,
+    lon: -124.0285,
+    vehicleClasses: ["2_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
+    location: "Nanaimo, British Columbia",
+    distanceAwayKm: 408,
+    lengthKm: 1.8,
+    turns: 15,
+    elevationGainM: 32,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 46 136 C 32 106, 52 64, 92 58 C 128 52, 138 88, 172 82 C 206 76, 218 46, 248 66 C 272 82, 258 138, 216 150 C 166 164, 76 168, 46 136 Z",
+    startCoord: { x: 92, y: 58 },
+    highlightCorner: { x: 242, y: 68, name: "Island Valley Step-Up" },
+    records: {
+      OVERALL: { holder: "R. Lockhart", vehicle: "Kawasaki KX450", time: "1:48.90", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      MOTO: { holder: "R. Lockhart", vehicle: "Kawasaki KX450", time: "1:48.90", date: "Aug 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Finish Table-Top", holder: "R. Lockhart", metric: "68 km/h", classTag: "MX" },
+    ],
+  },
+  {
+    id: "wildrose-mx-calgary",
+    name: "Wild Rose Motocross Park (Calgary)",
+    shortName: "Wild Rose MX",
+    facilityName: "Wild Rose Motocross Association",
+    layoutName: "Pro National Outdoor MX Track",
+    direction: "CW",
+    lat: 51.007,
+    lon: -114.0448,
+    vehicleClasses: ["2_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
+    location: "Calgary, Alberta",
+    distanceAwayKm: 442,
+    lengthKm: 2.05,
+    turns: 17,
+    elevationGainM: 40,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 42 138 C 28 104, 54 62, 98 58 L 166 52 C 204 48, 224 78, 198 96 L 162 114 C 144 124, 158 148, 188 148 L 236 148 C 262 148, 260 174, 226 174 L 68 172 C 46 172, 48 152, 42 138 Z",
+    startCoord: { x: 98, y: 58 },
+    highlightCorner: { x: 198, y: 96, name: "Bow Valley Hill Double" },
+    records: {
+      OVERALL: { holder: "D. Wright", vehicle: "Honda CRF450R", time: "1:54.12", date: "Jun 2026" },
+      GT: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Moto Only", time: "—", date: "—" },
+      MOTO: { holder: "D. Wright", vehicle: "Honda CRF450R", time: "1:54.12", date: "Jun 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Triple Crown Uphill", holder: "D. Wright", metric: "76 km/h", classTag: "MX" },
+    ],
+  },
+  {
+    id: "speeders-calgary",
+    name: "SPEEDERS Indoor ProKarts Calgary Chinook",
+    shortName: "SPEEDERS Calgary",
+    facilityName: "SPEEDERS Calgary Chinook",
+    layoutName: "Multi-Level Indoor Electric Track",
+    direction: "CW",
+    lat: 51.0014,
+    lon: -114.0618,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_INDOOR",
+    categoryLabel: "Indoor Karting",
+    location: "Calgary, Alberta",
+    distanceAwayKm: 444,
+    lengthKm: 0.42,
+    turns: 13,
+    elevationGainM: 4,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 52 134 L 138 134 C 154 134, 154 112, 138 112 L 94 112 C 74 112, 74 84, 94 84 L 214 84 C 234 84, 234 112, 214 112 L 184 112 C 168 112, 168 156, 192 156 L 238 156 C 254 156, 254 174, 234 174 L 58 174 C 38 174, 38 134, 52 134 Z",
+    startCoord: { x: 96, y: 134 },
+    highlightCorner: { x: 94, y: 84, name: "Overpass Downhill Hairpin" },
+    records: {
+      OVERALL: { holder: "M. Vance", vehicle: "Pro Electric Kart", time: "0:27.15", date: "Nov 2026" },
+      GT: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Ramp Descent", holder: "M. Vance", metric: "60 km/h", classTag: "IKART" },
+    ],
+  },
+  {
+    id: "rocky-mountain-motorsports",
+    name: "Rocky Mountain Motorsports (RMM Carstairs)",
+    shortName: "Rocky Mtn Circuit",
+    facilityName: "Rocky Mountain Motorsports",
+    layoutName: "3.5 km Hermann Tilke FIA Grade 2 Circuit",
+    direction: "CW",
+    lat: 51.5613,
+    lon: -114.0089,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Carstairs, Alberta",
+    distanceAwayKm: 468,
+    lengthKm: 3.5,
+    turns: 16,
+    elevationGainM: 36,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True RMM Carstairs satellite GPS: long straight along East (right), uphill Turn 1-4 S-complex on North, wide NW parabola, technical southern infield loop
+    svgPath:
+      "M 238 152 L 238 52 C 238 36, 214 34, 202 46 L 176 72 C 164 84, 146 76, 138 62 C 128 44, 102 42, 86 54 L 54 78 C 38 90, 44 114, 64 116 L 114 120 C 132 122, 134 140, 118 148 L 86 160 C 70 166, 78 178, 98 176 L 222 166 C 234 164, 238 160, 238 152 Z",
+    startCoord: { x: 238, y: 104 },
+    highlightCorner: { x: 86, y: 54, name: "Turn 8 Blind Crest" },
+    records: {
+      OVERALL: { holder: "R. Fellows", vehicle: "Ligier JS P320", time: "1:18.90", date: "Aug 2026" },
+      GT: { holder: "D. MacNeil", vehicle: "Ferrari 296 GT3", time: "1:22.45", date: "Sep 2026" },
+      OPEN_WHEEL: { holder: "P. Tracy", vehicle: "Formula Atlantic", time: "1:19.80", date: "Jul 2026" },
+      PROTOTYPE: { holder: "R. Fellows", vehicle: "Ligier JS P320", time: "1:18.90", date: "Aug 2026" },
+      MOTO: { holder: "B. Young", vehicle: "BMW M1000RR", time: "1:24.10", date: "Aug 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Main Straight Speed Trap", holder: "D. MacNeil", metric: "264 km/h", classTag: "GT" },
+    ],
+  },
+  {
+    id: "strathmore-motorsports-park",
+    name: "Strathmore Motorsports Park (Calgary Kart Racing Club)",
+    shortName: "Strathmore Karting",
+    facilityName: "Strathmore Motorsports Park",
+    layoutName: "1.2 km CKRC Championship Circuit",
+    direction: "CW",
+    lat: 51.0315,
+    lon: -113.4312,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_OUTDOOR",
+    categoryLabel: "Outdoor Karting",
+    location: "Strathmore, Alberta",
+    distanceAwayKm: 492,
+    lengthKm: 1.2,
+    turns: 14,
+    elevationGainM: 5,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Strathmore CKRC karting layout: long western straight, northern sweeper, eastern infield double-hairpins
+    svgPath:
+      "M 56 148 L 56 60 C 56 44, 76 40, 90 48 L 146 74 C 162 82, 178 68, 174 54 C 170 40, 192 38, 204 48 L 248 88 C 262 100, 256 124, 238 126 L 182 128 C 164 128, 164 148, 182 150 L 228 154 C 244 156, 240 170, 218 170 L 72 168 C 60 168, 56 160, 56 148 Z",
+    startCoord: { x: 56, y: 106 },
+    highlightCorner: { x: 182, y: 128, name: "Prairie Hairpin" },
+    records: {
+      OVERALL: { holder: "J. Kellar", vehicle: "Rotax DD2 Shifter", time: "0:48.55", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "J. Kellar", vehicle: "Rotax DD2 Shifter", time: "0:48.55", date: "Aug 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Final Sweeper", holder: "J. Kellar", metric: "109 km/h", classTag: "KART" },
+    ],
+  },
+  {
+    id: "pgara-speedway",
+    name: "PGARA Speedway & Northland Motorsport Park",
+    shortName: "PGARA Prince George",
+    facilityName: "Prince George Motorsports Complex",
+    layoutName: "3/8-Mile Paved Oval & 1/4-Mile Strip",
+    direction: "CCW",
+    lat: 53.8312,
+    lon: -122.7425,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Prince George, British Columbia",
+    distanceAwayKm: 542,
+    lengthKm: 0.6,
+    turns: 4,
+    elevationGainM: 4,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 84 62 L 216 62 C 258 62, 258 148, 216 148 L 84 148 C 42 148, 42 62, 84 62 Z",
+    startCoord: { x: 150, y: 148 },
+    highlightCorner: { x: 246, y: 105, name: "Turn 3-4 Bank" },
+    records: {
+      OVERALL: { holder: "B. Barby", vehicle: "Super Late Model", time: "0:15.10", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Oval Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Backstretch Trap", holder: "B. Barby", metric: "158 km/h", classTag: "OVL" },
+    ],
+  },
+  {
+    id: "dinosaur-downs-drumheller",
+    name: "Dinosaur Downs Speedway (3/8-Mile Clay Oval)",
+    shortName: "Dinosaur Downs",
+    facilityName: "Dinosaur Downs Speedway",
+    layoutName: "3/8-Mile Badlands Clay Oval",
+    direction: "CCW",
+    lat: 51.4582,
+    lon: -112.7485,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "OFFROAD_COURSE",
+    categoryLabel: "Off-Road Closed Course",
+    location: "Drumheller, Alberta",
+    distanceAwayKm: 548,
+    lengthKm: 0.6,
+    turns: 4,
+    elevationGainM: 2,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 84 62 L 216 62 C 258 62, 258 148, 216 148 L 84 148 C 42 148, 42 62, 84 62 Z",
+    startCoord: { x: 150, y: 148 },
+    highlightCorner: { x: 246, y: 105, name: "Turn 4 Clay Cushion" },
+    records: {
+      OVERALL: { holder: "K. McDonald", vehicle: "IMCA Modified", time: "0:15.42", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "K. McDonald", vehicle: "IMCA Modified", time: "0:15.42", date: "Aug 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Off-Road Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Turn 2 Cushion", holder: "K. McDonald", metric: "142 km/h", classTag: "DOVL" },
+    ],
+  },
+  {
+    id: "strawberry-creek-raceway",
+    name: "Strawberry Creek Raceway (4.0 km Road Course)",
+    shortName: "Strawberry Creek",
+    facilityName: "Strawberry Creek Raceway",
+    layoutName: "4.0 km 22-Corner Technical Circuit",
+    direction: "CW",
+    lat: 53.3376,
+    lon: -114.1602,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Thorsby / Warburg, Alberta",
+    distanceAwayKm: 622,
+    lengthKm: 4.0,
+    turns: 22,
+    elevationGainM: 28,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Strawberry Creek Raceway satellite GPS: long straight along South, winding canyon-creek hairpins & double-carousel along North
+    svgPath:
+      "M 46 154 L 242 154 C 260 154, 264 132, 248 122 L 212 102 C 196 94, 206 72, 224 66 C 242 60, 234 40, 212 42 L 164 48 C 146 50, 148 72, 132 76 C 116 80, 114 56, 96 54 L 62 52 C 42 50, 36 74, 52 86 L 84 106 C 98 116, 86 134, 68 130 L 50 126 C 36 122, 34 154, 46 154 Z",
+    startCoord: { x: 144, y: 154 },
+    highlightCorner: { x: 224, y: 66, name: "Turn 14 Carousel" },
+    records: {
+      OVERALL: { holder: "A. Cook", vehicle: "Radical SR3", time: "1:44.60", date: "Aug 2026" },
+      GT: { holder: "M. Kowalski", vehicle: "Porsche 992 GT3", time: "1:49.12", date: "Sep 2026" },
+      OPEN_WHEEL: { holder: "A. Cook", vehicle: "Formula 1000", time: "1:43.80", date: "Jul 2026" },
+      PROTOTYPE: { holder: "A. Cook", vehicle: "Radical SR3", time: "1:44.60", date: "Aug 2026" },
+      MOTO: { holder: "J. Toth", vehicle: "Yamaha YZF-R1", time: "1:51.05", date: "Aug 2026" },
+    },
+    cornerCrowns: [
+      { corner: "22-Corner Flow Sector", holder: "M. Kowalski", metric: "218 km/h", classTag: "GT" },
+    ],
+  },
+  {
+    id: "warburg-kart-track",
+    name: "Warburg Kart Track (Rotax Mojo Raceway)",
+    shortName: "Warburg Karting",
+    facilityName: "Edmonton & District Kart Racing Association",
+    layoutName: "1.1 km EDKRA Championship Circuit",
+    direction: "CW",
+    lat: 53.1785,
+    lon: -114.3248,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_OUTDOOR",
+    categoryLabel: "Outdoor Karting",
+    location: "Warburg, Alberta",
+    distanceAwayKm: 625,
+    lengthKm: 1.1,
+    turns: 13,
+    elevationGainM: 6,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True EDKRA Warburg Kart Track satellite GPS: long straight on South, sweeping wide Turn 1, infield switchback hairpins
+    svgPath:
+      "M 46 152 L 236 152 C 256 152, 260 128, 242 120 L 184 102 C 166 96, 174 74, 194 70 L 228 62 C 244 58, 238 40, 218 42 L 74 52 C 48 54, 42 82, 62 96 L 106 118 C 122 126, 112 142, 92 138 L 58 132 C 42 128, 38 152, 46 152 Z",
+    startCoord: { x: 142, y: 152 },
+    highlightCorner: { x: 184, y: 102, name: "EDKRA Hairpin" },
+    records: {
+      OVERALL: { holder: "A. Cook", vehicle: "Rotax DD2 Shifter", time: "0:46.80", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "A. Cook", vehicle: "Rotax DD2 Shifter", time: "0:46.80", date: "Aug 2026" },
+      PROTOTYPE: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Main Straight Entry", holder: "A. Cook", metric: "112 km/h", classTag: "KART" },
+    ],
+  },
+  {
+    id: "rad-torque-road-course",
+    name: "RAD Torque Raceway — 2.7 km Road Course",
+    shortName: "RAD Torque Road",
+    facilityName: "RAD Torque Raceway (Edmonton)",
+    layoutName: "2.7 km 14-Turn FIA Road Course",
+    direction: "CCW",
+    lat: 53.3339,
+    lon: -113.5985,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Nisku / Edmonton, Alberta",
+    distanceAwayKm: 648,
+    lengthKm: 2.7,
+    turns: 14,
+    elevationGainM: 12,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True RAD Torque Raceway satellite GPS: full 1/4-mile drag strip straight on South, tight Turn 1 on East, technical northern infield S-bends
+    svgPath:
+      "M 42 154 L 254 154 C 268 154, 270 132, 254 124 L 206 104 C 190 96, 200 76, 218 70 C 234 64, 226 44, 204 46 L 118 50 C 92 52, 86 76, 106 88 L 142 108 C 156 116, 146 132, 128 128 L 68 114 C 44 108, 30 154, 42 154 Z",
+    startCoord: { x: 148, y: 154 },
+    highlightCorner: { x: 254, y: 136, name: "Turn 1 Drag-Strip Transition" },
+    records: {
+      OVERALL: { holder: "A. Cook", vehicle: "Formula 1000", time: "1:13.45", date: "Aug 2026" },
+      GT: { holder: "S. Hargrove", vehicle: "Porsche 911 GT3 Cup", time: "1:16.92", date: "Jul 2026" },
+      OPEN_WHEEL: { holder: "A. Cook", vehicle: "Formula 1000", time: "1:13.45", date: "Aug 2026" },
+      PROTOTYPE: { holder: "R. Miller", vehicle: "Radical SR8", time: "1:14.20", date: "Jul 2026" },
+      MOTO: { holder: "B. Young", vehicle: "BMW M1000RR", time: "1:18.04", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Front Straight Trap", holder: "S. Hargrove", metric: "248 km/h", classTag: "GT" },
+    ],
+  },
+  {
+    id: "rad-torque-drag-strip",
+    name: "RAD Torque Raceway — 1/4-Mile NHRA Drag Strip",
+    shortName: "RAD Torque Drag",
+    facilityName: "RAD Torque Raceway (Edmonton)",
+    layoutName: "1/4-Mile NHRA Championship Strip",
+    direction: "STRAIGHT",
+    lat: 53.3342,
+    lon: -113.6001,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Nisku / Edmonton, Alberta",
+    distanceAwayKm: 648,
+    lengthKm: 0.402,
+    turns: 0,
+    elevationGainM: 0,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 36 105 L 264 105",
+    startCoord: { x: 36, y: 105 },
+    endCoord: { x: 264, y: 105 },
+    highlightCorner: { x: 230, y: 105, name: "Rocky Mountain Nationals Trap" },
+    records: {
+      OVERALL: { holder: "B. Force", vehicle: "NHRA Nitro Funny Car", time: "0:03.88", date: "Jul 2026" },
+      GT: { holder: "K. Peters", vehicle: "Twin-Turbo Huracan", time: "0:08.42", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "D. Vancleave", vehicle: "Pro Stock Motorcycle", time: "0:06.84", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "1000ft Nitro Trap", holder: "B. Force", metric: "534 km/h", classTag: "DRG" },
+    ],
+  },
+  {
+    id: "speeders-edmonton",
+    name: "SPEEDERS Indoor ProKarts Edmonton",
+    shortName: "SPEEDERS Edmonton",
+    facilityName: "SPEEDERS Edmonton",
+    layoutName: "Multi-Level Indoor Electric Circuit",
+    direction: "CW",
+    lat: 53.5842,
+    lon: -113.6152,
+    vehicleClasses: ["4_WHEEL"],
+    category: "KART_INDOOR",
+    categoryLabel: "Indoor Karting",
+    location: "Edmonton, Alberta",
+    distanceAwayKm: 668,
+    lengthKm: 0.41,
+    turns: 12,
+    elevationGainM: 4,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    svgPath:
+      "M 52 134 L 138 134 C 154 134, 154 112, 138 112 L 94 112 C 74 112, 74 84, 94 84 L 214 84 C 234 84, 234 112, 214 112 L 184 112 C 168 112, 168 156, 192 156 L 238 156 C 254 156, 254 174, 234 174 L 58 174 C 38 174, 38 134, 52 134 Z",
+    startCoord: { x: 96, y: 134 },
+    highlightCorner: { x: 94, y: 84, name: "Upper Deck Hairpin" },
+    records: {
+      OVERALL: { holder: "L. Tremblay", vehicle: "Pro Electric Kart", time: "0:26.90", date: "Nov 2026" },
+      GT: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Indoor Kart Only", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Main Straight", holder: "L. Tremblay", metric: "61 km/h", classTag: "IKART" },
+    ],
+  },
+  {
+    id: "stratotech-park-raceway",
+    name: "Stratotech Park Raceway (1.8 km Circuit)",
+    shortName: "Stratotech Park",
+    facilityName: "Stratotech Park Raceway",
+    layoutName: "1.8 km Technical Road & Karting Circuit",
+    direction: "CW",
+    lat: 53.7294,
+    lon: -113.1852,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "PAVED_CLOSED_COURSE",
+    categoryLabel: "Paved Closed Course",
+    location: "Fort Saskatchewan / Sturgeon County, Alberta",
+    distanceAwayKm: 688,
+    lengthKm: 1.8,
+    turns: 11,
+    elevationGainM: 8,
+    isLinearStage: false,
+    isCustomPrivate: false,
+    // True Stratotech Park Raceway satellite GPS: western front straight, northern double-apex S-turns, wide sweeping eastern bowl
+    svgPath:
+      "M 56 152 L 56 54 C 56 40, 78 38, 88 50 L 114 82 C 124 94, 144 88, 150 72 L 160 50 C 166 38, 188 38, 196 52 L 244 122 C 256 138, 244 162, 222 162 L 72 162 C 60 162, 56 158, 56 152 Z",
+    startCoord: { x: 56, y: 104 },
+    highlightCorner: { x: 242, y: 136, name: "Turn 4 Carousel" },
+    records: {
+      OVERALL: { holder: "T. Bodnarchuk", vehicle: "Yamaha YZF-R6", time: "0:57.40", date: "Aug 2026" },
+      GT: { holder: "R. Miller", vehicle: "Mazda Miata Spec", time: "1:01.15", date: "Aug 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Club Circuit", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Club Circuit", time: "—", date: "—" },
+      MOTO: { holder: "T. Bodnarchuk", vehicle: "Yamaha YZF-R6", time: "0:57.40", date: "Aug 2026" },
+    },
+    cornerCrowns: [
+      { corner: "Back Straight Entry", holder: "T. Bodnarchuk", metric: "184 km/h", classTag: "MOTO" },
+    ],
+  },
+  {
+    id: "medicine-hat-drag-strip",
+    name: "Medicine Hat Drag Racing Association (MHDRA 1/4-Mile)",
+    shortName: "Medicine Hat Drag",
+    facilityName: "MHDRA Dragway",
+    layoutName: "1/4-Mile Paved Strip",
+    direction: "STRAIGHT",
+    lat: 50.0942,
+    lon: -110.7478,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Medicine Hat, Alberta",
+    distanceAwayKm: 698,
+    lengthKm: 0.402,
+    turns: 0,
+    elevationGainM: 1,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 36 105 L 264 105",
+    startCoord: { x: 36, y: 105 },
+    endCoord: { x: 264, y: 105 },
+    highlightCorner: { x: 230, y: 105, name: "1320ft Prairie Trap" },
+    records: {
+      OVERALL: { holder: "R. Steinley", vehicle: "Top Dragster", time: "0:06.45", date: "Jul 2026" },
+      GT: { holder: "J. Unrau", vehicle: "Chevrolet Corvette Z06", time: "0:10.62", date: "Jul 2026" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "M. Kuntz", vehicle: "Kawasaki ZX-14R", time: "0:08.55", date: "Jul 2026" },
+    },
+    cornerCrowns: [
+      { corner: "60ft Launch", holder: "R. Steinley", metric: "1.04s 60ft", classTag: "DRG" },
+    ],
+  },
+  {
+    id: "northern-lights-raceway",
+    name: "Northern Lights Raceway (1/4-Mile Drag Strip)",
+    shortName: "Northern Lights Drag",
+    facilityName: "Northern Lights Raceway",
+    layoutName: "1/4-Mile Peace Region Strip",
+    direction: "STRAIGHT",
+    lat: 56.2145,
+    lon: -120.8924,
+    vehicleClasses: ["4_WHEEL", "2_WHEEL"],
+    category: "DRAG_STRIP",
+    categoryLabel: "Drag Strip",
+    location: "Fort St. John, British Columbia",
+    distanceAwayKm: 765,
+    lengthKm: 0.402,
+    turns: 0,
+    elevationGainM: 1,
+    isLinearStage: true,
+    isCustomPrivate: false,
+    svgPath: "M 36 105 L 264 105",
+    startCoord: { x: 36, y: 105 },
+    endCoord: { x: 264, y: 105 },
+    highlightCorner: { x: 230, y: 105, name: "1320ft Finish Trap" },
+    records: {
+      OVERALL: { holder: "D. Fehr", vehicle: "Pro Street Camaro", time: "0:06.92", date: "Aug 2026" },
+      GT: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      OPEN_WHEEL: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      PROTOTYPE: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+      MOTO: { holder: "—", vehicle: "Drag Strip", time: "—", date: "—" },
+    },
+    cornerCrowns: [
+      { corner: "Finish Speed", holder: "D. Fehr", metric: "318 km/h", classTag: "DRG" },
     ],
   },
 ];
@@ -643,22 +1412,42 @@ const MACHINE_SUB_FILTERS = {
 };
 
 const TRACK_SPORT_MAP = {
-  "laguna-seca": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "okanagan-lake-pwc": ["SNOW_MARINE"],
+  "penticton-paved-oval": ["FOUR_WHEEL_ALL"],
+  "penticton-speedway-drift": ["FOUR_WHEEL_ALL"],
+  "apex-snocross-track": ["SNOW_MARINE"],
   "area-27": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
   "area-27-kartplex": ["FOUR_WHEEL_ALL"],
-  "knox-mountain": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
-  "naramata-mx": ["TWO_WHEEL_ALL"],
-  "kelowna-karting": ["FOUR_WHEEL_ALL"],
+  "bear-creek-mx": ["TWO_WHEEL_ALL"],
   "kelowna-indoor-karting": ["FOUR_WHEEL_ALL"],
-  "penticton-speedway-drift": ["FOUR_WHEEL_ALL"],
-  "penticton-paved-oval": ["FOUR_WHEEL_ALL"],
-  "merritt-dirt-oval": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "knox-mountain": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "thunder-mountain-kelowna": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "greystokes-sled-stage": ["SNOW_MARINE"],
+  "pacific-forest-rally": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "whispering-pines-mx": ["TWO_WHEEL_ALL"],
   "ashcroft-drag-strip": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
-  "kvr-rally-stage": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
-  "okanagan-lake-pwc": ["SNOW_MARINE"],
-  "apex-snocross-track": ["SNOW_MARINE"],
-  "iron-dog-xc-stage": ["SNOW_MARINE"],
-  "utv-desert-stage": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "popkum-motor-park": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "greg-moore-raceway": ["FOUR_WHEEL_ALL"],
+  "agassiz-speedway": ["FOUR_WHEEL_ALL"],
+  "mission-raceway-road": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "mission-raceway-drag": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "speeders-richmond": ["FOUR_WHEEL_ALL"],
+  "vancouver-island-circuit": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "wastelands-mx-nanaimo": ["TWO_WHEEL_ALL"],
+  "wildrose-mx-calgary": ["TWO_WHEEL_ALL"],
+  "speeders-calgary": ["FOUR_WHEEL_ALL"],
+  "rocky-mountain-motorsports": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "strathmore-motorsports-park": ["FOUR_WHEEL_ALL"],
+  "pgara-speedway": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "dinosaur-downs-drumheller": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "strawberry-creek-raceway": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "warburg-kart-track": ["FOUR_WHEEL_ALL"],
+  "rad-torque-road-course": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "rad-torque-drag-strip": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "speeders-edmonton": ["FOUR_WHEEL_ALL"],
+  "stratotech-park-raceway": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "medicine-hat-drag-strip": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
+  "northern-lights-raceway": ["FOUR_WHEEL_ALL", "TWO_WHEEL_ALL"],
 };
 
 const TRACK_CATEGORIES = [
@@ -666,13 +1455,12 @@ const TRACK_CATEGORIES = [
   { id: "OFFROAD_COURSE", label: "Off-Road Closed Course", vehicles: ["4_WHEEL", "2_WHEEL"] },
   { id: "STAGE_HILLCLIMB", label: "Stage / Hillclimb", vehicles: ["4_WHEEL", "2_WHEEL"] },
   { id: "DRAG_STRIP", label: "Drag Strip", vehicles: ["4_WHEEL", "2_WHEEL"] },
-  { id: "KART_OUTDOOR", label: "Outdoor Karting", vehicles: ["KARTING"] },
-  { id: "KART_INDOOR", label: "Indoor Karting", vehicles: ["KARTING"] },
+  { id: "KART_OUTDOOR", label: "Outdoor Karting", vehicles: ["4_WHEEL"] },
+  { id: "KART_INDOOR", label: "Indoor Karting", vehicles: ["4_WHEEL"] },
   { id: "SNOW_TRACK", label: "Snow Track", vehicles: ["OTHER"] },
   { id: "SNOW_STAGE_HILLCLIMB", label: "Snow Stage / Hillclimb", vehicles: ["OTHER"] },
   { id: "MARINE_CLOSED_COURSE", label: "Marine Closed Course", vehicles: ["OTHER"] },
   { id: "MARINE_OFFSHORE", label: "Offshore", vehicles: ["OTHER"] },
-  { id: "OTHER_MISC", label: "Other", vehicles: ["OTHER"] },
 ];
 
 const INITIAL_ACTIVITIES = [
@@ -944,6 +1732,30 @@ function ProminentGpsMap({
   badgeLabel,
 }) {
   const safeTrack = track || INITIAL_TRACKS[0];
+  const hasCoords =
+    typeof safeTrack.lat === "number" && typeof safeTrack.lon === "number";
+
+  const latDelta = safeTrack.isLinearStage
+    ? 0.018
+    : safeTrack.lengthKm > 3.0
+    ? 0.0085
+    : 0.0055;
+  const lonDelta = latDelta * 1.48;
+
+  const osmEmbedUrl = hasCoords
+    ? `https://www.openstreetmap.org/export/embed.html?bbox=${(
+        safeTrack.lon - lonDelta
+      ).toFixed(5)},${(safeTrack.lat - latDelta).toFixed(5)},${(
+        safeTrack.lon + lonDelta
+      ).toFixed(5)},${(safeTrack.lat + latDelta).toFixed(5)}&layer=mapnik`
+    : null;
+
+  const googleMapsUrl = hasCoords
+    ? `https://www.google.com/maps/@?api=1&map_action=map&center=${safeTrack.lat},${safeTrack.lon}&zoom=16&basemap=satellite`
+    : null;
+
+  const filterId = `isolate-raceway-${safeTrack.id}`;
+
   return (
     <div
       onClick={onClickTrack}
@@ -953,129 +1765,98 @@ function ProminentGpsMap({
         onClickTrack ? "cursor-pointer" : ""
       } ${
         darkMode
-          ? "border-slate-800/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.18),_rgba(7,11,18,0.98)_65%)] hover:border-[#00B140]/70 shadow-inner"
-          : "border-slate-200/90 bg-[radial-gradient(ellipse_at_top_right,_rgba(0,177,64,0.22),_rgba(11,17,30,0.98)_65%)] hover:border-[#00B140] shadow-md"
-      } ${compact ? "h-38" : "h-52"}`}
+          ? "border-slate-800/90 bg-[#070B12] hover:border-[#00B140]/70 shadow-inner"
+          : "border-slate-200/90 bg-[#070B12] hover:border-[#00B140] shadow-md"
+      } ${compact ? "h-44" : "h-60"}`}
     >
-      <svg
-        viewBox="0 0 300 200"
-        className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
-        preserveAspectRatio="xMidYMid meet"
-      >
+      {/* Hidden SVG filter that isolates ONLY the red raceway ribbon from the real OSM tile and turns it glowing #00E054 emerald on pure black */}
+      <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
         <defs>
-          <pattern
-            id={`grid-${safeTrack.id}`}
-            width="20"
-            height="20"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 20 0 L 0 0 0 20"
-              fill="none"
-              stroke="rgba(255,255,255,0.045)"
-              strokeWidth="1"
+          <filter id={filterId} colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="0    0     0     0 0
+                      3.6 -1.90 -1.90  0 -0.12
+                      0.9 -0.48 -0.48  0 -0.03
+                      0    0     0     1 0"
             />
-          </pattern>
-          <linearGradient id={`line-${safeTrack.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#34D399" />
-            <stop offset="50%" stopColor="#00E054" />
-            <stop offset="100%" stopColor="#10B981" />
-          </linearGradient>
-          <filter id={`glow-${safeTrack.id}`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
         </defs>
-        <rect width="300" height="200" fill={`url(#grid-${safeTrack.id})`} />
-
-        <path
-          d={safeTrack.svgPath}
-          fill="none"
-          stroke="rgba(255,255,255,0.10)"
-          strokeWidth="15"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        <path
-          d={safeTrack.svgPath}
-          fill="none"
-          stroke={`url(#line-${safeTrack.id})`}
-          strokeWidth="4.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter={`url(#glow-${safeTrack.id})`}
-        />
-
-        {safeTrack.startCoord && (
-          <g>
-            <circle
-              cx={safeTrack.startCoord.x}
-              cy={safeTrack.startCoord.y}
-              r="5.5"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2"
-            />
-            {safeTrack.isLinearStage && safeTrack.endCoord && (
-              <circle
-                cx={safeTrack.endCoord.x}
-                cy={safeTrack.endCoord.y}
-                r="5.5"
-                fill="#00D24B"
-                stroke="#FFFFFF"
-                strokeWidth="2"
-              />
-            )}
-          </g>
-        )}
-
-        {safeTrack.highlightCorner && (
-          <g>
-            <circle
-              cx={safeTrack.highlightCorner.x}
-              cy={safeTrack.highlightCorner.y}
-              r="10"
-              fill="rgba(245, 158, 11, 0.28)"
-            />
-            <circle
-              cx={safeTrack.highlightCorner.x}
-              cy={safeTrack.highlightCorner.y}
-              r="4"
-              fill="#F59E0B"
-              stroke="#0F172A"
-              strokeWidth="1.5"
-            />
-          </g>
-        )}
       </svg>
 
-      <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-950/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-          <MapPin className="h-3 w-3 text-[#00D24B]" />
-          {safeTrack.name}
-        </span>
-        {safeTrack.isLinearStage && (
-          <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-slate-950 shadow-sm">
-            TIMED STAGE
+      {osmEmbedUrl ? (
+        <div className="relative h-full w-full overflow-hidden bg-[#070B12]">
+          <iframe
+            title={`Real Overhead Map of ${safeTrack.name}`}
+            src={osmEmbedUrl}
+            loading="lazy"
+            style={{
+              filter: `url(#${filterId}) contrast(1.4) brightness(1.18)`,
+            }}
+            className="pointer-events-none h-[132%] w-[132%] -translate-x-[12%] -translate-y-[12%] border-0 opacity-95"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at center, transparent 68%, rgba(7, 11, 18, 0.92) 100%)",
+            }}
+          />
+        </div>
+      ) : (
+        <svg
+          viewBox="0 0 300 190"
+          className="h-full w-full"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <path
+            d={safeTrack.svgPath}
+            fill="none"
+            stroke="#00E054"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+
+      <div className="absolute left-3 right-3 top-3 flex items-start justify-between gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+            <MapPin className="h-3 w-3 text-[#00D24B]" />
+            {safeTrack.shortName || safeTrack.name}
           </span>
-        )}
-        {safeTrack.isCustomPrivate && (
-          <span className="rounded-full border border-emerald-400/20 bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur-md">
-            {safeTrack.pendingVerification ? "PENDING APPROVAL" : "PRIVATE TRACK"}
-          </span>
-        )}
+          {safeTrack.isLinearStage && (
+            <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-slate-950 shadow-sm">
+              TIMED STAGE
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-slate-200">
-        <span className="rounded-lg border border-white/10 bg-slate-950/75 px-2.5 py-1 font-semibold backdrop-blur-md">
+        <span className="rounded-lg border border-white/15 bg-slate-950/85 px-2.5 py-1 font-semibold backdrop-blur-md">
           {badgeLabel || `${safeTrack.lengthKm} km • ${safeTrack.turns} Turns`}
         </span>
-        {onClickTrack && (
-          <span className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#00D24B] to-[#009E39] px-2.5 py-1 text-[10px] font-black text-white shadow-md shadow-black/40 transition-transform group-hover:translate-x-0.5">
-            Leaderboard <ChevronRight className="h-3 w-3" />
-          </span>
-        )}
+        <div className="flex items-center gap-1.5">
+          {googleMapsUrl && (
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/85 px-2.5 py-1 text-[10px] font-black text-emerald-300 backdrop-blur-md hover:bg-slate-900"
+            >
+              <Globe className="h-3 w-3" />
+              Satellite
+            </a>
+          )}
+          {onClickTrack && (
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-gradient-to-r from-[#00D24B] to-[#009E39] px-2.5 py-1 text-[10px] font-black text-white shadow-md shadow-black/40 transition-transform group-hover:translate-x-0.5">
+              Leaderboard <ChevronRight className="h-3 w-3" />
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -1121,7 +1902,7 @@ export default function App() {
 
   const [tracks, setTracks] = useState(() => {
     try {
-      const saved = localStorage.getItem("stint_tracks_v2");
+      const saved = localStorage.getItem("stint_tracks_bc_ab_v5");
       return saved ? JSON.parse(saved) : INITIAL_TRACKS;
     } catch {
       return INITIAL_TRACKS;
@@ -1129,7 +1910,7 @@ export default function App() {
   });
   useEffect(() => {
     try {
-      localStorage.setItem("stint_tracks_v2", JSON.stringify(tracks));
+      localStorage.setItem("stint_tracks_bc_ab_v5", JSON.stringify(tracks));
     } catch {
       // ignore
     }
@@ -1138,6 +1919,13 @@ export default function App() {
   // Privacy Profile & Learned Defaults
   const [privacyPreset, setPrivacyPreset] = useState("SOCIAL_PADDOCK");
   const [speedUnit, setSpeedUnit] = useState("KMH"); // KMH | MPH
+  const formatSpeed = (kmh) => {
+    const val = Number(kmh) || 0;
+    if (speedUnit === "MPH") {
+      return `${Math.round(val * 0.621371)} mph`;
+    }
+    return `${Math.round(val)} km/h`;
+  };
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [defaultVisibility, setDefaultVisibility] = useState({
     lapTimes: true,
@@ -1157,8 +1945,11 @@ export default function App() {
   const [peakLiveSpeedKmh, setPeakLiveSpeedKmh] = useState(0);
   const [realGpsDistanceKm, setRealGpsDistanceKm] = useState(0);
   const [realGpsPoints, setRealGpsPoints] = useState([]);
-  const [currentUserCoords, setCurrentUserCoords] = useState(null);
-  const [detectedTrackId, setDetectedTrackId] = useState("area-27");
+  const [currentUserCoords, setCurrentUserCoords] = useState({
+    lat: 49.4991,
+    lon: -119.5937,
+  });
+  const [detectedTrackId, setDetectedTrackId] = useState("penticton-paved-oval");
   const [showLayoutPickerModal, setShowLayoutPickerModal] = useState(false);
   const [gpsStatusLabel, setGpsStatusLabel] = useState("Ready");
   const geoWatchIdRef = useRef(null);
@@ -1740,7 +2531,7 @@ export default function App() {
         id: `ach-spd-${Date.now()}`,
         medal: "SILVER",
         isPersonalPrivate: false,
-        label: `Peak GPS Speed — ${peakLiveSpeedKmh} km/h`,
+        label: `Peak GPS Speed — ${formatSpeed(peakLiveSpeedKmh)}`,
         sub: `${recordedDist} km logged across ${realGpsPoints.length} GPS samples`,
       });
     }
@@ -2191,7 +2982,7 @@ export default function App() {
                 <p className="text-[10px] font-bold text-slate-500">Peak Speed</p>
                 <p className="font-black">
                   {recentlySavedAct.topSpeedKmh > 0
-                    ? `${recentlySavedAct.topSpeedKmh} km/h`
+                    ? formatSpeed(recentlySavedAct.topSpeedKmh)
                     : "—"}
                 </p>
               </div>
@@ -2294,7 +3085,7 @@ export default function App() {
                   <div>
                     <p className="text-[10px] font-bold text-slate-500">Top Speed</p>
                     <p className="text-xs font-black">
-                      {act.topSpeedKmh > 0 ? `${act.topSpeedKmh} km/h` : "—"}
+                      {act.topSpeedKmh > 0 ? formatSpeed(act.topSpeedKmh) : "—"}
                     </p>
                   </div>
                 </div>
@@ -2388,9 +3179,7 @@ export default function App() {
 
       if (!matchesMachine && Array.isArray(t.vehicleClasses)) {
         if (selectedVehicleFilter === "FOUR_WHEEL_ALL") {
-          matchesMachine =
-            t.vehicleClasses.includes("4_WHEEL") ||
-            t.vehicleClasses.includes("KARTING");
+          matchesMachine = t.vehicleClasses.includes("4_WHEEL");
         } else if (selectedVehicleFilter === "TWO_WHEEL_ALL") {
           matchesMachine = t.vehicleClasses.includes("2_WHEEL");
         } else if (selectedVehicleFilter === "SNOW_MARINE") {
@@ -2419,10 +3208,7 @@ export default function App() {
     const getSurfaceBadge = (trk) => {
       if (
         trk.category === "OFFROAD_COURSE" ||
-        trk.id === "kvr-rally-stage" ||
-        trk.id === "utv-desert-stage" ||
-        trk.id === "merritt-dirt-oval" ||
-        trk.id === "naramata-mx"
+        trk.id === "pacific-forest-rally"
       ) {
         return { label: "OFF-ROAD", isOffroad: true };
       }
@@ -2774,9 +3560,9 @@ export default function App() {
 
           <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-500/10 p-3">
             <div>
-              <p className="text-[10px] font-bold text-slate-500">Current Lap</p>
-              <p className="mt-0.5 font-mono text-sm font-black">
-                {formatLapSeconds(currentLapSec)}
+              <p className="text-[10px] font-bold text-slate-500">Live Speed</p>
+              <p className="mt-0.5 text-sm font-black">
+                {formatSpeed(liveSpeedKmh)}
               </p>
             </div>
             <div>
