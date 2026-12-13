@@ -87,7 +87,7 @@ const MOTORSPORT_DISCIPLINES = [
   { id: "MOTO_ROAD", label: "Motorcycle / Road Race", group: "Primary", badge: "MOTO" },
   { id: "MOTOCROSS", label: "Motocross / Dirt Track", group: "Primary", badge: "MX" },
   { id: "HILLCLIMB", label: "Hill Climb / Road Run", group: "Primary", badge: "HC" },
-  { id: "SIM_RACING", label: "Sim Racing (iRacing / AC / AMS2)", group: "Primary", badge: "SIM" },
+  { id: "SIM_RACING", label: "Simulator", group: "Primary", badge: "SIM" },
   { id: "KARTING", label: "Karting", group: "More", badge: "KART" },
   { id: "SUPERMOTO", label: "Supermoto", group: "More", badge: "SM" },
   { id: "SIDECAR", label: "Sidecar Racing", group: "More", badge: "SC" },
@@ -703,14 +703,11 @@ export default function App() {
   const geoWatchIdRef = useRef(null);
   const lastGeoCoordRef = useRef(null);
 
-  const [hrmConnected, setHrmConnected] = useState(true);
-  const [connectedHrSource, setConnectedHrSource] = useState({
-    id: "garmin-watch",
-    name: "Garmin Fenix / Forerunner (Broadcast HR)",
-    protocol: "Bluetooth LE (0x180D)",
-  });
+  const [hrmConnected, setHrmConnected] = useState(false);
+  const [connectedHrSource, setConnectedHrSource] = useState(null);
   const [showHrSensorModal, setShowHrSensorModal] = useState(false);
   const [isScanningBle, setIsScanningBle] = useState(false);
+  const [bleStatusNotice, setBleStatusNotice] = useState(null);
   const [garminConnectLinked, setGarminConnectLinked] = useState(true);
   const [appleHealthLinked, setAppleHealthLinked] = useState(true);
   const [whoopLinked, setWhoopLinked] = useState(false);
@@ -922,14 +919,9 @@ export default function App() {
     const interval = setInterval(() => {
       setElapsedSec((prev) => prev + 1);
       setCurrentLapSec((prev) => prev + 1);
-      setLiveBpm((prev) => {
-        const delta = Math.floor(Math.random() * 5) - 2;
-        return Math.min(176, Math.max(114, prev + delta));
-      });
       if (hrmConnected) {
         setLiveCalories((prev) => Number((prev + 0.19).toFixed(1)));
       }
-      // If indoors or no GPS movement yet, keep simulated speed fallback smooth
       if (driveMode === "OUTDOOR_GPS" && realGpsPoints.length === 0) {
         setLiveSpeedKmh((prev) => {
           const next = prev + (Math.floor(Math.random() * 14) - 6);
@@ -1030,54 +1022,58 @@ export default function App() {
     }
     showToast(
       driveMode === "SIM_RIG"
-        ? hrmConnected
-          ? `Sim Seat Time & live HR started (${connectedHrSource.name})`
-          : "Sim Seat Time recording started"
+        ? hrmConnected && connectedHrSource
+          ? `Simulator Time & live HR started (${connectedHrSource.name})`
+          : "Simulator Time recording started"
         : "Track GPS Timer started — recording laps & telemetry"
     );
   };
 
   const handlePairHrDevice = async (devicePreset) => {
+    setBleStatusNotice(null);
+    if (typeof navigator === "undefined" || !navigator.bluetooth) {
+      setHrmConnected(false);
+      setConnectedHrSource(null);
+      setBleStatusNotice(
+        "iPhone Safari blocks Bluetooth in web apps. Open this link in the free Bluefy browser on iOS, or Chrome/Edge on desktop, to pair a real Bluetooth HR monitor."
+      );
+      return;
+    }
+
     setIsScanningBle(true);
     try {
-      if (
-        devicePreset.id === "web-ble-scan" &&
-        typeof navigator !== "undefined" &&
-        navigator.bluetooth
-      ) {
-        const device = await navigator.bluetooth.requestDevice({
-          filters: [{ services: ["heart_rate"] }],
-        });
-        const server = await device.gatt.connect();
-        const service = await server.getPrimaryService("heart_rate");
-        const char = await service.getCharacteristic("heart_rate_measurement");
-        await char.startNotifications();
-        char.addEventListener("characteristicvaluechanged", (e) => {
-          const val = e.target.value;
-          const flags = val.getUint8(0);
-          const bpm = (flags & 0x01) === 0 ? val.getUint8(1) : val.getUint16(1, true);
-          if (bpm > 30 && bpm < 230) setLiveBpm(bpm);
-        });
-        setConnectedHrSource({
-          id: "live-ble",
-          name: device.name || "BLE Heart Rate Sensor",
-          protocol: "Live Web Bluetooth",
-        });
-        setHrmConnected(true);
-        setShowHrSensorModal(false);
-        showToast(`Connected live to ${device.name || "BLE Heart Rate Sensor"}`);
-        return;
-      }
-    } catch {
-      // Graceful fallback
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ services: ["heart_rate"] }],
+      });
+      const server = await device.gatt.connect();
+      const service = await server.getPrimaryService("heart_rate");
+      const char = await service.getCharacteristic("heart_rate_measurement");
+      await char.startNotifications();
+      char.addEventListener("characteristicvaluechanged", (e) => {
+        const val = e.target.value;
+        const flags = val.getUint8(0);
+        const bpm = (flags & 0x01) === 0 ? val.getUint8(1) : val.getUint16(1, true);
+        if (bpm > 30 && bpm < 230) setLiveBpm(bpm);
+      });
+      setConnectedHrSource({
+        id: device.id || devicePreset.id,
+        name: device.name || devicePreset.name,
+        protocol: "Live Bluetooth LE",
+      });
+      setHrmConnected(true);
+      setShowHrSensorModal(false);
+      showToast(`Connected live to ${device.name || devicePreset.name}`);
+    } catch (err) {
+      setHrmConnected(false);
+      setConnectedHrSource(null);
+      setBleStatusNotice(
+        err?.name === "NotFoundError"
+          ? "No Bluetooth heart rate monitor selected. Make sure Broadcast Heart Rate is active on your watch."
+          : "Could not pair Bluetooth HR monitor. Ensure Bluetooth is on and your sensor is broadcasting."
+      );
     } finally {
       setIsScanningBle(false);
     }
-
-    setConnectedHrSource(devicePreset);
-    setHrmConnected(true);
-    setShowHrSensorModal(false);
-    showToast(`Paired with ${devicePreset.name}`);
   };
 
   const handleManualLapSplit = () => {
@@ -1155,16 +1151,20 @@ export default function App() {
 
     const totalSessionLaps =
       driveMode === "SIM_RIG"
-        ? Math.max(12, liveLaps.length || Math.max(1, Math.floor(elapsedSec / 60)))
+        ? 0
         : Math.max(1, liveLaps.length || 1);
 
     const bestLapFormatted =
-      bestLiveLapSec
+      driveMode === "SIM_RIG"
+        ? "—"
+        : bestLiveLapSec
         ? formatLapSeconds(bestLiveLapSec)
-        : formatTimerClock(Math.max(10, elapsedSec));
+        : formatTimerClock(Math.max(1, elapsedSec));
 
     const recordedDist =
-      driveMode === "OUTDOOR_GPS" && realGpsDistanceKm > 0.05
+      driveMode === "SIM_RIG"
+        ? 0
+        : realGpsDistanceKm > 0.05
         ? Number(realGpsDistanceKm.toFixed(2))
         : Number((totalSessionLaps * (targetTrack.lengthKm || 2.4)).toFixed(1));
 
@@ -1181,7 +1181,7 @@ export default function App() {
         .toUpperCase() || "AR",
       dateLabel: `Just now • ${
         driveMode === "SIM_RIG"
-          ? "Sim Rig Session"
+          ? "Simulator"
           : realGpsPoints.length > 0
           ? `Live iPhone GPS (${realGpsPoints.length} pts)`
           : "Recorded on Stint"
@@ -1189,55 +1189,61 @@ export default function App() {
       title:
         saveNoteInput.trim() ||
         (driveMode === "SIM_RIG"
-          ? `${selectedDiscipline.label} Seat-Time & HR Stint`
+          ? "Simulator Stint"
           : `${targetTrack.shortName} — ${selectedDiscipline.label} Run`),
       trackId: targetTrack.id,
-      trackName: driveMode === "SIM_RIG" ? "Sim Rig (iRacing / AC / AMS2)" : targetTrack.name,
-      trackLocation: driveMode === "SIM_RIG" ? "Indoor Simulator" : targetTrack.location,
+      trackName: driveMode === "SIM_RIG" ? "Simulator" : targetTrack.name,
+      trackLocation: driveMode === "SIM_RIG" ? "Simulator" : targetTrack.location,
       discipline: selectedDiscipline.id,
       disciplineLabel: selectedDiscipline.label,
       vehicle:
         driveMode === "SIM_RIG"
-          ? "Sim Rig • Direct Drive + Load Cell"
+          ? "Simulator"
           : "Personal Street / Track Vehicle",
       isSim: driveMode === "SIM_RIG",
       totalLaps: totalSessionLaps,
       bestLap: bestLapFormatted,
       theoreticalBest: bestLapFormatted,
       distanceKm: recordedDist,
-      seatTime: `${Math.max(1, Math.round(elapsedSec / 60))}m`,
-      topSpeedKmh: Math.max(peakLiveSpeedKmh, liveSpeedKmh, 72),
+      seatTime: elapsedSec < 60 ? `${elapsedSec}s` : `${Math.round(elapsedSec / 60)}m`,
+      topSpeedKmh: driveMode === "SIM_RIG" ? 0 : Math.max(peakLiveSpeedKmh, liveSpeedKmh, 72),
       avgHr: hrmConnected ? liveBpm : null,
-      maxHr: hrmConnected ? liveBpm + 16 : null,
-      activeCalories: hrmConnected
-        ? Math.max(65, Math.round(liveCalories || (elapsedSec / 60) * 9.4))
-        : null,
+      maxHr: hrmConnected ? Math.min(195, liveBpm + 12) : null,
+      activeCalories: hrmConnected ? Math.max(1, Math.round(liveCalories)) : null,
       cardioStrain: hrmConnected ? Number((10.4 + Math.min(6.5, elapsedSec / 300)).toFixed(1)) : null,
       zone45Minutes: hrmConnected ? Math.max(4, Math.round((elapsedSec / 60) * 0.45)) : null,
       sweatLossMl: hrmConnected ? Math.max(180, Math.round((elapsedSec / 60) * 12.5)) : null,
-      biometricSource: hrmConnected ? connectedHrSource.name : null,
+      biometricSource: hrmConnected && connectedHrSource ? connectedHrSource.name : null,
       kudosCount: 1,
       hasKudosed: true,
       comments: [],
-      stintsBreakdown: [
-        {
-          name: driveMode === "SIM_RIG" ? "Sim Seat-Time Stint" : "Recorded GPS Run",
-          laps: totalSessionLaps,
-          best: bestLapFormatted,
-          avgHr: hrmConnected ? liveBpm : null,
-        },
-      ],
+      stintsBreakdown:
+        driveMode === "SIM_RIG"
+          ? []
+          : [
+              {
+                name: "Recorded GPS Run",
+                laps: totalSessionLaps,
+                best: bestLapFormatted,
+                avgHr: hrmConnected ? liveBpm : null,
+              },
+            ],
       setupNotes: saveSetupInput.trim(),
       visibility: { ...defaultVisibility },
-      achievements: [
-        {
-          id: `ach-${Date.now()}`,
-          medal: "GOLD",
-          isPersonalPrivate: true,
-          label: `Personal Benchmark on ${targetTrack.shortName} (${bestLapFormatted})`,
-          sub: `${recordedDist} km recorded`,
-        },
-      ],
+      achievements:
+        totalSessionLaps > 0
+          ? [
+              {
+                id: `ach-${Date.now()}`,
+                medal: "GOLD",
+                isPersonalPrivate: true,
+                label: `Personal Benchmark on ${
+                  driveMode === "SIM_RIG" ? "Simulator" : targetTrack.shortName
+                } (${bestLapFormatted})`,
+                sub: `${recordedDist} km recorded`,
+              },
+            ]
+          : [],
       media: [],
     };
 
@@ -2055,26 +2061,47 @@ export default function App() {
               </div>
 
               {/* 4 Core General Stats */}
-              <div className="mt-3 grid grid-cols-4 gap-2 border-y border-slate-500/10 py-2.5 text-center">
-                <div>
-                  <p className="text-[10px] text-slate-500">Best Lap</p>
-                  <p className="font-mono text-xs font-black text-[#00B140]">
-                    {activity.bestLap}
-                  </p>
+              {activity.isSim && activity.totalLaps === 0 ? (
+                <div className="mt-3 grid grid-cols-3 gap-2 border-y border-slate-500/10 py-2.5 text-center">
+                  <div>
+                    <p className="text-[10px] text-slate-500">Time</p>
+                    <p className="text-xs font-black text-[#00B140]">{activity.seatTime}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500">Avg HR</p>
+                    <p className="text-xs font-black">
+                      {activity.avgHr ? `${activity.avgHr} bpm` : "—"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500">Calories</p>
+                    <p className="text-xs font-black">
+                      {activity.activeCalories ? `${activity.activeCalories} kcal` : "—"}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] text-slate-500">Laps</p>
-                  <p className="text-xs font-black">{activity.totalLaps}</p>
+              ) : (
+                <div className="mt-3 grid grid-cols-4 gap-2 border-y border-slate-500/10 py-2.5 text-center">
+                  <div>
+                    <p className="text-[10px] text-slate-500">Best Lap</p>
+                    <p className="font-mono text-xs font-black text-[#00B140]">
+                      {activity.bestLap}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500">Laps</p>
+                    <p className="text-xs font-black">{activity.totalLaps}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500">Distance</p>
+                    <p className="text-xs font-black">{activity.distanceKm} km</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-500">Time</p>
+                    <p className="text-xs font-black">{activity.seatTime}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] text-slate-500">Distance</p>
-                  <p className="text-xs font-black">{activity.distanceKm} km</p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-500">Time</p>
-                  <p className="text-xs font-black">{activity.seatTime}</p>
-                </div>
-              </div>
+              )}
 
               {/* Compact GPS Map */}
               {!activity.isSim && activity.visibility?.gpsMap && (
@@ -2193,35 +2220,39 @@ export default function App() {
   // TAB 3: DRIVE (STRAVA-SIMPLE RECORD + SIMULATOR TIME)
   // =========================================================================
   const renderDriveTab = () => {
+    const isSessionActive = timerStatus !== "IDLE";
+
     return (
       <div className="space-y-4 pb-24">
-        {/* Prominent Outdoor GPS vs Switch to Sim Mode Bar */}
-        <div
-          className={`grid grid-cols-2 gap-1.5 rounded-2xl border p-1.5 ${
-            darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
-          }`}
-        >
-          <button
-            onClick={() => setDriveMode("OUTDOOR_GPS")}
-            className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition ${
-              driveMode === "OUTDOOR_GPS"
-                ? "bg-[#00B140] text-white shadow"
-                : "text-slate-500"
+        {/* Mode Switcher — Hidden once a session is started (Strava-style focus lock) */}
+        {!isSessionActive && (
+          <div
+            className={`grid grid-cols-2 gap-1.5 rounded-2xl border p-1.5 ${
+              darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
             }`}
           >
-            <Navigation className="h-4 w-4" /> Outdoor Track GPS
-          </button>
-          <button
-            onClick={() => setDriveMode("SIM_RIG")}
-            className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition ${
-              driveMode === "SIM_RIG"
-                ? "bg-[#00B140] text-white shadow"
-                : "text-slate-500"
-            }`}
-          >
-            <Cpu className="h-4 w-4" /> Switch to Sim
-          </button>
-        </div>
+            <button
+              onClick={() => setDriveMode("OUTDOOR_GPS")}
+              className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition ${
+                driveMode === "OUTDOOR_GPS"
+                  ? "bg-[#00B140] text-white shadow"
+                  : "text-slate-500"
+              }`}
+            >
+              <Navigation className="h-4 w-4" /> Outdoor Track GPS
+            </button>
+            <button
+              onClick={() => setDriveMode("SIM_RIG")}
+              className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition ${
+                driveMode === "SIM_RIG"
+                  ? "bg-[#00B140] text-white shadow"
+                  : "text-slate-500"
+              }`}
+            >
+              <Cpu className="h-4 w-4" /> Switch to Sim
+            </button>
+          </div>
+        )}
 
         {/* Main Live Telemetry Timer Card */}
         <div
@@ -2231,7 +2262,10 @@ export default function App() {
         >
           <div className="flex items-center justify-between">
             <button
-              onClick={() => setShowHrSensorModal(true)}
+              onClick={() => {
+                setBleStatusNotice(null);
+                setShowHrSensorModal(true);
+              }}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-black transition ${
                 hrmConnected
                   ? "bg-rose-500/15 text-rose-500"
@@ -2239,16 +2273,32 @@ export default function App() {
               }`}
             >
               <Heart className="h-3.5 w-3.5 fill-current" />
-              {hrmConnected ? `${liveBpm} BPM • Garmin` : "Connect HR"}
+              {hrmConnected && connectedHrSource
+                ? `${liveBpm} BPM • ${connectedHrSource.name}`
+                : "Connect HR"}
             </button>
 
-            {driveMode === "OUTDOOR_GPS" && (
-              <button
-                onClick={() => setShowRulesModal(true)}
-                className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-3 py-1.5 text-xs font-bold text-slate-500 hover:text-[#00B140]"
-              >
-                <Sliders className="h-3.5 w-3.5" /> Auto-Rules
-              </button>
+            {isSessionActive ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00B140]/15 px-3 py-1.5 text-xs font-black text-[#00B140]">
+                {driveMode === "SIM_RIG" ? (
+                  <>
+                    <Cpu className="h-3.5 w-3.5" /> Simulator Time
+                  </>
+                ) : (
+                  <>
+                    <Navigation className="h-3.5 w-3.5" /> Outdoor Track GPS
+                  </>
+                )}
+              </span>
+            ) : (
+              driveMode === "OUTDOOR_GPS" && (
+                <button
+                  onClick={() => setShowRulesModal(true)}
+                  className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 px-3 py-1.5 text-xs font-bold text-slate-500 hover:text-[#00B140]"
+                >
+                  <Sliders className="h-3.5 w-3.5" /> Auto-Rules
+                </button>
+              )
             )}
           </div>
 
@@ -2278,21 +2328,17 @@ export default function App() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-500/5 p-3 text-center">
+            <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-500/5 p-3 text-center">
               <div>
                 <p className="text-[10px] font-bold uppercase text-slate-500">Heart Rate</p>
                 <p className="mt-0.5 text-base font-black text-rose-500">
-                  {hrmConnected ? `${liveBpm} bpm` : "—"}
+                  {hrmConnected ? `${liveBpm} bpm` : "Not Connected"}
                 </p>
               </div>
               <div>
                 <p className="text-[10px] font-bold uppercase text-slate-500">Calories</p>
-                <p className="mt-0.5 text-base font-black">{Math.round(liveCalories)} kcal</p>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase text-slate-500">Best Lap</p>
-                <p className="mt-0.5 font-mono text-base font-black text-[#00B140]">
-                  {bestLiveLapSec ? formatLapSeconds(bestLiveLapSec) : "—"}
+                <p className="mt-0.5 text-base font-black">
+                  {hrmConnected ? `${Math.round(liveCalories)} kcal` : "—"}
                 </p>
               </div>
             </div>
@@ -2311,12 +2357,14 @@ export default function App() {
 
             {timerStatus === "RECORDING" && (
               <>
-                <button
-                  onClick={handleManualLapSplit}
-                  className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-500/30 text-xs font-black"
-                >
-                  Lap
-                </button>
+                {driveMode === "OUTDOOR_GPS" && (
+                  <button
+                    onClick={handleManualLapSplit}
+                    className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-500/30 text-xs font-black"
+                  >
+                    Lap
+                  </button>
+                )}
                 <button
                   onClick={() => setTimerStatus("PAUSED")}
                   className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-lg transition active:scale-95"
@@ -2327,26 +2375,44 @@ export default function App() {
             )}
 
             {timerStatus === "PAUSED" && (
-              <>
+              <div className="flex flex-col items-center gap-4">
+                <div className="flex items-center justify-center gap-4">
+                  <button
+                    onClick={handleStartOrResumeTimer}
+                    className="flex h-16 w-16 items-center justify-center rounded-full bg-[#00B140] text-white shadow-md"
+                  >
+                    <Play className="h-6 w-6 fill-current" />
+                  </button>
+                  <button
+                    onClick={handleOpenSaveStint}
+                    className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-950 text-xs font-black uppercase tracking-wider text-white ring-2 ring-[#00B140]"
+                  >
+                    Finish
+                  </button>
+                </div>
                 <button
-                  onClick={handleStartOrResumeTimer}
-                  className="flex h-16 w-16 items-center justify-center rounded-full bg-[#00B140] text-white shadow-md"
+                  onClick={() => {
+                    setTimerStatus("IDLE");
+                    setElapsedSec(0);
+                    setCurrentLapSec(0);
+                    setLiveLaps([]);
+                    setRealGpsDistanceKm(0);
+                    setRealGpsPoints([]);
+                    setPeakLiveSpeedKmh(0);
+                    setLiveCalories(0);
+                    showToast("Session discarded");
+                  }}
+                  className="text-xs font-bold text-slate-400 hover:text-rose-500"
                 >
-                  <Play className="h-6 w-6 fill-current" />
+                  Discard Session
                 </button>
-                <button
-                  onClick={handleOpenSaveStint}
-                  className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-950 text-xs font-black uppercase tracking-wider text-white ring-2 ring-[#00B140]"
-                >
-                  Finish
-                </button>
-              </>
+              </div>
             )}
           </div>
         </div>
 
-        {/* Sim Rig Connections & Ready-to-Review Queue */}
-        {driveMode === "SIM_RIG" && (
+        {/* Sim Rig Connections & Ready-to-Review Queue (Only when idle) */}
+        {!isSessionActive && driveMode === "SIM_RIG" && (
           <div
             className={`rounded-2xl border p-4 space-y-3 ${
               darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
@@ -2452,8 +2518,8 @@ export default function App() {
           </div>
         )}
 
-        {/* Today's Track Day Stints (Split / Trim Idle Tool) */}
-        {driveMode === "OUTDOOR_GPS" && todayStints.length > 0 && (
+        {/* Today's Track Day Stints (Only when idle) */}
+        {!isSessionActive && driveMode === "OUTDOOR_GPS" && todayStints.length > 0 && (
           <div
             className={`rounded-2xl border p-4 space-y-2.5 ${
               darkMode ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
@@ -2703,7 +2769,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* SUB-TAB 1: PROGRESS (Weekly Seat Time, Distance, Streaks & Training Log) */}
+        {/* SUB-TAB 1: PROGRESS (Weekly Seat Time, Distance, Streaks & Stint Log) */}
         {youSubTab === "progress" && (
           <div className="space-y-4">
             <div
@@ -2738,7 +2804,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Weekly Seat-Time Bar Chart */}
+              {/* Weekly Stint Log Bar Chart */}
               <div className="pt-2">
                 <p className="mb-2 text-[11px] font-bold text-slate-500">
                   6-Week Stint Log
@@ -4488,8 +4554,14 @@ export default function App() {
             </div>
 
             <p className="mt-2 text-xs text-slate-500">
-              On Garmin watches, turn on <strong>Broadcast Heart Rate</strong> in Sensors &amp; Accessories.
+              On Garmin watches, turn on <strong>Broadcast Heart Rate</strong> in Sensors &amp; Accessories, then tap Connect below.
             </p>
+
+            {bleStatusNotice && (
+              <div className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs font-medium text-amber-600">
+                {bleStatusNotice}
+              </div>
+            )}
 
             <div className="mt-3 space-y-2">
               {[
@@ -4509,10 +4581,11 @@ export default function App() {
                   protocol: "Bluetooth LE",
                 },
               ].map((dev) => {
-                const isSelected = hrmConnected && connectedHrSource.id === dev.id;
+                const isSelected = hrmConnected && connectedHrSource?.id === dev.id;
                 return (
                   <button
                     key={dev.id}
+                    disabled={isScanningBle}
                     onClick={() => handlePairHrDevice(dev)}
                     className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${
                       isSelected
@@ -4533,31 +4606,18 @@ export default function App() {
                           : "bg-slate-500/15 text-slate-500"
                       }`}
                     >
-                      {isSelected ? `${liveBpm} BPM` : "Connect"}
+                      {isSelected ? `${liveBpm} BPM` : isScanningBle ? "Scanning..." : "Connect"}
                     </span>
                   </button>
                 );
               })}
-
-              <button
-                onClick={() =>
-                  handlePairHrDevice({
-                    id: "web-ble-scan",
-                    name: "Bluetooth HR Sensor",
-                    protocol: "Web Bluetooth",
-                  })
-                }
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#00B140] py-2.5 text-xs font-black text-[#00B140]"
-              >
-                <Bluetooth className="h-3.5 w-3.5" />
-                {isScanningBle ? "Scanning..." : "Scan Bluetooth"}
-              </button>
             </div>
 
             {hrmConnected && (
               <button
                 onClick={() => {
                   setHrmConnected(false);
+                  setConnectedHrSource(null);
                   setShowHrSensorModal(false);
                   showToast("Sensor disconnected");
                 }}
